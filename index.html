@@ -73,7 +73,7 @@
   html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
   body{
     margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);
-    font-size:16.5px;line-height:1.68;letter-spacing:-0.006em;
+    font-size:16.5px;line-height:1.68;letter-spacing:-0.006em;word-break:keep-all;overflow-wrap:break-word;
     -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
     overflow-x:hidden;
   }
@@ -216,7 +216,7 @@
     font-size:11px;font-weight:620;letter-spacing:.02em;color:var(--slate);
     background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 9px;
   }
-  .sku-foot{
+  .sku-card .sku-foot{
     margin-top:auto;padding-top:16px;border-top:1px solid var(--line-2);
     font-size:11.5px;color:var(--muted-2);line-height:1.55;
   }
@@ -233,6 +233,14 @@
   }
   .callout p{font-size:14px;line-height:1.68;color:#5B4A2C;}
   .callout p b{color:#3F3218;}
+
+  /* ---------- ladder ---------- */
+  .ladder{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:18px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+  .ladder > div{background:#fff;padding:18px 20px;}
+  .ladder-n{font-size:10.5px;font-weight:740;letter-spacing:.13em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:7px;}
+  .ladder p{font-size:13.4px;line-height:1.62;color:var(--muted);}
+  .ladder p em{font-style:normal;color:var(--muted-2);}
+  .ladder p b{color:var(--slate);font-weight:640;}
 
   /* ---------- verticals ---------- */
   .vert{border-top:1px solid var(--line);}
@@ -397,6 +405,7 @@
     .exec{grid-template-columns:1fr;}
     .exec-b{border-left:0;border-top:1px solid rgba(255,255,255,.09);}
     .prin-wrap{grid-template-columns:1fr;gap:22px;}
+    .ladder{grid-template-columns:1fr;}
     .op{grid-template-columns:1fr;gap:24px;}
     .rfq{grid-template-columns:1fr;gap:24px;}
     .rfq-side{position:static;}
@@ -565,6 +574,21 @@
       <div class="callout">
         <span class="mark" data-i18n="calloutMark">Provisional</span>
         <p data-i18n="calloutP">No factory price is published on this page. A quote is issued only from a dated manufacturer price snapshot, as a <b>provisional proforma invoice</b> valid 14 days, with freight and insurance on the buyer's account under FOB. Trial quantities of 300–500 units per SKU are being negotiated with the manufacturer; until it confirms in writing, a trial line is a target, not a promise.</p>
+      </div>
+
+      <div class="ladder">
+        <div>
+          <span class="ladder-n" data-i18n="lad1N">Trial</span>
+          <p data-i18n="lad1P">300–500 units per SKU to test texture and packaging. <em>Only where the manufacturer accepts a trial line.</em></p>
+        </div>
+        <div>
+          <span class="ladder-n" data-i18n="lad2N">Standard</span>
+          <p data-i18n="lad2P">The manufacturer's own MOQ per SKU, quoted from its confirmed price list — <b>never a figure this desk assumes</b>.</p>
+        </div>
+        <div>
+          <span class="ladder-n" data-i18n="lad3N">Volume</span>
+          <p data-i18n="lad3P">OEM/ODM private label and container volume, with a formula review against the destination market.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -977,6 +1001,13 @@
     calloutMark: "가견적",
     calloutP: "이 페이지에는 공장 단가를 싣지 않습니다. 견적은 <b>제조사 가격 스냅샷</b>이 확인된 뒤에만, 유효기간 14일의 <b>가견적 프로포마 인보이스(Provisional PI)</b>로 발급합니다. 운임·보험은 FOB 기준 바이어 부담입니다. SKU별 300~500개 테스트 주문은 제조사와 협의 중이며, 서면 확인 전까지는 확정이 아니라 목표입니다.",
 
+    lad1N: "테스트",
+    lad1P: "SKU별 300~500개로 텍스처와 포장을 확인합니다. <em>제조사가 테스트 라인을 받아들일 때만 가능합니다.</em>",
+    lad2N: "표준",
+    lad2P: "제조사가 정한 SKU별 MOQ와 확정 단가표 기준입니다. <b>이 데스크가 임의로 만들지 않습니다.</b>",
+    lad3N: "양산",
+    lad3P: "OEM/ODM 자체 브랜드와 컨테이너 물량까지. 이때는 수입국 기준으로 처방 검토가 붙습니다.",
+
     vertEyebrow: "확장을 전제로 설계",
     vertH2: "데스크는 스킨케어에서 시작하지만, 통제 방식은 제품에 매이지 않습니다.",
     vertLead: "3단계 점검, NCNDA, 표준 PI, TRACE 기록은 제품이 바뀌어도 그대로 씁니다. 바뀌는 것은 규제뿐입니다. 그래서 새 업종은 앞선 업종에서 실제 거래가 마무리된 뒤에 하나씩 열고, 하지 않은 일을 미리 알리지 않습니다.",
@@ -1255,6 +1286,8 @@
         if (el) el.setAttribute("aria-invalid", "true");
       });
       errEl.textContent = !d.email || !emailOk ? t("errEmail", "Please check the email address.") : t("errRequired", "Company and email are required.");
+      result.hidden = true;
+      lastData = null;
       var first = document.getElementById(bad[0]);
       if (first) first.focus();
       return;
