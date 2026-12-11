@@ -15,7 +15,7 @@ from pathlib import Path
 from build_pages import COMMON, CARD, MAIL, ROOT, SITE, esc, footer, header, pair
 from guide_content import GUIDE
 
-CSS_VER = "20261211d"
+CSS_VER = "20261211e"
 JS_VER = "20261211d"
 
 
@@ -165,13 +165,13 @@ def model(KO):
         KO[f"m{i}k"] = k_ko
         KO[f"m{i}h"] = h_ko
         KO[f"m{i}p"] = p_ko
-        KO[f"m{i}t"] = "".join(f"<span>{esc(t)}</span>" for t in tags)
+        KO[f"m{i}t"] = "".join(f"<span>{esc(t[1])}</span>" for t in tags)
         out.append(f"""
         <article class="spec">
           <span class="k" data-i18n="m{i}k">{esc(k_en)}</span>
           <h3 data-i18n="m{i}h">{esc(h_en)}</h3>
           <p data-i18n="m{i}p">{esc(p_en)}</p>
-          <div class="taglist" data-i18n="m{i}t">{KO[f"m{i}t"]}</div>
+          <div class="taglist" data-i18n="m{i}t">{"".join(f"<span>{esc(t[0])}</span>" for t in tags)}</div>
         </article>""")
     out.append("""
       </div>

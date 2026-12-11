@@ -54,7 +54,8 @@ GUIDE = {
              "이 데스크는 케이알시스 창업자 겸 의장 이영도가 운영합니다. 제조사, 브랜드 오너, 수입자(Importer of Record), "
              "등록 대행사가 아니며 어떤 인증서도 발급하지 않습니다. 제품 안전성·배합·GMP 준수는 제조사 책임이고, 등록·수입 "
              "허가·현지 라벨·통관은 수입자 책임입니다.",
-             ["Not a manufacturer", "No certificate", "Not the importer of record"]),
+             [("Not a manufacturer", "제조사 아님"), ("No certificate", "인증서 발급 안 함"),
+              ("Not the importer of record", "수입자 아님")]),
             ("02 · Price", "02 · 가격",
              "A price appears only from a dated manufacturer snapshot.",
              "가격은 기준일이 있는 제조사 단가표에서만 나옵니다.",
@@ -65,7 +66,8 @@ GUIDE = {
              "주문 전에 재고를 사두지 않으므로 실어 둘 가격표가 없습니다. 견적은 제조사가 기준일을 적은 단가표로, 유효기간 "
              "14일의 가견적 프로포마 인보이스로 발급하며, 운임·보험은 FOB 기준 바이어 부담입니다. 수량과 납기는 제조사가 "
              "서면으로 확인하기 전까지 목표치입니다.",
-             ["Dated snapshot", "Provisional PI · 14 days", "FOB, freight on buyer"]),
+             [("Dated snapshot", "기준일 단가표"), ("Provisional PI · 14 days", "가견적 PI 14일"),
+              ("FOB, freight on buyer", "FOB · 운임 바이어 부담")]),
             ("03 · Record", "03 · 기록",
              "Every inquiry, quote and reply is logged.",
              "문의·견적·회신은 모두 기록됩니다.",
@@ -74,7 +76,7 @@ GUIDE = {
              "asserted in a brochure, and the log is what a dispute is read from later.",
              "PPR + TRACE 모델 — 사람, 권한, 기록 — 에 따라 문의마다 상대, 시장, SKU, 수량, 시각을 기록합니다. 30분 내 "
              "1차 확인은 소개 문구가 아니라 그 기록으로 확인되며, 나중에 문제가 생겼을 때 읽는 것도 그 기록입니다.",
-             ["PPR", "TRACE log", "30-minute commitment"]),
+             [("PPR", "PPR"), ("TRACE log", "TRACE 기록"), ("30-minute commitment", "30분 확인")]),
         ],
     },
     "buyer": {
