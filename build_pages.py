@@ -189,8 +189,8 @@ PARTNER = {
 SHORT = {
     "cosmetics": ("Cosmetics that pass the first filing: one product track, one document set, no claim that has to be defended.",
                   "첫 신고에 통과하는 화장품. 제품 트랙 하나, 서류 한 세트, 방어할 표방 없음."),
-    "semiconductor": ("Packaging and test consumables, spare parts and precision machining — quoted from a drawing revision.",
-                      "패키징·테스트 소모품, 예비품, 정밀 가공. 도면 리비전에서 시작하는 견적."),
+    "semiconductor": ("Packaging and test consumables, spare parts and precision machining, plus rigid, flex and metal-core PCB — quoted from a drawing revision or a Gerber set.",
+                      "패키징·테스트 소모품, 예비품, 정밀 가공, 그리고 경성·연성·메탈 PCB. 도면 리비전이나 거버 세트에서 시작하는 견적."),
     "ingredients": ("Cosmetic, food, health-functional and industrial raw materials — the grade decides the document set.",
                     "화장품·식품·건기식·산업용 원료. 등급이 서류 세트를 결정합니다."),
     "healthcare": ("The food track, prepared: GMP, registration and claims rules of their own. Opening after the first cosmetics shipment.",

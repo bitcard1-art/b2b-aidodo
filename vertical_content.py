@@ -230,30 +230,38 @@ VERTICALS = [
         "title": ("Semiconductor Parts & Materials Sourcing · AIDODO Global Trade",
                   "반도체 부품·소재 소싱 · AIDODO Global Trade"),
         "desc": ("Korean sourcing for semiconductor packaging and test consumables, equipment spare parts, precision-machined "
-                 "components and near-wafer materials: drawing-first quotation, material certificates, FAI, cleanroom and "
-                 "RoHS/REACH documentation, second-source and EOL checks.",
-                 "반도체 패키징·테스트 소모품, 장비 예비품, 정밀 가공 부품, 웨이퍼 인접 소재의 한국 소싱. 도면 기반 견적, 재질 "
-                 "증명서, FAI, 청정도, RoHS·REACH 서류, 2차 소스·EOL 점검."),
+                 "components, near-wafer materials, and PCB — rigid multilayer, flexible FPCB and metal core — with electronic "
+                 "components, connectors and harnesses: drawing- or Gerber-first quotation, material certificates, FAI, "
+                 "IPC-A-600 Class 2/3 and UL, cleanroom and RoHS/REACH documentation, second-source and EOL checks.",
+                 "반도체 패키징·테스트 소모품, 장비 예비품, 정밀 가공 부품, 웨이퍼 인접 소재, 그리고 경성 다층 PCB·연성 FPCB·"
+                 "메탈 PCB와 전자부품·커넥터·하네스의 한국 소싱. 도면·거버 기반 견적, 재질 증명서, FAI, IPC-A-600 Class 2/3·"
+                 "UL, 청정도, RoHS·REACH 서류, 2차 소스·EOL 점검."),
         "eyebrow": ("Vertical 02 · Semiconductor & Parts", "업종 02 · 반도체 · 부품"),
         "h1": ("A part number is not a specification. Send the drawing.",
                "품번은 사양이 아닙니다. 도면을 보내 주십시오."),
         "sub": ("This vertical covers the unglamorous half of the supply chain: packaging and test consumables, equipment spare "
-                "parts, precision-machined components and the materials that wear out. A quote is made from a drawing revision "
-                "and a quantity band, not from a part number typed into a search box. <b>No supplier is named on this page</b> — "
-                "a manufacturer is introduced per inquiry, under NCNDA.",
+                "parts, precision-machined components and the materials that wear out — and the board itself, rigid multilayer, "
+                "flex or metal core, with the components, connectors and harnesses that sit on it. A quote is made from a drawing "
+                "revision, a Gerber (RS-274X) and a stackup, and a quantity band, not from a part number typed into a search box. "
+                "<b>No supplier is named on this page</b> — a manufacturer is introduced per inquiry, under a 24-month NCNDA "
+                "signed before any Gerber or BOM travels.",
                 "이 업종은 공급망에서 눈에 덜 띄는 절반을 다룹니다. 패키징·테스트 소모품, 장비 예비품, 정밀 가공 부품, 그리고 "
-                "닳아서 교체되는 소재입니다. 견적은 검색창에 품번을 넣어 만드는 것이 아니라, 도면 리비전과 수량 구간에서 "
-                "나옵니다. <b>이 페이지에는 공급사 실명을 싣지 않습니다.</b> 제조사는 문의별로 NCNDA 아래에서 소개합니다."),
-        "note": ("No part number, factory price or supplier name appears on this page. A quote exists only after a drawing "
-                 "revision and a dated manufacturer price snapshot.",
-                 "이 페이지에는 품번, 공장 단가, 공급사 실명을 싣지 않습니다. 견적은 도면 리비전과 기준일이 있는 제조사 단가표가 "
-                 "확인된 뒤에만 존재합니다."),
+                "닳아서 교체되는 소재에 더해, 기판 자체 — 경성 다층·연성 FPCB·메탈 PCB — 와 그 위에 올라가는 전자부품·"
+                "커넥터·하네스까지 다룹니다. 견적은 검색창에 품번을 넣어 만드는 것이 아니라, 도면 리비전·거버(RS-274X)·적층 "
+                "사양과 수량 구간에서 나옵니다. <b>이 페이지에는 공급사 실명을 싣지 않습니다.</b> 제조사는 문의별로, 거버·"
+                "BOM이 오가기 전에 체결하는 NCNDA(24개월) 아래에서 소개합니다."),
+        "note": ("No part number, factory price or supplier name appears on this page, and no board is quoted before a stackup "
+                 "and a documented fabrication spec. A quote exists only after a drawing revision or Gerber set and a dated "
+                 "manufacturer price snapshot.",
+                 "이 페이지에는 품번, 공장 단가, 공급사 실명을 싣지 않으며, 적층과 제작 사양이 문서로 확인되기 전에는 기판 "
+                 "단가를 말하지 않습니다. 견적은 도면 리비전이나 거버 세트, 기준일이 있는 제조사 단가표가 확인된 뒤에만 "
+                 "존재합니다."),
         "cta1": ("Send a parts inquiry", "부품 소싱 문의"),
         "cta2": ("What we screen", "점검 항목 보기"),
         "cta2_href": "#verify",
         "board": [
-            ("Quote basis", "견적 근거", "Drawing revision", "도면 리비전",
-             "2D/3D + datasheet", "2D/3D + 데이터시트"),
+            ("Quote basis", "견적 근거", "Drawing · Gerber", "도면 · 거버",
+             "RS-274X + stackup", "RS-274X + 적층"),
             ("Material proof", "재질 증명", "Mill certificate", "밀 시트",
              "EN 10204 3.1", "EN 10204 3.1"),
             ("Compliance", "규제", "RoHS · REACH · 3TG", "RoHS · REACH · 3TG",
@@ -263,8 +271,8 @@ VERTICALS = [
         ],
         "verify": {
             "eyebrow": ("What the line asks before it approves a part", "라인이 부품을 승인하기 전에 묻는 것"),
-            "h2": ("Five things get a part rejected. None of them is the price.",
-                   "부품이 반려되는 이유 다섯 가지. 가격은 그중에 없습니다."),
+            "h2": ("Eight things get a part or a board rejected. None of them is the price.",
+                   "부품과 기판이 반려되는 이유 여덟 가지. 가격은 그중에 없습니다."),
             "lead": ("A cheaper part that fails incoming inspection costs more than the part. These are the checks made before a "
                      "quote is issued, so that the sample round is the first time the part is tested, not the first time the "
                      "questions are asked.",
@@ -317,14 +325,31 @@ VERTICALS = [
                  "크로스 레퍼런스 또는 검증된 대체품, 제조사의 PCN·EOL 통보 기간, 최종구매 수량, 금형·공구 소유권과 NRE, 수주생산인지 "
                  "재고 보유인지. 다시 주문할 수 없는 부품은 구매 리스크가 아니라 설계 리스크입니다.",
                  ["Second source", "PCN", "EOL", "Tooling"]),
+                ("PCB data", "PCB 데이터",
+                 "Gerber, stackup — and what actually fixes the price", "거버·적층, 그리고 단가를 고정하는 것",
+                 "A rigid multilayer, flex or metal-core board is quoted from RS-274X Gerber data, an NC drill file, a layer "
+                 "stackup with impedance targets, the surface finish (ENIG, HASL, OSP) and the copper weight. If the stackup or "
+                 "the impedance is not fixed in writing, two fabricators quote two different boards.",
+                 "경성 다층·연성·메탈 기판은 RS-274X 거버, NC 드릴, 임피던스 목표가 있는 적층 구조, 표면처리(ENIG·HASL·OSP), "
+                 "동박 두께로 견적합니다. 적층이나 임피던스가 서면으로 고정되지 않으면 두 제조사가 서로 다른 기판을 견적합니다.",
+                 ["Gerber RS-274X", "Stackup", "ENIG/HASL/OSP", "1–4 oz"]),
+                ("BOM and components", "BOM·전자부품",
+                 "The BOM decides the price, not the board", "단가를 정하는 것은 기판이 아니라 BOM",
+                 "Assembly and component supply are priced from the BOM: MPN and manufacturer, quantity per board, the approved "
+                 "alternates, and the lifecycle status. An EOL or NRND line without a qualified alternate is a design risk, and a "
+                 "broker part with an unknown date code is a different part.",
+                 "실장과 부품 공급은 BOM으로 견적합니다. MPN과 제조사, 보드당 수량, 승인된 대체품, 라이프사이클 상태입니다. 검증된 "
+                 "대체품이 없는 EOL·NRND 품목은 설계 리스크이고, 데이트 코드를 알 수 없는 브로커 부품은 다른 부품입니다.",
+                 ["BOM", "EOL / NRND", "Alternate", "IPC-A-610"]),
             ],
         },
         "docs": {
             "eyebrow": ("Document pack", "서류 세트"),
             "h2": ("The paperwork an incoming inspection asks for", "수입 검사가 요구하는 서류"),
-            "lead": ("The desk collects this per part and per lot. Where a manufacturer cannot issue one of these, the gap is "
-                     "reported as a gap.",
-                     "부품별, 로트별로 모으는 서류입니다. 제조사가 발급할 수 없는 항목이 있으면, 그것을 없는 그대로 보고합니다."),
+            "lead": ("The desk collects this per part, per board and per lot. Where a manufacturer cannot issue one of these, the "
+                     "gap is reported as a gap.",
+                     "부품별·기판별·로트별로 모으는 서류입니다. 제조사가 발급할 수 없는 항목이 있으면, 그것을 없는 그대로 "
+                     "보고합니다."),
             "rows": [
                 ("Drawing (revision controlled)", "도면(리비전 관리)", "Buyer / manufacturer", "바이어·제조사",
                  "The only valid specification", "유일하게 유효한 사양",
@@ -350,23 +375,83 @@ VERTICALS = [
                 ("CMRT (3TG)", "CMRT (3TG)", "Manufacturer", "제조사",
                  "Conflict-mineral sourcing", "분쟁광물 조달",
                  "Smelter list and reporting year", "제련소 목록과 보고 연도"),
+                ("Gerber (RS-274X) · NC drill", "거버(RS-274X)·NC 드릴", "Buyer", "바이어",
+                 "The fabrication data, layer by layer", "레이어별 제작 데이터",
+                 "Revision, layer count, drill file and array in the same set", "리비전·층수·드릴·패널 배열이 한 세트에 있는지"),
+                ("Stackup · impedance spec", "적층·임피던스 사양", "Buyer / fabricator", "바이어·제조사",
+                 "Layer build-up and controlled impedance", "층 구성과 임피던스 제어",
+                 "Dielectric, copper weight and target Ω fixed before the quote", "견적 전에 유전율·동박 두께·목표 임피던스 확정"),
+                ("Fabrication notes", "제작 사양서", "Buyer", "바이어",
+                 "Surface finish, copper weight, mask, thickness", "표면처리·동박 두께·마스크·기판 두께",
+                 "ENIG, HASL or OSP named; IPC class and UL file stated", "ENIG·HASL·OSP 명시, IPC 클래스·UL 파일 기재"),
+                ("IPC-A-600 / IPC-A-610 report", "IPC-A-600·IPC-A-610 성적서", "Fabricator / assembler", "제조사·실장사",
+                 "The acceptance class actually applied", "실제로 적용한 합격 클래스",
+                 "Class 2 or 3 named; microsection and AOI data attached", "Class 2·3 명시, 마이크로섹션·AOI 데이터 첨부"),
+                ("BOM with lifecycle and alternates", "BOM·라이프사이클·대체품", "Buyer", "바이어",
+                 "What is on the board, and what happens when it ends", "기판에 무엇이 있고, 단종되면 어떻게 되는지",
+                 "MPN, manufacturer, approved alternates, EOL/NRND/LTB flag", "MPN·제조사·승인 대체품·EOL/NRND/LTB 표시"),
             ],
             "callout": ("Provisional", "가견적",
                         "A part number, a factory price and a supplier name are not published here. A quote is issued from a "
-                        "drawing revision and a dated manufacturer price snapshot, as a provisional PI valid 14 days. Tooling, "
-                        "NRE and first-article cost are quoted as separate lines, never hidden in the unit price.",
-                        "이 페이지에는 품번, 공장 단가, 공급사 실명을 싣지 않습니다. 견적은 도면 리비전과 기준일이 있는 제조사 "
-                        "단가표로, 유효기간 14일의 가견적 PI로 발급합니다. 금형·NRE·초도품 비용은 별도 항목으로 견적하며 단가에 "
-                        "숨기지 않습니다."),
+                        "drawing revision or a Gerber set and a dated manufacturer price snapshot, as a provisional PI valid "
+                        "14 days. Tooling, stencil, NRE and first-article cost are quoted as separate lines, never hidden in the "
+                        "unit price.",
+                        "이 페이지에는 품번, 공장 단가, 공급사 실명을 싣지 않습니다. 견적은 도면 리비전이나 거버 세트, 기준일이 "
+                        "있는 제조사 단가표로, 유효기간 14일의 가견적 PI로 발급합니다. 금형·스텐실·NRE·초도품 비용은 별도 "
+                        "항목으로 견적하며 단가에 숨기지 않습니다."),
+        },
+        "rates": {
+            "eyebrow": ("Boards and components · how each is quoted", "기판·부품 · 종류별 견적 기준"),
+            "h2": ("Five kinds of board, five different ways to be quoted wrong.",
+                   "기판 다섯 종류, 견적이 틀리는 방식도 다섯 가지."),
+            "lead": ("A PCB is not one product. A four-layer control board, a flex antenna and an aluminium LED board are "
+                     "priced on different variables, so each is normalised to the lines below before any number is compared. A "
+                     "price appears only in a written quote with a data revision, a quantity band and a date.",
+                     "PCB는 한 가지 제품이 아닙니다. 4층 제어 보드, 연성 안테나 기판, 알루미늄 LED 기판은 단가를 결정하는 "
+                     "변수가 다릅니다. 그래서 숫자를 비교하기 전에 아래 항목으로 종류별 기준을 맞춥니다. 가격은 데이터 "
+                     "리비전·수량 구간·기준일이 있는 서면 견적에서만 존재합니다."),
+            "cols": (("Board / item", "종류"), ("What decides the price", "단가를 정하는 것"),
+                     ("Process limits to state", "명시할 공정 한계"), ("What fails without it", "없으면 실패하는 것")),
+            "rows": [
+                (("Rigid multilayer PCB", "경성 다층 PCB"),
+                 ("Layer count, panel utilisation, drill count", "층수, 패널 활용률, 드릴 수"),
+                 ("4–20+ layers, min trace/space, via type", "4~20층 이상, 최소 선폭/간격, 비아 종류"),
+                 ("Two fabricators quote two different boards", "두 제조사가 다른 기판을 견적")),
+                (("Flexible FPCB", "연성 FPCB"),
+                 ("PI material, coverlay, stiffener, bend requirement", "PI 소재, 커버레이, 스티프너, 굴곡 요구"),
+                 ("1–6 layers, bend radius, plating", "1~6층, 굴곡 반경, 도금"),
+                 ("Design passes the quote, fails the bend test", "견적은 통과하고 굴곡 시험에서 실패")),
+                (("Metal-core PCB", "메탈 PCB"),
+                 ("Aluminium/copper base, thermal dielectric, isolation", "알루미늄·구리 베이스, 방열 절연층, 절연 내압"),
+                 ("Base thickness, thermal conductivity, withstand voltage", "베이스 두께, 열전도율, 절연 내압"),
+                 ("Compared against an FR-4 price and under-specified", "FR-4 가격과 비교해 사양이 빠짐")),
+                (("PCB assembly", "PCB 실장"),
+                 ("BOM cost, placement count, sides, test coverage", "BOM 원가, 실장 점수, 면수, 시험 범위"),
+                 ("SMT/THT mix, AOI · ICT · FCT, MSL handling", "SMT/THT 혼합, AOI·ICT·FCT, MSL 취급"),
+                 ("A price built on an assumed BOM", "가정한 BOM으로 만든 단가")),
+                (("Connector · harness", "커넥터·하네스"),
+                 ("Connector MPN, wire gauge, length, labour", "커넥터 MPN, 전선 규격, 길이, 작업비"),
+                 ("Pinout, AWG, shielding, continuity and pull test", "핀아웃, AWG, 차폐, 연속성·인장 시험"),
+                 ("A harness that mates with nothing", "결합되지 않는 하네스")),
+            ],
+            "note": ("Why it stays provisional", "왜 가견적인가",
+                     "Every line above is a variable the buyer controls, and each one can move the price before the panel is "
+                     "even nested. A 24-month NCNDA is signed before a Gerber or a BOM is released, so the data set can be "
+                     "checked with a fabricator without it leaving the desk's control.",
+                     "위 항목은 모두 바이어가 결정하는 변수이고, 패널을 짜기 전에도 가격을 움직입니다. 거버나 BOM이 나가기 전에 "
+                     "NCNDA(24개월)를 체결하므로, 데이터 세트를 통제 밖으로 내보내지 않고 제조사와 검토할 수 있습니다."),
         },
         "flow": {
             "eyebrow": ("How a part moves", "부품이 움직이는 순서"),
             "h2": ("From drawing to first article", "도면에서 초도품까지"),
             "lead": ("", ""),
             "steps": [
-                ("Drawing and inquiry", "도면·문의",
-                 "2D/3D, revision, material, quantity band, target date and the standard the part must meet.",
-                 "2D/3D, 리비전, 재질, 수량 구간, 목표일, 부품이 충족해야 하는 규격."),
+                ("Drawing, Gerber or BOM", "도면·거버·BOM",
+                 "For a part: 2D/3D, revision, material, quantity band and the standard it must meet. For a board: Gerber "
+                 "RS-274X, stackup and impedance, surface finish, copper weight and IPC class. For an assembly: the BOM with "
+                 "its alternates.",
+                 "부품은 2D/3D, 리비전, 재질, 수량 구간, 충족해야 하는 규격. 기판은 거버(RS-274X), 적층·임피던스, 표면처리, "
+                 "동박 두께, IPC 클래스. 실장은 대체품까지 담은 BOM."),
                 ("Screening and NCNDA", "스크리닝·NCNDA",
                  "The manufacturer is checked for the process it actually runs — machining, cleaning, assembly — before drawings "
                  "travel. NCNDA first.",
@@ -382,9 +467,9 @@ VERTICALS = [
         "scope": {
             "eyebrow": ("Scope", "소싱 범위"),
             "h2": ("What this vertical sources", "이 업종에서 소싱하는 것"),
-            "lead": ("Four groups, each with its own failure mode. Anything outside them is answered honestly rather than "
+            "lead": ("Six groups, each with its own failure mode. Anything outside them is answered honestly rather than "
                      "stretched to fit.",
-                     "네 그룹이고, 각각 실패하는 방식이 다릅니다. 그 밖의 품목은 억지로 끼워 맞추지 않고 사실대로 답합니다."),
+                     "여섯 그룹이고, 각각 실패하는 방식이 다릅니다. 그 밖의 품목은 억지로 끼워 맞추지 않고 사실대로 답합니다."),
             "rows": [
                 ("Packaging and test consumables", "패키징·테스트 소모품",
                  "trays · sockets · tapes · blades", "트레이 · 소켓 · 테이프 · 블레이드",
@@ -411,6 +496,20 @@ VERTICALS = [
                  "Purity, particles and outgassing are asked for before price.",
                  "기판, 캐리어, 고순도 소재입니다. 형상보다 증명서와 취급이 중요한 품목이고, 가격보다 순도·파티클·아웃개싱을 먼저 "
                  "확인합니다."),
+                ("Rigid · flex · metal PCB", "경성·연성·메탈 PCB",
+                 "multilayer · FPCB · alu core", "다층 · FPCB · 알루미늄",
+                 "Boards from a four-layer rigid control board to a six-layer flex and an aluminium-core power board. Gerber, "
+                 "stackup, impedance, surface finish and copper weight are checked before a fabricator sees the file, and the "
+                 "acceptance class (IPC-A-600 Class 2 or 3) is agreed, not assumed.",
+                 "4층 경성 제어 보드부터 6층 연성, 알루미늄 메탈 전원 기판까지. 제조사에 파일이 가기 전에 거버·적층·임피던스·"
+                 "표면처리·동박 두께를 확인하고, 합격 클래스(IPC-A-600 Class 2·3)는 추정하지 않고 합의합니다."),
+                ("Components · connectors · harness", "전자부품·커넥터·하네스",
+                 "BOM · connector · crimp harness", "BOM · 커넥터 · 압착 하네스",
+                 "BOM-driven component supply, board connectors with the mating part identified, and crimped harnesses with a "
+                 "pinout and a continuity test. Lifecycle status, and the difference between an authorised and a broker part, "
+                 "are stated on the quote.",
+                 "BOM 기반 부품 공급, 상대품이 확인된 보드 커넥터, 핀아웃과 연속성 시험이 있는 압착 하네스. 라이프사이클 상태와 "
+                 "정품 유통·브로커 부품의 차이를 견적서에 적습니다."),
             ],
         },
         "inquiry": {
@@ -423,6 +522,9 @@ VERTICALS = [
             "cats": [                     ("Packaging / test consumable", "Packaging / test consumable", "패키징·테스트 소모품"),
                      ("Equipment spare part", "Equipment spare part", "장비 예비품"),
                      ("Precision machined part", "Precision machined part", "정밀 가공품"),
+                     ("PCB / FPCB fabrication", "PCB / FPCB fabrication", "PCB·FPCB 제작"),
+                     ("PCB assembly (SMT)", "PCB assembly (SMT)", "PCB 실장(SMT)"),
+                     ("Components · connector · harness", "Components · connector · harness", "전자부품·커넥터·하네스"),
                      ("Material / substrate", "Material / substrate", "소재·기판")],
         },
     },
@@ -1172,7 +1274,7 @@ VERTICALS = [
                  "뒤에만 존재하고, 공장별로 견적하며 평균을 내지 않습니다."),
         "cta1": ("Send a drawing for a check", "도면 점검 요청"),
         "cta2": ("How quotes are compared", "견적 비교 방식"),
-        "cta2_href": "#compare",
+        "cta2_href": "#rates",
         "board": [
             ("Quote basis", "견적 근거", "Drawing revision", "도면 리비전",
              "2D + 3D, same rev.", "2D·3D 같은 리비전"),
