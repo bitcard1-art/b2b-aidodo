@@ -41,7 +41,7 @@
   "identifier": "https://panc.krsys.net/c/cmxgltk5t01c15t7gf46t05lr"
 }
 </script>
-<link rel="stylesheet" href="assets/b2b.css?v=20261211a">
+<link rel="stylesheet" href="assets/b2b.css?v=20261211b">
 </head>
 <body>
 
@@ -904,7 +904,7 @@
      Delivery hook: set ENDPOINT to a form/API URL (Supabase edge
      function or Resend relay) when email delivery is connected.
      ============================================================ */
-  var ENDPOINT = null; // e.g. "https://<project>.supabase.co/functions/v1/rfq"
+  var ENDPOINT = window.B2B_ENDPOINT || null; // e.g. "https://b2b-aidodo-api.onrender.com/api/rfq"
 
   var form = document.getElementById("rfqForm");
   var errEl = document.getElementById("formErr");
@@ -938,6 +938,9 @@
       category: catSel.options[catSel.selectedIndex].text,
       quantity: document.getElementById("f_qty").value.trim(),
       message: document.getElementById("f_message").value.trim(),
+      vertical: (window.B2B_META && B2B_META.industry && B2B_META.industry.en) || "",
+      source: location.pathname,
+      lang: current,
       at: stamp()
     };
   }

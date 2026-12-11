@@ -173,7 +173,7 @@ def head(v, KO):
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230F172A'/%3E%3Cpath d='M20 44 32 20l12 24' stroke='%23fff' stroke-width='4' fill='none' stroke-linecap='square'/%3E%3Crect x='41' y='43' width='7' height='7' fill='%23B08344'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="../assets/b2b.css?v=20261211a">
+<link rel="stylesheet" href="../assets/b2b.css?v=20261211b">
 <script type="application/ld+json">
 {ld}
 </script>
@@ -612,7 +612,7 @@ def js_block(v, KO):
 window.B2B_KO = {ko_json};
 window.B2B_META = {meta};
 </script>
-<script src="../assets/b2b.js?v=20261211a"></script>
+<script src="../assets/b2b.js?v=20261211b"></script>
 </body>
 </html>
 """
@@ -638,7 +638,7 @@ def build_stub(v):
 <link rel="canonical" href="{SITE}/{slug}/">
 <meta http-equiv="refresh" content="0; url=../{slug}/">
 <link rel="alternate" hreflang="en" href="{SITE}/{slug}/">
-<link rel="stylesheet" href="../assets/b2b.css?v=20261211a">
+<link rel="stylesheet" href="../assets/b2b.css?v=20261211b">
 <style>
   body{{display:flex;align-items:center;justify-content:center;min-height:100vh;background:#0F172A;color:#fff;text-align:center;padding:24px;}}
   .stub{{max-width:520px;}}
