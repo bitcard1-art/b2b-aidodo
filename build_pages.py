@@ -6,8 +6,8 @@ Run from work/b2b-aidodo:
 
 Outputs:
     cosmetics/index.html  semiconductor/index.html  ingredients/index.html  healthcare/index.html
-    logistics/index.html  manufacturing/index.html
-    화장품/ · 반도체/ · 원료/ · 헬스케어/ · 물류/ · 제조/  (redirect stubs)
+    logistics/index.html  manufacturing/index.html  compliance/index.html
+    화장품/ · 반도체/ · 원료/ · 헬스케어/ · 물류/ · 제조/ · 인증/  (redirect stubs)
     sitemap.xml
 """
 import re
@@ -199,6 +199,8 @@ SHORT = {
                   "포워더가 견적하기 전에 서류 오류를 걷어낸 한국 수출 화물. 그다음 하나의 비교 가능한 운임표."),
     "manufacturing": ("Drawings made quotable before a machine shop sees them — then several verified shops RFQ'd at once, one table back.",
                       "가공공장이 보기 전에 견적 가능한 도면으로 정리하고, 검증된 공장 여러 곳에 동시 RFQ, 돌아오는 것은 표 하나."),
+    "compliance": ("The certificate a product actually needs, fixed before a laboratory is asked — then several Korean bodies quoted on one table.",
+                    "시험소에 묻기 전에 정한, 그 제품에 실제로 필요한 인증. 그다음 국내 기관 여러 곳의 견적을 표 하나로."),
 }
 
 
@@ -750,7 +752,8 @@ def related(v, KO):
 
 FOOT_V = [("fv1", "화장품 · K-뷰티"), ("fv2", "반도체 · 부품"),
           ("fv3", "원료 · 소재"), ("fv4", "건강기능식품 · 헬스케어"),
-          ("fv5", "수출입 물류 · 통관"), ("fv6", "제조 · 임가공")]
+          ("fv5", "수출입 물류 · 통관"), ("fv6", "제조 · 임가공"),
+          ("fv7", "수출 인증 · 시험 · 규제")]
 
 
 def footer(KO, guide_page=False, card=None):
@@ -781,6 +784,7 @@ def footer(KO, guide_page=False, card=None):
           <li><a href="../healthcare/" data-i18n="fv4">Health Supplements &amp; Healthcare</a></li>
           <li><a href="../logistics/" data-i18n="fv5">Export Logistics &amp; Customs</a></li>
           <li><a href="../manufacturing/" data-i18n="fv6">Custom Manufacturing &amp; Machining</a></li>
+          <li><a href="../compliance/" data-i18n="fv7">Export Compliance &amp; Certification</a></li>
         </ul>
       </div>
       <div class="foot-col">

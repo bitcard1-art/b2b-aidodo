@@ -23,8 +23,8 @@ GUIDE = {
             "각자 넘겨야 하는 자료만 다릅니다."),
     "cta1": ("Send an inquiry", "문의하기"),
     "cta2": ("Checklist before you write", "문의 전 준비물 보기"),
-    "note": ("Last updated 11 Dec 2026 · Applies to all four verticals and to both languages.",
-             "2026년 12월 11일 기준 · 네 업종 전용관과 한·영 양쪽에 똑같이 적용됩니다."),
+    "note": ("Last updated 11 Dec 2026 · Applies to all seven verticals and to both languages.",
+             "2026년 12월 11일 기준 · 일곱 업종 전용관과 한·영 양쪽에 똑같이 적용됩니다."),
     "board": [
         ("First check", "1차 확인", "30 min", "30분",
          "Korean business hours (KST)", "한국 업무시간(KST) 기준"),
@@ -261,6 +261,14 @@ GUIDE = {
                  "the finish is specified before or after the final cut.",
                  "보내기 전에 견적 가능한 묶음인지. 2D와 3D의 리비전 일치, 측정 방법이 붙은 CTQ 치수, 밀 시트가 있는 "
                  "재질 등급, 수량 구간, 그리고 후처리가 최종 가공 전인지 후인지."),
+                ("Export Compliance & Certification", "수출 인증 · 시험 · 규제",
+                 "Full formula or electrical specification · destination · existing certificate",
+                 "전성분 또는 전기 사양·목적국·보유 인증서",
+                 "Which route actually applies before a laboratory is asked: cosmetic or drug in the US, which registration "
+                 "holder the market requires, and whether the certificate that already exists can be varied or renewed "
+                 "instead of a new test being bought.",
+                 "시험소에 묻기 전에 어느 경로가 실제로 적용되는지. 미국에서 화장품인지 의약품인지, 그 시장이 요구하는 "
+                 "등록 명의자가 누구인지, 이미 있는 인증서를 새 시험 대신 변경·갱신할 수 있는지."),
             ],
         },
     },
@@ -333,10 +341,12 @@ GUIDE = {
             ("Which verticals are open right now?",
              "지금 어느 업종이 열려 있습니까?",
              "Cosmetics is the pilot line and is open. Semiconductor &amp; parts, raw materials &amp; ingredients, "
-             "export logistics &amp; customs and custom manufacturing &amp; machining are open for inquiry. Health "
+             "export logistics &amp; customs, custom manufacturing &amp; machining and export compliance &amp; "
+             "certification are open for inquiry. Health "
              "supplements &amp; healthcare is prepared as the "
              "next vertical and not open yet — each page says which one it is instead of implying a supplier list.",
-             "화장품이 파일럿 라인으로 열려 있습니다. 반도체·부품, 원료·소재, 수출입 물류·통관, 제조·임가공은 문의를 받고 "
+             "화장품이 파일럿 라인으로 열려 있습니다. 반도체·부품, 원료·소재, 수출입 물류·통관, 제조·임가공, 수출 "
+             "인증·시험·규제는 문의를 받고 "
              "있습니다. "
              "건강기능식품·헬스케어는 다음 업종으로 준비 중이며 아직 열지 않았습니다. 각 페이지는 공급사 목록이 있는 것처럼 "
              "보이게 하지 않고 상태를 그대로 적습니다."),

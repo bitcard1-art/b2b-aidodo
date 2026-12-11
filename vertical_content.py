@@ -1553,4 +1553,359 @@ VERTICALS = [
                      ("Assembly / other", "Assembly / other", "조립·기타")],
         },
     },
+    # ------------------------------------------------------------------ 07
+    {
+        "slug": "compliance",
+        "ko_slug": "인증",
+        "num": "07",
+        "name_en": "Export Compliance & Certification",
+        "name_ko": "수출 인증 · 시험 · 규제",
+        "status": ("Inquiry open", "문의 접수"),
+        "status_cls": "",
+        "title": ("Export Compliance, Testing & Registration · AIDODO Global Trade",
+                  "수출 인증·시험·규제 사전 진단 및 대행 매칭 · AIDODO Global Trade"),
+        "desc": ("Korean export compliance desk: the certificate, the test and the label rule a product actually needs is "
+                 "identified first — from the formula, the electrical specification and the destination — before any "
+                 "laboratory is asked. US MoCRA and FDA, EU CPNP, CE, REACH, FCC, UL, halal and ISO routes are checked "
+                 "against the file, then several Korean testing laboratories, certification bodies and registration "
+                 "consultancies are asked on the same lines and the answers come back as one quote and lead-time table. "
+                 "Full formula and circuit data travel only under a 24-month NCNDA; no margin is added to agency or test "
+                 "fees, and this desk issues no certificate.",
+                 "수출 인증·시험·규제 데스크. 시험소에 묻기 전에 처방·전기 사양·목적국을 기준으로 그 제품에 실제로 필요한 "
+                 "인증·시험·라벨 규정을 먼저 판별합니다. 미국 MoCRA·FDA, EU CPNP, CE, REACH, FCC, UL, 할랄, ISO 경로를 "
+                 "서류와 대조하고, 그다음 국내 시험소·인증기관·등록 대행사 여러 곳에 같은 항목으로 견적을 요청해 하나의 "
+                 "견적·기간 비교표로 돌려드립니다. 전성분과 회로 자료는 NCNDA 24개월 아래에서만 오가고, 대행비·시험비에 "
+                 "마진을 얹지 않으며, 이 데스크는 어떤 인증서도 발급하지 않습니다."),
+        "eyebrow": ("Vertical 07 · Export Compliance & Certification", "업종 07 · 수출 인증 · 시험 · 규제"),
+        "h1": ("The container is stopped by the test nobody ordered — not by the price.",
+               "선적을 세우는 것은 가격이 아니라, 아무도 주문하지 않은 시험입니다."),
+        "sub": ("A laboratory tests exactly what it is asked to test. Ask for the wrong test and the report comes back "
+                "valid and useless: a cosmetic tested to a food standard, a 2.4 GHz module certified without its antenna, "
+                "a supplement labelled as a cosmetic. So the route is fixed here first. Is the product a cosmetic or a "
+                "drug in the US? A cosmetic or a medical device in the EU? A radio device or a fixed appliance? Which "
+                "document can the body actually issue, and which one the importer already holds has to be renewed instead? "
+                "Only then does <b>one normalised request</b> go to several accredited Korean laboratories, certification "
+                "bodies and registration consultancies — same test items, same sample quantity, same market, and separate "
+                "lines for fee, lead time and exclusions, so the quotes can finally be compared. <b>No laboratory is named "
+                "on this page, no certificate is issued here, and the final judgment stays with the accredited body and "
+                "the importer of record.</b>",
+                "시험소는 시키는 것만 시험합니다. 잘못 시키면 성적서는 유효한데 아무 시장도 열지 못합니다. 식품 기준으로 "
+                "시험한 화장품, 안테나를 빼고 인증한 2.4GHz 모듈, 화장품처럼 라벨을 붙인 건기식이 그렇습니다. 그래서 이 "
+                "데스크는 경로를 먼저 고정합니다. 이 제품이 미국에서 화장품인지 의약품인지, EU에서 화장품인지 의료기기인지, "
+                "무선 기기인지 고정형 전기기기인지, 어떤 기관이 무엇을 발급할 수 있는지, 수입사가 이미 가진 서류는 갱신인지 "
+                "신규인지. 그다음에야 <b>같은 기준으로 정리한 요청 하나</b>가 국내 인정 시험소·인증기관·등록 대행사 여러 "
+                "곳으로 갑니다. 같은 시험 항목, 같은 시료 수량, 같은 시장, 그리고 수수료·기간·제외 항목을 각각 별도 줄로. "
+                "그래야 견적이 비로소 비교됩니다. <b>이 페이지에는 시험소 실명을 싣지 않고, 이 데스크는 어떤 인증서도 "
+                "발급하지 않으며, 최종 판단은 인정 기관과 수입자(Importer of Record)에게 있습니다.</b>"),
+        "note": ("No fee, lead time or laboratory name is published on this page. A test is priced only against a fixed "
+                 "formula or a fixed electrical specification and a named destination, and a certificate exists only as "
+                 "issued by the accredited body — never as a preview here.",
+                 "이 페이지에는 수수료, 기간, 시험소 실명을 싣지 않습니다. 시험은 처방이나 전기 사양이 고정되고 목적국이 "
+                 "정해진 뒤에만 견적되며, 인증서는 인정 기관이 발급한 것으로만 존재합니다. 이 페이지에서 미리 보여 주지 "
+                 "않습니다."),
+        "cta1": ("Send a product for a route check", "품목·목적국 진단 요청"),
+        "cta2": ("How quotes are compared", "견적 비교 방식"),
+        "cta2_href": "#rates",
+        "board": [
+            ("Route first", "경로 판별", "Formula · spec · market", "처방·사양·목적국",
+             "what applies, in writing", "무엇이 적용되는지 서면으로"),
+            ("Quotes", "견적", "Several bodies at once", "복수 기관 동시",
+             "same lines, one table", "같은 항목, 표 하나"),
+            ("Guardrail", "보호", "NCNDA 24 months", "NCNDA 24개월",
+             "full formula · circuit", "전성분·회로도"),
+            ("Fee", "보수", "No margin on test fees", "시험비 마진 없음",
+             "introduction fee on closing", "성사 시 소개 수수료"),
+        ],
+        "verify": {
+            "eyebrow": ("What decides whether a certificate opens the market",
+                        "인증서가 시장을 여는지를 가르는 것"),
+            "h2": ("Six things settled before a laboratory is asked anything.",
+                   "시험소에 무엇을 묻기 전에 정하는 여섯 가지."),
+            "lead": ("A test is the cheapest part of compliance and the easiest to buy twice. These six decide which test "
+                     "is the right one, who may issue it and whether the label survives the port — so they are settled "
+                     "first, in writing, and the request leaves only after that.",
+                     "시험은 규제 대응에서 가장 싸고, 가장 쉽게 두 번 사게 되는 부분입니다. 아래 여섯 가지가 어느 시험이 "
+                     "맞는 시험인지, 누가 발급할 수 있는지, 라벨이 통관에서 살아남는지를 가릅니다. 그래서 먼저 서면으로 "
+                     "정하고, 그 뒤에 요청을 보냅니다."),
+            "specs": [
+                ("Route", "경로",
+                 "What the product is, in the law of that market", "그 시장의 법에서 이 제품은 무엇인가",
+                 "The same tube is a cosmetic in the EU and becomes a drug in the US the moment it makes a therapeutic "
+                 "claim. The same lamp is a luminaire, a medical device or a children's toy depending on who uses it. "
+                 "The classification decides the directive, the label, the registration holder and the test — and it is "
+                 "written down before anything is priced, because a reclassification after the test is a second test.",
+                 "같은 튜브가 EU에서는 화장품이고, 치료 효능을 표방하는 순간 미국에서는 의약품이 됩니다. 같은 램프도 "
+                 "누가 쓰느냐에 따라 조명기구·의료기기·어린이 완구로 갈립니다. 이 분류가 적용 규정과 라벨, 등록 명의, "
+                 "시험을 정합니다. 그래서 가격을 말하기 전에 서면으로 정합니다. 시험 뒤의 재분류는 시험을 두 번 사는 "
+                 "일이기 때문입니다.",
+                 ["Cosmetic / drug", "Medical device", "Radio", "Toy"]),
+                ("Market", "목적국",
+                 "Which registration, and who is allowed to hold it", "어떤 등록이고, 누가 명의자가 될 수 있는가",
+                 "US cosmetics need a facility registration and a product listing under MoCRA, with a US agent, unless "
+                 "the small-business exemption applies. The EU needs a Responsible Person established in the Union and a "
+                 "CPNP notification before the first sale; the UK has its own SCPN. ASEAN, GCC, Japan and China each have "
+                 "their own holder. The Korean exporter cannot be the holder of most of them, and a file that ignores "
+                 "this is a file the customs broker rejects.",
+                 "미국 화장품은 소규모 사업자 예외가 아니면 MoCRA 시설 등록과 제품 리스팅이 필요하고, 미국 대리인(US "
+                 "agent)을 두어야 합니다. EU는 역내 책임자(Responsible Person)와 첫 판매 전 CPNP 신고가, 영국은 별도의 "
+                 "SCPN이 필요합니다. 아세안·GCC·일본·중국도 각자의 명의자가 있습니다. 한국 수출사는 대부분의 명의자가 될 "
+                 "수 없고, 이 점을 무시한 서류는 통관 대행사가 되돌려 보냅니다.",
+                 ["MoCRA", "CPNP · RP", "SCPN", "NMPA"]),
+                ("Basis", "근거 자료",
+                 "The one sheet every test rests on", "모든 시험이 올라가는 한 장",
+                 "The full formula with INCI names and percentage ranges, or the electrical specification — input and "
+                 "output, frequency, radio module and antenna, battery chemistry — or the nutrition composition per "
+                 "serving. A test is only as accurate as this sheet: a small change in a preservative level can void a "
+                 "preservative challenge test, and a different antenna voids a radio certificate.",
+                 "INCI 명칭과 함량 범위가 있는 전성분, 또는 전기 사양(입출력, 주파수, 무선 모듈과 안테나, 배터리 화학), "
+                 "또는 1회 제공량 기준 영양 성분입니다. 시험은 이 한 장만큼만 정확합니다. 방부제 함량이 조금만 달라져도 "
+                 "방부력 시험(challenge test)이 무효가 되고, 안테나가 바뀌면 무선 인증이 무효가 됩니다.",
+                 ["INCI + %", "Input / output", "RF module", "Nutrition"]),
+                ("Holder", "명의자",
+                 "Who is legally answerable after the sale", "판매 뒤 법적 책임을 지는 쪽",
+                 "The EU Responsible Person, the UK RP, the US agent, the Chinese filing entity, the Japanese marketing "
+                 "licence holder. Each is a contract and a name on a label, not a formality: adverse-event reporting and "
+                 "recall obligations land on that entity. So it is settled before the test is booked, not after the "
+                 "certificate arrives.",
+                 "EU 책임자(RP), 영국 RP, 미국 대리인, 중국 등록 명의자, 일본 제조판매업 라이선스 보유자입니다. 각각은 "
+                 "계약이고 라벨에 적히는 이름이며, 형식이 아닙니다. 이상반응 보고와 회수 의무가 그 주체에 떨어지기 "
+                 "때문입니다. 그래서 시험을 예약하기 전에 정하고, 인증서가 온 뒤에 정하지 않습니다.",
+                 ["EU RP", "US agent", "MAH", "Recall"]),
+                ("Label", "라벨",
+                 "The part that fails at the port", "통관에서 걸리는 부분",
+                 "Mandatory language, warnings, net content, manufacturer and importer address, batch code, period after "
+                 "opening or expiry — and the claims that change the product's legal class. A label approved in one "
+                 "market is not a label: the EU requires the RP's address, the US requires the responsible person, and a "
+                 "therapeutic claim turns a cosmetic into a drug that needs a different route entirely.",
+                 "의무 표기 언어, 경고, 내용량, 제조사·수입사 주소, 배치 코드, 개봉 후 사용기간 또는 유효기간, 그리고 "
+                 "제품의 법적 분류를 바꾸는 표방입니다. 한 시장에서 승인된 라벨은 라벨이 아닙니다. EU는 RP 주소를, "
+                 "미국은 책임자 표기를 요구하고, 치료 효능 표방은 화장품을 전혀 다른 경로가 필요한 의약품으로 바꿉니다.",
+                 ["Language", "Warnings", "Claims", "Batch / PAO"]),
+                ("Validity", "기간·유효성",
+                 "Two dates, and the trigger to re-test", "날짜 둘, 그리고 재시험 조건",
+                 "When the test can start — samples, documents and the laboratory's queue — and how long the result "
+                 "stands. Some certificates run three years, some are tied to the edition of a standard, and a formula "
+                 "change, a new model or a new antenna is a re-test rather than a variation. That date decides whether "
+                 "the launch slips.",
+                 "시험을 시작할 수 있는 날짜(시료·서류·시험소 대기열)와 그 결과가 유효한 기간입니다. 어떤 인증은 3년이고, "
+                 "어떤 인증은 규격 개정판에 묶여 있습니다. 처방 변경, 새 모델, 새 안테나는 변경 신고가 아니라 재시험입니다. "
+                 "출시가 밀리는지를 가르는 것이 이 날짜입니다.",
+                 ["Lead time", "3 years", "Standard rev.", "Re-test "]),
+            ],
+        },
+        "docs": {
+            "eyebrow": ("Package", "서류 묶음"),
+            "h2": ("The eight items an accredited body and a customs broker both read.",
+                   "인정 기관과 통관 대행사가 함께 읽는 여덟 가지"),
+            "lead": ("Each one is written by a different side, and each one can be correct while the set is wrong. The desk "
+                     "checks them as a set before the request goes out, and again before the certificate is filed.",
+                     "각 항목은 쓰는 주체가 다르고, 각각 맞아도 묶음으로는 틀릴 수 있습니다. 데스크는 요청이 나가기 전에, "
+                     "그리고 인증서를 제출하기 전에 한 번 더 세트로 점검합니다."),
+            "rows": [
+                ("Full formula sheet (INCI + %)", "전성분표(INCI·함량)", "Brand / manufacturer", "브랜드·제조사",
+                 "What is actually in the product", "제품에 실제로 든 것",
+                 "Percentages sum, restricted and allergen substances flagged, matches the artwork and the batch CoA",
+                 "함량 합계, 사용제한·알레르겐 성분 표시, 라벨 원안·배치 CoA와 일치하는지"),
+                ("Electrical specification and schematic", "전기 사양·회로도", "Hardware team", "하드웨어 팀",
+                 "What the test report is measured against", "성적서가 무엇을 기준으로 측정되는가",
+                 "Input/output, frequency, radio module and antenna, battery chemistry, and the exact model list",
+                 "입출력, 주파수, 무선 모듈·안테나, 배터리 화학, 그리고 시험 대상 모델 목록이 정확한지"),
+                ("Test report", "시험 성적서", "Accredited laboratory", "인정 시험소",
+                 "The measured values against a named standard", "지정 규격 대비 실측값",
+                 "Report number, standard and edition, sample identification, and the laboratory's accredited scope",
+                 "성적서 번호, 규격과 개정판, 시료 식별, 시험소의 인정 범위에 해당하는지"),
+                ("Declaration of conformity", "적합성 선언(DoC)", "Manufacturer or notified body", "제조사·인증기관",
+                 "That the directive is met, and by whom", "어떤 지침을 누가 충족했다고 선언하는가",
+                 "Directives and standards listed, signatory and date, and whether a notified body was actually involved",
+                 "적용 지침·규격 목록, 서명자와 날짜, 인증기관(Notified Body)이 실제로 개입했는지"),
+                ("Facility registration / listing", "시설 등록·제품 리스팅", "US agent / FDA", "미국 대리인·FDA",
+                 "MoCRA registration and product listing", "MoCRA 등록과 제품 리스팅",
+                 "Registration number, facility address matching the manufacturing site, one listing per SKU",
+                 "등록 번호, 제조 사업장과 일치하는 시설 주소, SKU별 리스팅 여부"),
+                ("CPNP notification and PIF", "CPNP 신고·PIF", "EU Responsible Person", "EU 책임자",
+                 "The product is notified before it is sold", "판매 전 신고되었는가",
+                 "RP name and address, product name and INCI, and the CPSR and PIF behind the notification",
+                 "RP 이름·주소, 제품명·INCI, 신고 뒤에 있는 안전성 평가(CPSR)와 PIF"),
+                ("SDS (GHS)", "SDS(GHS)", "Manufacturer / SDS author", "제조사·SDS 작성자",
+                 "Hazard, transport and handling", "유해성·운송·취급",
+                 "Language of the destination, section 14 transport classification, revision date, formula match",
+                 "목적국 언어, 14항 운송 분류, 개정일, 처방과 일치하는지"),
+                ("NCNDA (24 months)", "NCNDA(24개월)", "Both sides", "양측",
+                 "Formula and circuit stay confidential", "처방·회로의 비밀유지",
+                 "Signed before the first file moves; the SKUs, models and markets in scope are named",
+                 "첫 자료가 오가기 전 서명, 대상 SKU·모델·시장이 범위에 적혀 있는지"),
+            ],
+            "callout": ("Not a certificate", "인증서 아님",
+                        "Nothing on this page is a certificate, a legal opinion or a guarantee of approval. The certificate "
+                        "is issued by the accredited body alone, and the registration holder — EU Responsible Person, US "
+                        "agent, Chinese filing entity — is appointed by the exporter or the importer, not by this desk. "
+                        "What the desk does is narrow and written down: fix the route, complete the file, collect "
+                        "comparable quotes, and hand the engagement to a qualified body.",
+                        "이 페이지의 어떤 문장도 인증서, 법률 의견, 승인 보장이 아닙니다. 인증서는 인정 기관만 발급하고, "
+                        "등록 명의자(EU 책임자, 미국 대리인, 중국 등록 명의자)는 수출사나 수입사가 선임하며 이 데스크가 "
+                        "선임하지 않습니다. 데스크가 하는 일은 좁고 서면으로 남습니다. 경로를 고정하고, 서류를 완성하고, "
+                        "비교 가능한 견적을 모아, 자격 있는 기관에 연결하는 일입니다."),
+        },
+        "rates": {
+            "eyebrow": ("Quotes · how they are compared", "견적 · 비교 방식"),
+            "h2": ("Three quotes are comparable only when they contain the same lines.",
+                   "세 개의 견적은 같은 항목을 담고 있을 때만 비교할 수 있습니다."),
+            "lead": ("A laboratory quotes exactly the scope it is asked for: one includes the report and the other does "
+                     "not, one prices the retest and another charges for it later, one folds the local representative's "
+                     "fee into the total and one leaves it out. Before anything is compared, the request is normalised to "
+                     "the lines below, each with its own date — so what survives is a real difference and not a "
+                     "formatting one. Two to three bodies are chosen per product for the accredited scope the file "
+                     "actually needs; a body appears in a comparison only after it has answered in the standard lines.",
+                     "시험소는 요청받은 범위만 견적합니다. 어떤 곳은 성적서를 포함하고 어떤 곳은 빼며, 어떤 곳은 재시험을 "
+                     "미리 가격에 넣고 어떤 곳은 나중에 청구하며, 어떤 곳은 현지 대리인 비용을 총액에 넣고 어떤 곳은 "
+                     "빼놓습니다. 비교 전에 아래 항목으로 요청을 맞추고 항목마다 기준일을 붙입니다. 그래야 살아남는 "
+                     "차이가 서식 차이가 아니라 실제 차이입니다. 기관은 문의별로 그 서류에 실제로 필요한 인정 범위 "
+                     "기준으로 2~3곳을 고르고, 표준 항목으로 답한 곳만 비교표에 올립니다."),
+            "cols": (("What is compared", "비교 항목"),
+                     ("Cosmetics · US / EU", "화장품 · 미국·EU"),
+                     ("Electronics · EU / US", "전자 · EU·미국"),
+                     ("Food · supplements · halal", "식품·건기식·할랄")),
+            "rows": [
+                (("Scope quoted", "견적 범위"),
+                 ("MoCRA listing · CPNP notification · CPSR/PIF · label review", "MoCRA 등록·CPNP 신고·CPSR/PIF·라벨 검토"),
+                 ("CE EMC/LVD/RED test · FCC · UL/ETL · RoHS/REACH", "CE EMC/LVD/RED 시험·FCC·UL/ETL·RoHS/REACH"),
+                 ("FDA facility registration · FSVP · label · halal audit", "FDA 시설 등록·FSVP·라벨·할랄 심사")),
+                (("Fee unit", "수수료 단위"),
+                 ("per SKU per market, variants quoted as a separate line", "SKU·시장 단위, 파생 제품은 별도 항목"),
+                 ("per model and per test standard", "모델·시험 규격 단위"),
+                 ("per product and per site audit", "제품·사업장 심사 단위")),
+                (("Samples", "시료"),
+                 ("retail units per SKU, stated in the quote", "SKU당 완제품 수량을 견적에 명시"),
+                 ("units per model, plus a separately supplied module for radio", "모델당 수량, 무선은 모듈 별도 지급"),
+                 ("retail units plus batch and process records", "완제품과 배치·공정 기록")),
+                (("Lead time", "기간"),
+                 ("document review and challenge test shown separately", "서류 검토와 방부력 시험 기간을 구분"),
+                 ("test days, report issue and body review shown separately", "시험 일수·성적서 발급·기관 검토를 구분"),
+                 ("registration and site audit shown separately", "등록 기간과 심사 기간을 구분")),
+                (("Usually excluded", "보통 제외되는 항목"),
+                 ("translation, artwork change, local representative fee", "번역, 라벨 수정, 현지 대리인 비용"),
+                 ("sample shipping, retest after failure, factory audit", "시료 운송, 불합격 후 재시험, 공장 심사"),
+                 ("audit travel, annual renewal, additional testing", "심사 출장, 연간 갱신, 추가 시험")),
+                (("Validity", "유효기간"),
+                 ("quote 30 days; notification stands until the formula changes", "견적 30일, 신고는 처방 변경 전까지"),
+                 ("quote 30 days; certificate 3 years or the standard's revision", "견적 30일, 인증은 3년 또는 규격 개정 시"),
+                 ("quote 30 days; certificate 1–3 years", "견적 30일, 인증 1~3년")),
+                (("Paid to", "지급 대상"),
+                 ("the registration body, directly", "등록 기관에 직접"),
+                 ("the laboratory, directly", "시험소에 직접"),
+                 ("the certifier, directly", "인증기관에 직접")),
+            ],
+            "note": ("Same lines, one date", "같은 항목, 한 기준일",
+                     "What comes back is one table with the same lines in the same order, the differences named instead of "
+                     "buried in a total, and a quote date on every column. The client contracts with the body directly and "
+                     "pays it directly. The desk is paid an introduction fee only on an engagement that closes, at a rate "
+                     "agreed in writing and disclosed to both sides before the request is sent; no margin is added to the "
+                     "agency fee or the test fee, and nothing is charged upfront.",
+                     "돌려받는 것은 같은 항목이 같은 순서로 놓인 하나의 표, 총액에 묻지 않고 이름을 붙인 차이, 그리고 열마다 "
+                     "붙은 견적일입니다. 계약과 대금은 고객과 기관이 직접 합니다. 데스크는 성사된 건에 대해서만, 서면으로 "
+                     "합의한 요율의 소개 수수료를 받고, 그 사실은 요청을 보내기 전에 양측에 밝히며, 대행비와 시험비에 "
+                     "마진을 얹지 않습니다. 초기 비용은 없습니다."),
+        },
+        "flow": {
+            "eyebrow": ("How an engagement moves", "진행 순서"),
+            "h2": ("From a formula and a destination to a certificate the port accepts",
+                   "처방과 목적국에서 통관이 받아 주는 인증서까지"),
+            "lead": ("", ""),
+            "steps": [
+                ("Product and destination", "제품·목적국 접수",
+                 "The formula or the electrical specification, the destination markets, the model or SKU list, and any "
+                 "certificate you already hold. A photo of the current label helps more than a description of it.",
+                 "처방 또는 전기 사양, 목적국, 모델·SKU 목록, 이미 보유한 인증서입니다. 현재 라벨은 설명보다 사진 한 장이 "
+                 "정확합니다."),
+                ("Route check, in writing", "경로 판별(서면)",
+                 "Which regulation applies, which body may issue what, what is not needed at all — and what cannot be "
+                 "done for you: REACH registration belongs to the EU importer or an Only Representative, not to a Korean "
+                 "exporter. This note arrives before any quote does.",
+                 "어떤 규정이 적용되는지, 어떤 기관이 무엇을 발급할 수 있는지, 필요 없는 것은 무엇인지, 그리고 대신할 수 "
+                 "없는 것은 무엇인지 적습니다. REACH 등록은 EU 수입사나 유일대리인(Only Representative)의 몫이고 한국 "
+                 "수출사의 것이 아닙니다. 이 메모가 어떤 견적보다 먼저 도착합니다."),
+                ("NCNDA, then bodies", "NCNDA·기관 선정",
+                 "A one-page NCNDA is signed first, then two to three laboratories or consultancies are chosen for the "
+                 "accredited scope this file actually needs — not the largest name, the one whose scope covers this test "
+                 "and this market.",
+                 "1장짜리 NCNDA를 먼저 체결하고, 그다음 이 서류에 실제로 필요한 인정 범위를 가진 시험소·대행사 2~3곳을 "
+                 "고릅니다. 이름이 가장 큰 곳이 아니라, 이 시험과 이 시장을 인정 범위에 가진 곳입니다."),
+                ("One request, one table", "요청 하나, 비교표 하나",
+                 "The same normalised request goes to all of them on the same day and the answers come back as one "
+                 "table: fee, lead time, samples, exclusions and validity, each on its own line.",
+                 "같은 기준의 요청을 같은 날 모두에게 보내고, 답을 하나의 표로 받습니다. 수수료, 기간, 시료, 제외 항목, "
+                 "유효기간이 각각 별도 줄로 옵니다."),
+                ("Direct contract, certificate filed", "직접 계약·인증서 제출",
+                 "The client contracts with the body and pays it directly; the certificate is issued by the body and filed "
+                 "by the importer or the Responsible Person. The desk holds no certificate, no filing authority and no "
+                 "money.",
+                 "고객이 기관과 직접 계약하고 직접 지급합니다. 인증서는 기관이 발급하고 수입사나 책임자가 제출합니다. "
+                 "데스크는 인증서도, 제출 권한도, 대금도 보관하지 않습니다."),
+            ],
+        },
+        "scope": {
+            "eyebrow": ("Scope", "취급 범위"),
+            "h2": ("Five kinds of file, each blocked by a different document.",
+                   "다섯 가지 서류, 각각 다른 서류에서 막힙니다."),
+            "lead": ("Anything outside these five is answered honestly rather than stretched to fit. Medical device "
+                     "registration and pharmaceutical licensing are referred to a specialist, not handled here.",
+                     "이 다섯 밖의 건은 억지로 끼워 맞추지 않고 사실대로 답합니다. 의료기기 등록과 의약품 허가는 전문 "
+                     "기관으로 안내하며, 이 데스크가 직접 다루지 않습니다."),
+            "rows": [
+                ("Cosmetics and personal care", "화장품·퍼스널케어", "MoCRA · CPNP · ASEAN · Japan · China", "MoCRA·CPNP·아세안·일본·중국",
+                 "Facility registration and product listing for the US, a Responsible Person and CPNP notification for the "
+                 "EU, safety assessment and PIF behind both, notification in ASEAN, a marketing licence holder in Japan, "
+                 "and filing in China. The same SKU usually needs two or three of these at once.",
+                 "미국은 시설 등록과 제품 리스팅, EU는 책임자와 CPNP 신고, 둘 다의 뒤에 안전성 평가와 PIF, 아세안은 "
+                 "신고, 일본은 제조판매업 명의자, 중국은 등록·신고입니다. 같은 SKU가 보통 이 중 두세 개를 동시에 "
+                 "필요로 합니다."),
+                ("Electronics, PCB and radio", "전자·PCB·무선", "CE · FCC · UL/ETL · RoHS", "CE·FCC·UL/ETL·RoHS",
+                 "EMC and safety testing for CE, the radio equipment directive where a module transmits, FCC equipment "
+                 "authorisation for the US, UL or ETL as the safety mark a retailer asks for, and RoHS/REACH for the "
+                 "materials. A board with a module and an external antenna is tested as the combination, not as the module.",
+                 "CE는 EMC·안전 시험, 모듈이 송신하면 무선기기 지침(RED), 미국은 FCC 기기 인증, 유통사가 요구하는 안전 "
+                 "마크로 UL 또는 ETL, 소재는 RoHS·REACH입니다. 모듈과 외장 안테나가 붙은 보드는 모듈이 아니라 그 조합 "
+                 "그대로 시험합니다."),
+                ("Food, supplements and halal", "식품·건기식·할랄", "FDA · FSVP · EU notification · halal", "FDA·FSVP·EU 신고·할랄",
+                 "US facility registration and prior notice, FSVP duties that sit with the US importer, Supplement Facts "
+                 "labelling and claim rules, EU food supplement notification market by market, and halal certification "
+                 "where the buyer or the country requires it — including the audit of the site, not just the product.",
+                 "미국 시설 등록과 사전 통지, 미국 수입사에게 있는 FSVP 의무, 서플리먼트 표기(Supplement Facts)와 표방 "
+                 "규정, EU 시장별 건강기능식품 신고, 바이어나 국가가 요구할 때의 할랄 인증입니다. 할랄은 제품만이 아니라 "
+                 "사업장 심사까지 포함합니다."),
+                ("Chemicals, materials and SDS", "화학·소재·SDS", "REACH · CLP · K-REACH · GHS", "REACH·CLP·K-REACH·GHS",
+                 "SDS authoring to GHS in the destination language, CLP labelling for the EU, K-REACH registration and "
+                 "SDS duties in Korea, and SVHC communication. REACH registration itself can only be filed by the EU "
+                 "importer, a EU manufacturer or an Only Representative — so what is arranged here is the dossier and the "
+                 "Only Representative route, stated as such.",
+                 "목적국 언어의 GHS 기준 SDS 작성, EU CLP 라벨, 국내 K-REACH 등록과 SDS 의무, SVHC 정보 전달입니다. "
+                 "REACH 등록 자체는 EU 수입사·EU 제조사·유일대리인만 신고할 수 있으므로, 이 데스크가 준비하는 것은 "
+                 "등록 서류와 유일대리인 경로이며 그렇게 명시합니다."),
+                ("An existing certificate", "기존 인증 보완", "variation · extension · renewal", "변경·확장·갱신",
+                 "A certificate that already exists is often the cheaper route: a new model added to an existing report, a "
+                 "formula change handled as a variation, a standard revision checked against the current report, or a "
+                 "renewal that is still possible. It is checked before a new test is bought.",
+                 "이미 있는 인증서가 더 싼 길인 경우가 많습니다. 기존 성적서에 새 모델을 추가하는 일, 처방 변경을 변경 "
+                 "신고로 처리하는 일, 규격 개정을 현재 성적서와 대조하는 일, 아직 가능한 갱신입니다. 새 시험을 사기 전에 "
+                 "이것부터 확인합니다."),
+            ],
+        },
+        "inquiry": {
+            "eyebrow": ("Compliance inquiry", "인증·시험 문의"),
+            "h2": ("Send the product, the destination and the paperwork you already have.",
+                   "제품과 목적국, 이미 가진 서류를 보내 주십시오."),
+            "lead": ("A formula or a specification, a destination and a model list get the fastest route check. Without them "
+                     "the first reply is the list of what is missing — which is still faster than buying a test that opens "
+                     "no market.",
+                     "처방이나 사양, 목적국, 모델 목록이 있으면 진단이 가장 빠릅니다. 없으면 첫 회신이 빠진 항목 "
+                     "목록이 됩니다. 그래도 아무 시장도 열지 못하는 시험을 사는 것보다는 빠릅니다."),
+            "phQty": ("e.g. 3 SKUs / 2 models / 2 markets", "예: SKU 3개 / 모델 2개 / 시장 2곳"),
+            "cats": [("Cosmetics · MoCRA / CPNP", "Cosmetics · MoCRA / CPNP", "화장품 · MoCRA·CPNP"),
+                     ("Electronics · CE / FCC / UL", "Electronics · CE / FCC / UL", "전자 · CE·FCC·UL"),
+                     ("Food · supplements · halal", "Food · supplements · halal", "식품·건기식·할랄"),
+                     ("Chemicals · REACH / SDS", "Chemicals · REACH / SDS", "화학 · REACH·SDS"),
+                     ("ISO / corporate certification", "ISO / corporate certification", "ISO·기업 인증"),
+                     ("Existing certificate / other", "Existing certificate / other", "기존 인증 보완·기타")],
+        },
+    },
 ]
