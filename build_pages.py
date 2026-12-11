@@ -28,6 +28,8 @@ COMMON = {
     "brandSub": ("Global Trade · B2B Desk", "글로벌 트레이드 · B2B 데스크"),
     "navVert": ("All verticals", "업종별 전용관"),
     "navGov": ("Governance", "거래 통제"),
+    "navGuide": ("Guide", "이용안내"),
+    "footGuide": ("Visitor guide", "이용안내"),
     "navPrin": ("Trade principles", "거래 원칙"),
     "navCta": ("Send an inquiry", "문의하기"),
     "crumbHome": ("B2B sourcing desk", "B2B 소싱 데스크"),
@@ -173,7 +175,7 @@ def head(v, KO):
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230F172A'/%3E%3Cpath d='M20 44 32 20l12 24' stroke='%23fff' stroke-width='4' fill='none' stroke-linecap='square'/%3E%3Crect x='41' y='43' width='7' height='7' fill='%23B08344'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="../assets/b2b.css?v=20261211b">
+<link rel="stylesheet" href="../assets/b2b.css?v=20261211c">
 <script type="application/ld+json">
 {ld}
 </script>
@@ -182,7 +184,10 @@ def head(v, KO):
 """
 
 
-def header(KO):
+def header(KO, guide_page=False):
+    cta_href = "../#inquiry" if guide_page else "#inquiry"
+    guide_href = "./" if guide_page else "../guide/"
+    guide_ac = ' aria-current="page"' if guide_page else ""
     return f"""
 <header class="site-header">
   <div class="nav-inner">
@@ -196,6 +201,7 @@ def header(KO):
     <nav class="nav-links" aria-label="Main">
       <a href="../#verticals" data-i18n="navVert">{pair(KO, "navVert", COMMON["navVert"])}</a>
       <a href="../#governance" data-i18n="navGov">{pair(KO, "navGov", COMMON["navGov"])}</a>
+      <a href="{guide_href}" data-i18n="navGuide"{guide_ac}>{pair(KO, "navGuide", COMMON["navGuide"])}</a>
       <a href="../#principles" data-i18n="navPrin">{pair(KO, "navPrin", COMMON["navPrin"])}</a>
     </nav>
     <div class="lang-switch" role="group" aria-label="Language">
@@ -203,7 +209,7 @@ def header(KO):
       <button class="lang-btn" type="button" data-lang="ko" aria-pressed="false">KO</button>
     </div>
     <div class="nav-cta">
-      <a class="btn btn-primary btn-sm" href="#inquiry" data-i18n="navCta">{pair(KO, "navCta", COMMON["navCta"])}</a>
+      <a class="btn btn-primary btn-sm" href="{cta_href}" data-i18n="navCta">{pair(KO, "navCta", COMMON["navCta"])}</a>
     </div>
   </div>
 </header>
@@ -554,7 +560,8 @@ FOOT_V = [("fv1", "화장품 · K-뷰티"), ("fv2", "반도체 · 부품"),
           ("fv3", "원료 · 소재"), ("fv4", "건강기능식품 · 헬스케어")]
 
 
-def footer(KO):
+def footer(KO, guide_page=False):
+    guide_href = "./" if guide_page else "../guide/"
     for k, v in FOOT_V:
         KO[k] = v
     return f"""
@@ -583,6 +590,7 @@ def footer(KO):
       <div class="foot-col">
         <h4 data-i18n="footContact">{pair(KO, "footContact", COMMON["footContact"])}</h4>
         <ul>
+          <li><a href="{guide_href}" data-i18n="footGuide">{pair(KO, "footGuide", COMMON["footGuide"])}</a></li>
           <li><a href="mailto:{MAIL}">{MAIL}</a></li>
           <li><a href="{CARD}" target="_blank" rel="noopener" data-i18n="footCard">{pair(KO, "footCard", COMMON["footCard"])}</a></li>
           <li><a href="https://krsys.net" target="_blank" rel="noopener">krsys.net ↗</a></li>
@@ -638,7 +646,7 @@ def build_stub(v):
 <link rel="canonical" href="{SITE}/{slug}/">
 <meta http-equiv="refresh" content="0; url=../{slug}/">
 <link rel="alternate" hreflang="en" href="{SITE}/{slug}/">
-<link rel="stylesheet" href="../assets/b2b.css?v=20261211b">
+<link rel="stylesheet" href="../assets/b2b.css?v=20261211c">
 <style>
   body{{display:flex;align-items:center;justify-content:center;min-height:100vh;background:#0F172A;color:#fff;text-align:center;padding:24px;}}
   .stub{{max-width:520px;}}
@@ -661,7 +669,7 @@ def build_stub(v):
 
 
 def build_sitemap():
-    urls = [f"{SITE}/"] + [f"{SITE}/{v['slug']}/" for v in VERTICALS]
+    urls = [f"{SITE}/"] + [f"{SITE}/{v['slug']}/" for v in VERTICALS] + [f"{SITE}/guide/"]
     items = []
     for u in urls:
         pri = "1.0" if u == f"{SITE}/" else "0.9"

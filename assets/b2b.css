@@ -528,3 +528,67 @@
 
   /* ---------- dl rows: reset default dd indent ---------- */
   .rows .row dd{margin:0;}
+
+  /* ============================================================
+     Visitor guide (/guide/)
+     ============================================================ */
+  .guide-block + .guide-block{margin-top:44px;padding-top:42px;border-top:1px solid var(--line);}
+  .section--soft .guide-block + .guide-block{border-top-color:#DDE5EE;}
+  .guide-block{margin-top:38px;}
+  .guide-sub{margin-bottom:16px;}
+  .guide-sub .eyebrow{margin-bottom:12px;}
+  .guide-sub h3{font-size:clamp(19px,2.2vw,23px);color:var(--navy);letter-spacing:-0.025em;}
+  .guide-sub p{margin-top:9px;font-size:14px;line-height:1.68;color:var(--muted);max-width:54em;}
+  .flow-cap{
+    margin-top:14px;font-size:12.8px;line-height:1.68;color:var(--muted-2);
+    border-left:2px solid var(--line);padding-left:13px;max-width:70em;
+  }
+
+  /* checklist */
+  .chk-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  .chk-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px 22px;box-shadow:var(--shadow-sm);}
+  .chk-card h3{font-size:16.5px;color:var(--navy);letter-spacing:-0.02em;}
+  .chk-card > p{margin-top:7px;font-size:13.2px;line-height:1.62;color:var(--muted);}
+  .chk{margin-top:16px;display:grid;gap:11px;}
+  .chk li{display:grid;grid-template-columns:15px 1fr;gap:10px;font-size:13.6px;line-height:1.58;color:var(--slate);}
+  .chk li::before{
+    content:"";width:14px;height:14px;margin-top:3px;border:1.5px solid #C6D0DD;border-radius:4px;background:#fff;
+  }
+  .chk li b{display:block;color:var(--navy);font-weight:660;letter-spacing:-0.01em;}
+  .chk li small{display:block;margin-top:2px;font-size:12.2px;line-height:1.55;color:var(--muted-2);}
+
+  /* faq */
+  .faq{margin-top:6px;border-top:1px solid var(--line);}
+  .faq details{border-bottom:1px solid var(--line);}
+  .faq summary{
+    list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr 20px;gap:16px;align-items:start;
+    padding:18px 2px;font-size:15.5px;font-weight:650;color:var(--navy);letter-spacing:-0.018em;
+  }
+  .faq summary::-webkit-details-marker{display:none;}
+  .faq summary:hover{color:#1a2742;}
+  .faq summary::after{
+    content:"+";font-size:17px;font-weight:600;line-height:1.2;color:var(--gold);text-align:center;
+    transition:transform .15s;
+  }
+  .faq details[open] summary::after{content:"\2013";}
+  .faq .a{padding:0 32px 20px 2px;}
+  .faq .a p{font-size:13.9px;line-height:1.75;color:var(--muted);max-width:64em;}
+  .faq .a p b{color:var(--slate);font-weight:660;}
+
+  /* closing panel: h2 inside the navy exec card */
+  .exec-a h2{font-size:clamp(21px,2.5vw,27px);color:#fff;letter-spacing:-0.03em;}
+  .exec-a .eyebrow{color:var(--gold);margin-bottom:14px;}
+  .exec-a p{max-width:34em;}
+  .exec-b li b{color:#fff;font-weight:640;white-space:nowrap;}
+  .exec-b li span{flex:1;}
+
+  @media (max-width:920px){
+    .chk-grid{grid-template-columns:1fr;}
+    .guide-block + .guide-block{margin-top:32px;padding-top:32px;}
+  }
+  @media (max-width:620px){
+    .chk-card{padding:20px 17px;}
+    .faq summary{font-size:14.5px;padding:16px 0;gap:10px;}
+    .faq .a{padding:0 0 18px;}
+    .exec-b li{font-size:12.6px;}
+  }
