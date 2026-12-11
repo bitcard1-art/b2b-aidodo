@@ -863,8 +863,8 @@ VERTICALS = [
              "FCL · LCL · air", "FCL · LCL · 항공"),
             ("Partners", "제휴 포워더", "3–5 houses", "3~5곳",
              "Korean, screened", "국내 · 검증"),
-            ("Linked cargo", "연계 화물", "Cosmetics · parts", "화장품 · 부품",
-             "· ingredients", "· 원료"),
+            ("Linked cargo", "연계 화물", "Cosmetics · parts · ingredients", "화장품 · 부품 · 원료",
+             "from this desk", "이 데스크 3개 업종"),
         ],
         "verify": {
             "eyebrow": ("What stops a shipment after the rate is agreed",
