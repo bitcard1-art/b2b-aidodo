@@ -655,7 +655,7 @@
     display:block;margin-top:4px;font-size:10.5px;font-weight:700;letter-spacing:.11em;
     text-transform:uppercase;color:var(--muted-2);
   }
-  .panc-card-rule{width:24px;height:2px;background:var(--gold);border-radius:1px;margin:11px 0 9px;}
+  .panc-card-rule{display:block;width:24px;height:2px;background:var(--gold);border-radius:1px;margin:11px 0 9px;}
   .panc-card-role{display:block;font-size:13.2px;font-weight:660;line-height:1.44;color:var(--slate);letter-spacing:-.01em;}
   .panc-card-sub{display:block;margin-top:6px;font-size:11.6px;line-height:1.52;color:var(--muted-2);}
   .panc-card-badge{
