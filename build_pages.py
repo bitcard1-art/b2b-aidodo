@@ -57,6 +57,7 @@ COMMON = {
     "footGuide": ("Visitor guide", "이용안내"),
     "navPrin": ("Trade principles", "거래 원칙"),
     "navCta": ("Send an inquiry", "문의하기"),
+    "navAccount": ("Account", "내 계정"),
     "crumbHome": ("B2B sourcing desk", "B2B 소싱 데스크"),
     "trustOp": ("Operated by <b>Youngdo Lee</b> — Founder &amp; Chairman, KRSYS Inc.",
                 "<b>이영도</b> 운영 — 케이알시스 창업자 겸 의장"),
@@ -283,7 +284,7 @@ def head(v, KO):
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230F172A'/%3E%3Cpath d='M20 44 32 20l12 24' stroke='%23fff' stroke-width='4' fill='none' stroke-linecap='square'/%3E%3Crect x='41' y='43' width='7' height='7' fill='%23B08344'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="../assets/b2b.css?v=20261211o">
+<link rel="stylesheet" href="../assets/b2b.css?v=20261211p">
 <script type="application/ld+json">
 {ld}
 </script>
@@ -316,6 +317,10 @@ def header(KO, guide_page=False):
       <button class="lang-btn" type="button" data-lang="en" aria-pressed="true">EN</button>
       <button class="lang-btn" type="button" data-lang="ko" aria-pressed="false">KO</button>
     </div>
+    <a class="nav-account" href="https://cloud.aidodo.kr/account/" aria-label="Account · 내 계정">
+      <svg class="nav-acc-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.2" r="3.6"/><path d="M4.9 20a7.1 7.1 0 0 1 14.2 0"/></svg>
+      <span class="lbl" data-i18n="navAccount">{pair(KO, "navAccount", COMMON["navAccount"])}</span>
+    </a>
     <div class="nav-cta">
       <a class="btn btn-primary btn-sm" href="{cta_href}" data-i18n="navCta">{pair(KO, "navCta", COMMON["navCta"])}</a>
     </div>
@@ -938,7 +943,7 @@ def build_stub(v):
 <link rel="canonical" href="{SITE}/{slug}/">
 <meta http-equiv="refresh" content="0; url=../{slug}/">
 <link rel="alternate" hreflang="en" href="{SITE}/{slug}/">
-<link rel="stylesheet" href="../assets/b2b.css?v=20261211o">
+<link rel="stylesheet" href="../assets/b2b.css?v=20261211p">
 <style>
   body{{display:flex;align-items:center;justify-content:center;min-height:100vh;background:#0F172A;color:#fff;text-align:center;padding:24px;}}
   .stub{{max-width:520px;}}
