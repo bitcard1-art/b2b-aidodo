@@ -1,0 +1,819 @@
+# -*- coding: utf-8 -*-
+"""Content for the AIDODO Global Trade vertical pages (EN source + KO dictionary).
+Every string is a (english, korean) pair. The generator writes the English into
+the HTML and registers the Korean in the page's window.B2B_KO dictionary."""
+
+DOC_COLS = (("Document", "Issued by", "What it proves", "What the desk checks"),
+            ("서류", "발급 주체", "증명하는 것", "데스크 점검 항목"))
+
+VERTICALS = [
+    # ------------------------------------------------------------------ 01
+    {
+        "slug": "cosmetics",
+        "ko_slug": "화장품",
+        "num": "01",
+        "name_en": "K-Beauty & Cosmetics",
+        "name_ko": "화장품 · K-뷰티",
+        "status": ("Pilot — open", "파일럿 진행"),
+        "status_cls": "status--live",
+        "title": ("K-Beauty & Cosmetics B2B Sourcing · AIDODO Global Trade",
+                  "화장품 B2B 소싱 · AIDODO Global Trade"),
+        "desc": ("Korean cosmetics sourcing for importers: INCI, batch CoA, SDS, CFS and ISO 22716 screening, "
+                 "destination registration (EU CPNP, US MoCRA, ASEAN, GCC ECAS/Montaji, Japan), OEM/ODM private label, "
+                 "and a provisional PI before any price is discussed.",
+                 "해외 수입사를 위한 한국 화장품 소싱. 전성분·배치 CoA·SDS·CFS·ISO 22716 점검, 수입국 등록(EU CPNP, "
+                 "미국 MoCRA, 아세안, GCC ECAS·Montaji, 일본), OEM/ODM 자체 브랜드, 가격 이전의 가견적 PI."),
+        "eyebrow": ("Vertical 01 · K-Beauty & Cosmetics", "업종 01 · 화장품 · K-뷰티"),
+        "h1": ("One product track, one document set — and no claim that has to be defended.",
+               "제품 트랙 하나, 서류 한 세트, 방어할 효능 표방 없음."),
+        "sub": ("Cosmetics is the desk's pilot line: three soothing SKUs from a single Korean manufacturer, chosen because "
+                "they travel the same <b>cosmetics</b> route in the EU, the US, the GCC, Japan, Canada and ASEAN. "
+                "OEM/ODM private label is quoted the same way — formula, filling site, registration holder and label are "
+                "settled before a price is discussed.",
+                "화장품은 이 데스크의 파일럿 라인입니다. 한 제조사의 진정·수분 3종을 골랐고, EU·미국·GCC·일본·캐나다·아세안에서 "
+                "모두 <b>화장품</b> 단일 트랙으로 통과하기 때문입니다. OEM/ODM 자체 브랜드도 같은 방식으로 견적합니다. "
+                "처방, 충전 사이트, 등록 명의, 라벨을 먼저 확정하고 나서 가격을 말합니다."),
+        "note": ("No factory price, no MOQ figure and no supplier name is published on this page. A quote is issued only "
+                 "from a dated manufacturer price snapshot.",
+                 "이 페이지에는 공장 단가, MOQ 수치, 공급사 실명을 싣지 않습니다. 견적은 기준일이 있는 제조사 단가표가 "
+                 "확인된 뒤에만 발급합니다."),
+        "cta1": ("Send a cosmetics inquiry", "화장품 소싱 문의"),
+        "cta2": ("See the pilot line", "파일럿 라인 보기"),
+        "cta2_href": "../#pilot",
+        "board": [
+            ("Document set", "기본 서류", "INCI · CoA · SDS · CFS", "전성분 · CoA · SDS · CFS",
+             "ISO 22716 / CGMP", "ISO 22716 / CGMP"),
+            ("Pilot SKUs", "파일럿 SKU", "3 soothing formats", "진정·수분 3종",
+             "Ampoule · cream · sheet mask", "앰플 · 크림 · 시트마스크"),
+            ("Quote basis", "견적 근거", "Dated snapshot", "확정 단가표",
+             "Provisional PI, 14 days", "가견적 PI, 14일 유효"),
+            ("Model", "운영 방식", "No stock", "재고 없음",
+             "FOB success fee", "FOB 기준 성과 보수"),
+        ],
+        "verify": {
+            "eyebrow": ("What the importer is asked for", "수입사가 실제로 요구받는 것"),
+            "h2": ("The checks that decide whether the container leaves on time.",
+                   "컨테이너가 제때 뜨는지를 가르는 점검 항목."),
+            "lead": ("Cosmetics are cheap to make and expensive to register badly. These are the six things a customs broker, "
+                     "a notified body or a retailer's QA team will ask for once the price is agreed.",
+                     "화장품은 만들기는 싸고, 등록을 잘못하면 비쌉니다. 가격이 정해진 뒤 통관 대행사, 인증기관, 유통사 QA가 "
+                     "실제로 요구하는 여섯 가지입니다."),
+            "specs": [
+                ("Composition", "성분",
+                 "INCI and restricted ingredients", "전성분과 사용 제한 원료",
+                 "Full INCI and the percentage band of each ingredient, checked against the destination's prohibited and "
+                 "restricted list — EU Annex II, Korea's cosmetic safety standards, Japan's ingredient standards. A formula "
+                 "that is legal in Seoul can be a rejection in Jakarta.",
+                 "전성분과 성분별 배합 비율 구간을 수입국의 사용금지·제한 원료 목록과 대조합니다. EU Annex II, 국내 화장품 "
+                 "안전기준, 일본 성분 기준입니다. 서울에서 적법한 처방이 자카르타에서는 반려 사유가 됩니다.",
+                 ["INCI", "Annex II", "Restricted list"]),
+                ("Quality", "품질",
+                 "Manufacturing site and GMP", "제조 사이트와 GMP",
+                 "Who fills the product and under which certificate: ISO 22716 or the US CGMP route. The certificate has to "
+                 "cover the site that actually fills, not the brand owner's office.",
+                 "누가 충전하고 어떤 인증 아래에서 만드는지 확인합니다. ISO 22716 또는 미국 CGMP입니다. 인증서는 실제로 충전하는 "
+                 "사이트를 덮어야 하고, 브랜드 오너의 사무실을 덮어서는 안 됩니다.",
+                 ["ISO 22716", "CGMP", "Batch CoA"]),
+                ("Registration", "등록",
+                 "Who holds the notification in each market", "시장별 등록 명의",
+                 "EU CPNP needs a Responsible Person inside the Union. The US MoCRA route needs facility registration and "
+                 "product listing. ASEAN, GCC (ECAS/Montaji), Japan and Canada each have their own holder and their own label. "
+                 "The desk checks who holds each one before the documents are sent.",
+                 "EU CPNP는 역내 책임자(RP)가 필요합니다. 미국 MoCRA는 시설 등록과 제품 리스팅이 필요합니다. 아세안, GCC"
+                 "(ECAS·Montaji), 일본, 캐나다는 각각 다른 명의와 라벨을 요구합니다. 서류를 보내기 전에 각 시장의 명의자를 "
+                 "확인합니다.",
+                 ["CPNP", "MoCRA", "ASEAN", "ECAS", "Japan MAH"]),
+                ("Claims", "표방",
+                 "What the label is allowed to say", "라벨이 말해도 되는 것",
+                 "A calming claim is marketing; a wrinkle-reduction claim is a functional cosmetics review in Korea and a drug "
+                 "claim in the US. The pilot SKUs were chosen to avoid the second kind entirely — no efficacy dossier, no OTC route.",
+                 "진정 표방은 마케팅이지만, 주름 개선 표방은 국내에서는 기능성 화장품 심사, 미국에서는 의약품 표방입니다. "
+                 "파일럿 SKU는 두 번째 종류를 아예 피하도록 골랐습니다. 효능 입증 자료도, OTC 트랙도 없습니다.",
+                 ["Claims", "Functional review", "OTC"]),
+                ("Packaging", "포장",
+                 "Primary packaging and fill", "1차 포장과 충전",
+                 "Pump, airless, dropper or tube: the packaging supplier, its material statement, and the separate minimum for "
+                 "the component versus the bulk. Packaging usually carries the longer lead time, not the formula.",
+                 "펌프, 에어리스, 스포이드, 튜브. 포장 공급사와 소재 성명, 그리고 내용물과 부품의 최소 주문량이 따로 있다는 점을 "
+                 "확인합니다. 리드타임이 긴 쪽은 대개 처방이 아니라 포장입니다.",
+                 ["Primary pack", "Fill", "Lead time"]),
+                ("OEM / ODM", "OEM / ODM",
+                 "Private label without losing the formula", "처방을 잃지 않는 자체 브랜드",
+                 "Formula ownership, exclusivity and development rounds are agreed under NDA before a sample is made. The "
+                 "registration holder, the label owner and the brand owner are three different names on the paperwork, and all "
+                 "three must be settled in writing.",
+                 "샘플을 만들기 전에 NDA 아래에서 처방 소유권, 독점 여부, 개발 차수를 합의합니다. 등록 명의자, 라벨 소유자, "
+                 "브랜드 오너는 서류상 서로 다른 이름이고, 셋 다 서면으로 정리되어야 합니다.",
+                 ["OEM", "ODM", "NDA", "Exclusivity"]),
+            ],
+        },
+        "docs": {
+            "eyebrow": ("Document pack", "서류 세트"),
+            "h2": ("Per SKU, per batch — the pack that goes to the importer",
+                   "SKU별, 배치별 — 수입사로 넘어가는 서류 세트"),
+            "lead": ("These are the documents the desk collects and checks for a cosmetics shipment. None of them is issued "
+                     "by the desk.",
+                     "화장품 선적 때 데스크가 모아서 확인하는 서류입니다. 이 가운데 데스크가 발급하는 서류는 없습니다."),
+            "rows": [
+                ("Full INCI / formula", "전성분·처방", "Manufacturer", "제조사",
+                 "The composition the label and the notification are built on", "라벨과 등록의 근거가 되는 조성",
+                 "Restricted-ingredient check per destination; allergen labelling", "수입국별 사용제한 원료 확인, 알레르겐 표시"),
+                ("Batch CoA", "배치 CoA", "Manufacturer QC", "제조사 품질팀",
+                 "That this batch met the specification", "이 배치가 규격에 들어왔다는 것",
+                 "Batch number and date match the invoice lot; the parameters are actually listed", "배치 번호·제조일이 인보이스 로트와 일치하는지, 항목이 실제로 적혀 있는지"),
+                ("SDS (GHS)", "SDS (GHS)", "Manufacturer", "제조사",
+                 "Hazard and transport classification", "유해성·운송 분류",
+                 "Language, version and cosmetic-use scope", "언어, 개정판, 화장품 용도 범위"),
+                ("CFS — Certificate of Free Sale", "CFS — 자유판매증명", "MFDS / Korean authority", "식약처",
+                 "The product is legally sold in Korea", "한국에서 적법하게 판매된다는 것",
+                 "Product name and manufacturer match the PI", "제품명·제조사가 PI와 일치하는지"),
+                ("ISO 22716 / CGMP certificate", "ISO 22716 / CGMP 인증서", "Certification body", "인증기관",
+                 "The filling site works to cosmetics GMP", "충전 사이트가 화장품 GMP로 운영된다는 것",
+                 "Site address, scope and validity date", "사이트 주소, 인증 범위, 유효기간"),
+                ("Stability and micro test", "안정성·미생물 시험", "Third-party lab", "제3자 시험기관",
+                 "The shelf life and PAO claim", "유통기한과 개봉 후 사용기간의 근거",
+                 "Accelerated vs real-time; test date against shipment date", "가속·실시간 구분, 시험일과 선적일의 간격"),
+                ("Artwork and label proof", "라벨·아트워크 시안", "Manufacturer / brand", "제조사·브랜드",
+                 "The label says what the market requires", "라벨이 수입국 요건을 담고 있다는 것",
+                 "Mandatory warnings, language, RP name and address", "필수 경고, 언어, 책임자(RP) 이름·주소"),
+                ("Packaging specification", "포장 사양서", "Component supplier", "부품 공급사",
+                 "The component fits the fill line and the market", "부품이 충전 라인과 시장에 맞는다는 것",
+                 "Material statement, recyclability claim, drop test", "소재 성명, 재활용 표방, 낙하 시험"),
+            ],
+            "callout": ("Provisional", "가견적",
+                        "No factory price is published here. A cosmetics quote is issued only from a dated manufacturer price "
+                        "snapshot, as a provisional proforma invoice valid 14 days, with freight and insurance on the buyer's "
+                        "account under FOB. Trial quantities are a target until the manufacturer confirms them in writing.",
+                        "이 페이지에는 공장 단가를 싣지 않습니다. 화장품 견적은 기준일이 있는 제조사 단가표가 확인된 뒤에만, "
+                        "유효기간 14일의 가견적 프로포마 인보이스로 발급합니다. 운임·보험은 FOB 기준 바이어 부담입니다. 테스트 "
+                        "수량은 제조사가 서면으로 확인하기 전까지 목표입니다."),
+        },
+        "flow": {
+            "eyebrow": ("How an order moves", "주문이 움직이는 순서"),
+            "h2": ("Four steps. No step is skipped for speed.", "네 단계. 빠르게 하려고 건너뛰는 단계는 없습니다."),
+            "lead": ("", ""),
+            "steps": [
+                ("Inquiry", "문의",
+                 "SKU or formula, destination market, quantity band and the date you need it. A reference product or a "
+                 "photo is enough to start.",
+                 "SKU 또는 처방, 수입국, 수량 구간, 필요한 시점. 참고 제품이나 사진 한 장이면 시작할 수 있습니다."),
+                ("Screening", "스크리닝",
+                 "The manufacturer's document pack is checked against the destination requirement before anything is quoted.",
+                 "견적을 말하기 전에 제조사 서류 세트를 수입국 요건과 대조합니다."),
+                ("Provisional PI", "가견적 PI",
+                 "Issued from a dated price snapshot: Incoterms, validity, document list and the terms that are not agreed yet.",
+                 "기준일이 있는 단가표로 발급합니다. 인코텀즈, 유효기간, 서류 목록, 아직 합의되지 않은 조건을 함께 적습니다."),
+                ("Sample to order", "샘플에서 주문까지",
+                 "A sample round, then the order is confirmed on a PI. Freight and insurance stay on the buyer's account under FOB.",
+                 "샘플 검토 후 PI로 주문을 확정합니다. FOB 기준 운임·보험은 바이어 부담입니다."),
+            ],
+        },
+        "scope": {
+            "eyebrow": ("Destination notes", "수입국 메모"),
+            "h2": ("The same product, six different paperwork routes.", "같은 제품, 여섯 개의 다른 서류 경로."),
+            "lead": ("Screening notes, not legal advice. The importer's registration agent has the final word in each market.",
+                     "점검용 메모이며 법률 자문이 아닙니다. 각 시장의 최종 판단은 수입사의 등록 대행사에 있습니다."),
+            "rows": [
+                ("European Union", "유럽연합", "CPNP · RP · PIF", "CPNP · RP · PIF",
+                 "Notification through CPNP before placing on the market, a Responsible Person established in the EU, and a "
+                 "Product Information File with a safety assessment kept available. The label is in the language of the member "
+                 "state of sale.",
+                 "판매 전 CPNP 통보, EU 역내 책임자(RP), 안전성 평가를 포함한 제품정보파일(PIF) 보관. 라벨은 판매 회원국 언어로 "
+                 "표기합니다."),
+                ("United States", "미국", "MoCRA · FDA", "MoCRA · FDA",
+                 "Cosmetics are not pre-approved, but MoCRA brought facility registration and product listing, adverse-event "
+                 "reporting and safety substantiation. A claim that crosses into drug territory changes the route entirely.",
+                 "화장품은 사전 승인 대상이 아니지만, MoCRA로 시설 등록·제품 리스팅, 부작용 보고, 안전성 입증 의무가 생겼습니다. "
+                 "의약품 영역을 넘는 표방은 경로 자체를 바꿉니다."),
+                ("ASEAN", "아세안", "ACD · national notification", "ACD · 국가별 통보",
+                 "Notification per member state under the ASEAN Cosmetic Directive, with a local responsible entity and "
+                 "local-language labelling.",
+                 "아세안 화장품 지침(ACD)에 따라 회원국별로 통보하고, 현지 책임 주체와 현지어 라벨이 필요합니다."),
+                ("GCC", "GCC", "ECAS · Montaji", "ECAS · Montaji",
+                 "Product registration and conformity through the Gulf systems, with Arabic labelling and an in-market "
+                 "responsible party.",
+                 "걸프 시스템으로 제품 등록·적합성 확인을 하고, 아랍어 라벨과 역내 책임 주체가 필요합니다."),
+                ("Japan", "일본", "Licence · notification", "허가 · 신고",
+                 "A marketing authorisation holder in Japan, ingredient compliance against the Japanese standards, and import "
+                 "notification per product.",
+                 "일본 내 제조판매업 허가 법인, 일본 성분 기준에 대한 적합성, 제품별 수입 신고가 필요합니다."),
+                ("Canada", "캐나다", "CNF · Hotlist", "CNF · Hotlist",
+                 "Cosmetic Notification Form to Health Canada, an ingredient check against the Cosmetic Ingredient Hotlist, "
+                 "and bilingual labelling.",
+                 "헬스캐나다 화장품 신고서(CNF), 사용제한 성분 목록(Hotlist) 대조, 영어·불어 병기 라벨이 필요합니다."),
+            ],
+        },
+        "inquiry": {
+            "eyebrow": ("Cosmetics inquiry", "화장품 소싱 문의"),
+            "h2": ("Tell us the market and the quantity band. We will tell you what is missing.",
+                   "시장과 수량 구간을 알려 주십시오. 빠진 것이 무엇인지 답해 드립니다."),
+            "lead": ("Whether you are importing Korean skincare or building a private label, the first reply is the same: what "
+                     "the documents show, what the destination requires, and where the two do not meet yet.",
+                     "한국 스킨케어를 수입하려는 쪽이든 자체 브랜드를 만들려는 쪽이든 첫 회신은 같습니다. 서류에 무엇이 찍혀 "
+                     "있는지, 수입국이 무엇을 요구하는지, 아직 둘이 어디서 만나지 못하는지."),
+            "cats": [                     ("Ready SKU (pilot line)", "Ready SKU · pilot line", "파일럿 SKU"),
+                     ("OEM / ODM private label", "OEM/ODM private label", "OEM/ODM 자체 브랜드"),
+                     ("Formula or sample only", "Formula or sample only", "처방·샘플만"),
+                     ("Other cosmetics", "Other cosmetics", "기타 화장품")],
+        },
+    },
+
+    # ------------------------------------------------------------------ 02
+    {
+        "slug": "semiconductor",
+        "ko_slug": "반도체",
+        "num": "02",
+        "name_en": "Semiconductor & Parts",
+        "name_ko": "반도체 · 부품",
+        "status": ("Inquiry open", "문의 접수"),
+        "status_cls": "",
+        "title": ("Semiconductor Parts & Materials Sourcing · AIDODO Global Trade",
+                  "반도체 부품·소재 소싱 · AIDODO Global Trade"),
+        "desc": ("Korean sourcing for semiconductor packaging and test consumables, equipment spare parts, precision-machined "
+                 "components and near-wafer materials: drawing-first quotation, material certificates, FAI, cleanroom and "
+                 "RoHS/REACH documentation, second-source and EOL checks.",
+                 "반도체 패키징·테스트 소모품, 장비 예비품, 정밀 가공 부품, 웨이퍼 인접 소재의 한국 소싱. 도면 기반 견적, 재질 "
+                 "증명서, FAI, 청정도, RoHS·REACH 서류, 2차 소스·EOL 점검."),
+        "eyebrow": ("Vertical 02 · Semiconductor & Parts", "업종 02 · 반도체 · 부품"),
+        "h1": ("A part number is not a specification. Send the drawing.",
+               "품번은 사양이 아닙니다. 도면을 보내 주십시오."),
+        "sub": ("This vertical covers the unglamorous half of the supply chain: packaging and test consumables, equipment spare "
+                "parts, precision-machined components and the materials that wear out. A quote is made from a drawing revision "
+                "and a quantity band, not from a part number typed into a search box. <b>No supplier is named on this page</b> — "
+                "a manufacturer is introduced per inquiry, under NCNDA.",
+                "이 업종은 공급망에서 눈에 덜 띄는 절반을 다룹니다. 패키징·테스트 소모품, 장비 예비품, 정밀 가공 부품, 그리고 "
+                "닳아서 교체되는 소재입니다. 견적은 검색창에 품번을 넣어 만드는 것이 아니라, 도면 리비전과 수량 구간에서 "
+                "나옵니다. <b>이 페이지에는 공급사 실명을 싣지 않습니다.</b> 제조사는 문의별로 NCNDA 아래에서 소개합니다."),
+        "note": ("No part number, factory price or supplier name appears on this page. A quote exists only after a drawing "
+                 "revision and a dated manufacturer price snapshot.",
+                 "이 페이지에는 품번, 공장 단가, 공급사 실명을 싣지 않습니다. 견적은 도면 리비전과 기준일이 있는 제조사 단가표가 "
+                 "확인된 뒤에만 존재합니다."),
+        "cta1": ("Send a parts inquiry", "부품 소싱 문의"),
+        "cta2": ("What we screen", "점검 항목 보기"),
+        "cta2_href": "#verify",
+        "board": [
+            ("Quote basis", "견적 근거", "Drawing revision", "도면 리비전",
+             "2D/3D + datasheet", "2D/3D + 데이터시트"),
+            ("Material proof", "재질 증명", "Mill certificate", "밀 시트",
+             "EN 10204 3.1", "EN 10204 3.1"),
+            ("Compliance", "규제", "RoHS · REACH · 3TG", "RoHS · REACH · 3TG",
+             "per part, dated", "부품별 · 기준일"),
+            ("Continuity", "지속 공급", "Second source", "2차 소스",
+             "EOL / last-time-buy", "EOL · 최종구매"),
+        ],
+        "verify": {
+            "eyebrow": ("What the line asks before it approves a part", "라인이 부품을 승인하기 전에 묻는 것"),
+            "h2": ("Five things get a part rejected. None of them is the price.",
+                   "부품이 반려되는 이유 다섯 가지. 가격은 그중에 없습니다."),
+            "lead": ("A cheaper part that fails incoming inspection costs more than the part. These are the checks made before a "
+                     "quote is issued, so that the sample round is the first time the part is tested, not the first time the "
+                     "questions are asked.",
+                     "수입 검사에서 떨어지는 싼 부품은 부품값보다 비쌉니다. 견적 전에 확인하는 항목이며, 그래야 샘플 단계가 "
+                     "부품을 처음 시험하는 자리가 되고, 질문을 처음 던지는 자리가 되지 않습니다."),
+            "specs": [
+                ("Specification", "사양",
+                 "Drawing revision and tolerance", "도면 리비전과 공차",
+                 "A 2D drawing with revision, a 3D model, the critical-to-quality dimensions and the GD&amp;T callouts. If the "
+                 "revision is not fixed, two suppliers quote two different parts — and the buyer finds out at incoming inspection.",
+                 "리비전이 있는 2D 도면, 3D 모델, 핵심 품질 특성 치수, GD&amp;T 표기. 리비전이 고정되지 않으면 두 공급사가 서로 다른 "
+                 "부품을 견적하고, 바이어는 수입 검사에서야 그 사실을 알게 됩니다.",
+                 ["Drawing rev.", "GD&amp;T", "CTQ"]),
+                ("Material", "재질",
+                 "What the mill certificate actually proves", "밀 시트가 실제로 증명하는 것",
+                 "Heat number, chemistry and mechanical properties per EN 10204 3.1 — and what it does not prove: machining, "
+                 "heat treatment after machining, surface finish, or that the certificate belongs to this lot. For ceramics and "
+                 "polymers, the grade and the manufacturer's own CoA matter more than the trade name.",
+                 "EN 10204 3.1에 따른 히트 번호, 화학 성분, 기계적 성질. 그리고 그것이 증명하지 않는 것: 가공, 가공 후 열처리, "
+                 "표면 조도, 이 인증서가 이 로트의 것이라는 점. 세라믹과 폴리머는 상품명보다 등급과 제조사 자체 CoA가 더 "
+                 "중요합니다.",
+                 ["EN 10204 3.1", "Heat No.", "SUS316L", "Al2O3", "PEEK"]),
+                ("Cleanliness", "청정도",
+                 "Cleanroom class and cleaning method", "청정도 등급과 세정 방법",
+                 "ISO 14644 class of the machining and assembly area, the cleaning or passivation step, particle limits where the "
+                 "part touches a wafer, vacuum or plasma cleaning, and ESD-safe packaging for anything electrical.",
+                 "가공·조립 구역의 ISO 14644 등급, 세정·패시베이션 공정, 웨이퍼에 닿는 부품의 파티클 허용치, 진공·플라즈마 세정, "
+                 "전기 부품의 ESD 포장까지 확인합니다.",
+                 ["ISO 14644", "Particle", "ESD"]),
+                ("Inspection", "검사",
+                 "FAI, CMM and the sampling plan", "FAI, CMM, 샘플링 계획",
+                 "A first-article inspection report against the drawing, CMM data for the critical dimensions, the sampling level "
+                 "for the production lot, and the calibration status of the gauges that produced the numbers.",
+                 "도면 대비 초도품 검사(FAI) 성적서, 핵심 치수의 CMM 데이터, 양산 로트의 샘플링 수준, 그 숫자를 만든 측정기의 "
+                 "교정 상태까지 확인합니다.",
+                 ["FAI", "CMM", "AQL", "Calibration"]),
+                ("Compliance", "규제",
+                 "RoHS, REACH, conflict minerals — and export control", "RoHS, REACH, 분쟁광물, 수출통제",
+                 "Per-part RoHS and REACH SVHC declarations with a date, China RoHS and Prop 65 where the buyer's market needs "
+                 "them, and CMRT for 3TG. Export-control classification is not decided by the desk: it is confirmed with the "
+                 "manufacturer and, where needed, a classification body.",
+                 "부품별 RoHS·REACH SVHC 신고서와 기준일, 바이어 시장에 따라 중국 RoHS·Prop 65, 3TG에 대한 CMRT. 수출통제 "
+                 "판정은 데스크가 하지 않습니다. 제조사와, 필요한 경우 판정 기관을 통해 확인합니다.",
+                 ["RoHS", "REACH", "CMRT", "Export control"]),
+                ("Continuity", "지속 공급",
+                 "Second source before the first shortage", "첫 공급 중단 전에 2차 소스",
+                 "A cross-reference or a qualified alternate, the manufacturer's PCN/EOL notice period, last-time-buy quantity, "
+                 "tooling ownership and NRE, and whether the part is made to order or held in stock. A part that cannot be "
+                 "re-ordered is a design risk, not a purchasing one.",
+                 "크로스 레퍼런스 또는 검증된 대체품, 제조사의 PCN·EOL 통보 기간, 최종구매 수량, 금형·공구 소유권과 NRE, 수주생산인지 "
+                 "재고 보유인지. 다시 주문할 수 없는 부품은 구매 리스크가 아니라 설계 리스크입니다.",
+                 ["Second source", "PCN", "EOL", "Tooling"]),
+            ],
+        },
+        "docs": {
+            "eyebrow": ("Document pack", "서류 세트"),
+            "h2": ("The paperwork an incoming inspection asks for", "수입 검사가 요구하는 서류"),
+            "lead": ("The desk collects this per part and per lot. Where a manufacturer cannot issue one of these, the gap is "
+                     "reported as a gap.",
+                     "부품별, 로트별로 모으는 서류입니다. 제조사가 발급할 수 없는 항목이 있으면, 그것을 없는 그대로 보고합니다."),
+            "rows": [
+                ("Drawing (revision controlled)", "도면(리비전 관리)", "Buyer / manufacturer", "바이어·제조사",
+                 "The only valid specification", "유일하게 유효한 사양",
+                 "Revision quoted on the PO, not only in an email", "리비전이 PO에 적혀 있는지(메일만이 아니라)"),
+                ("Datasheet / specification", "데이터시트·사양서", "Manufacturer", "제조사",
+                 "The performance limits of the part", "부품의 성능 한계",
+                 "Parameters match the tool or assembly, not a similar part", "유사 부품이 아니라 해당 장비·조립품과 일치하는지"),
+                ("Material certificate 3.1", "재질 증명서 3.1", "Mill / material maker", "밀·소재 제조사",
+                 "Heat number, chemistry, mechanicals", "히트 번호, 화학 성분, 기계적 성질",
+                 "Heat number on the certificate matches the parts and the CoC", "인증서의 히트 번호가 부품·CoC와 일치하는지"),
+                ("CoC / CoA", "CoC / CoA", "Manufacturer", "제조사",
+                 "Conformance of this lot to the specification", "이 로트가 사양에 적합하다는 것",
+                 "Lot and date code; scope covers all characteristics", "로트·데이트 코드, 모든 특성을 포함하는 범위인지"),
+                ("FAI / dimensional report", "FAI·치수 성적서", "Manufacturer", "제조사",
+                 "The actual measured values", "실제 측정값",
+                 "Critical dimensions present; gauge calibration current", "핵심 치수 포함, 측정기 교정 유효"),
+                ("Cleanroom and cleaning record", "청정도·세정 기록", "Manufacturer", "제조사",
+                 "The claimed cleanliness", "주장하는 청정도",
+                 "Class, method and date; packaging matches the claim", "등급·방법·일자, 포장이 주장과 일치하는지"),
+                ("RoHS / REACH declaration", "RoHS·REACH 신고서", "Manufacturer", "제조사",
+                 "Restricted substance status", "규제 물질 상태",
+                 "Per part, dated, with the exemption cited if one is used", "부품별·기준일, 예외 조항 사용 시 명시"),
+                ("CMRT (3TG)", "CMRT (3TG)", "Manufacturer", "제조사",
+                 "Conflict-mineral sourcing", "분쟁광물 조달",
+                 "Smelter list and reporting year", "제련소 목록과 보고 연도"),
+            ],
+            "callout": ("Provisional", "가견적",
+                        "A part number, a factory price and a supplier name are not published here. A quote is issued from a "
+                        "drawing revision and a dated manufacturer price snapshot, as a provisional PI valid 14 days. Tooling, "
+                        "NRE and first-article cost are quoted as separate lines, never hidden in the unit price.",
+                        "이 페이지에는 품번, 공장 단가, 공급사 실명을 싣지 않습니다. 견적은 도면 리비전과 기준일이 있는 제조사 "
+                        "단가표로, 유효기간 14일의 가견적 PI로 발급합니다. 금형·NRE·초도품 비용은 별도 항목으로 견적하며 단가에 "
+                        "숨기지 않습니다."),
+        },
+        "flow": {
+            "eyebrow": ("How a part moves", "부품이 움직이는 순서"),
+            "h2": ("From drawing to first article", "도면에서 초도품까지"),
+            "lead": ("", ""),
+            "steps": [
+                ("Drawing and inquiry", "도면·문의",
+                 "2D/3D, revision, material, quantity band, target date and the standard the part must meet.",
+                 "2D/3D, 리비전, 재질, 수량 구간, 목표일, 부품이 충족해야 하는 규격."),
+                ("Screening and NCNDA", "스크리닝·NCNDA",
+                 "The manufacturer is checked for the process it actually runs — machining, cleaning, assembly — before drawings "
+                 "travel. NCNDA first.",
+                 "도면이 오가기 전에 제조사가 실제로 운영하는 공정(가공·세정·조립)을 확인합니다. NCNDA가 먼저입니다."),
+                ("Provisional quote", "가견적",
+                 "Unit price from a dated snapshot, with tooling, NRE, the minimum of the process and the lead time as separate lines.",
+                 "기준일이 있는 단가표로 단가를 내고, 금형·NRE·공정 최소 수량·리드타임을 별도 항목으로 적습니다."),
+                ("Sample, FAI, then order", "샘플·FAI·주문",
+                 "A sample and a first article against the drawing; production begins only after the FAI is approved in writing.",
+                 "도면 대비 샘플과 초도품을 확인하고, FAI가 서면 승인된 뒤에만 양산을 시작합니다."),
+            ],
+        },
+        "scope": {
+            "eyebrow": ("Scope", "소싱 범위"),
+            "h2": ("What this vertical sources", "이 업종에서 소싱하는 것"),
+            "lead": ("Four groups, each with its own failure mode. Anything outside them is answered honestly rather than "
+                     "stretched to fit.",
+                     "네 그룹이고, 각각 실패하는 방식이 다릅니다. 그 밖의 품목은 억지로 끼워 맞추지 않고 사실대로 답합니다."),
+            "rows": [
+                ("Packaging and test consumables", "패키징·테스트 소모품",
+                 "trays · sockets · tapes · blades", "트레이 · 소켓 · 테이프 · 블레이드",
+                 "Consumables that touch the device: JEDEC trays, test sockets and pogo pins, dicing blades and tape, carrier "
+                 "tape. The checks are dimensional repeatability, material consistency across lots and a supplier that can hold "
+                 "a shelf life.",
+                 "디바이스에 닿는 소모품입니다. JEDEC 트레이, 테스트 소켓과 포고핀, 다이싱 블레이드와 테이프, 캐리어 테이프. "
+                 "치수 반복성, 로트 간 소재 편차, 유통기한을 지킬 수 있는 공급사인지가 점검 항목입니다."),
+                ("Equipment spare parts", "장비 예비품",
+                 "ceramic · quartz · seals · motors", "세라믹 · 석영 · 씰 · 모터",
+                 "Wear parts and spares for tools already in the field. The hard part is not making the part but proving "
+                 "equivalence: material grade, surface finish, dimensional match and the tool model it fits.",
+                 "이미 현장에 들어가 있는 장비의 소모·교체 부품입니다. 어려운 것은 제작이 아니라 동등성 증명입니다. 재질 등급, "
+                 "표면 조도, 치수 일치, 그리고 어느 장비 모델에 맞는 부품인지."),
+                ("Precision machining and assembly", "정밀 가공·조립",
+                 "CNC · turning · surface finish", "CNC · 선삭 · 표면 조도",
+                 "Small, tight-tolerance metal and polymer parts, often with a cleaning or coating step. Drawing, tolerance, Ra "
+                 "and inspection method decide whether two quotes are comparable at all.",
+                 "작고 공차가 빡빡한 금속·폴리머 부품이며, 세정이나 코팅 공정이 붙는 경우가 많습니다. 도면, 공차, 표면 조도, "
+                 "검사 방법이 정해져야 두 견적이 비교 가능해집니다."),
+                ("Materials and near-wafer parts", "소재·웨이퍼 인접 부품",
+                 "Si · SiC · Al2O3 · PEEK", "Si · SiC · Al2O3 · PEEK",
+                 "Substrates, carriers and high-purity materials where the certificate and the handling matter more than the shape. "
+                 "Purity, particles and outgassing are asked for before price.",
+                 "기판, 캐리어, 고순도 소재입니다. 형상보다 증명서와 취급이 중요한 품목이고, 가격보다 순도·파티클·아웃개싱을 먼저 "
+                 "확인합니다."),
+            ],
+        },
+        "inquiry": {
+            "eyebrow": ("Semiconductor inquiry", "반도체 부품 문의"),
+            "h2": ("Send the drawing revision and the quantity band.", "도면 리비전과 수량 구간을 보내 주십시오."),
+            "lead": ("A part number alone is answered with a question. With a drawing revision, a material and a target date, the "
+                     "first reply can say which documents exist and where the gaps are.",
+                     "품번만 보내시면 질문으로 답하게 됩니다. 도면 리비전, 재질, 목표일이 있으면 첫 회신에서 어떤 서류가 있고 "
+                     "어디가 비어 있는지 말씀드릴 수 있습니다."),
+            "cats": [                     ("Packaging / test consumable", "Packaging / test consumable", "패키징·테스트 소모품"),
+                     ("Equipment spare part", "Equipment spare part", "장비 예비품"),
+                     ("Precision machined part", "Precision machined part", "정밀 가공품"),
+                     ("Material / substrate", "Material / substrate", "소재·기판")],
+        },
+    },
+
+    # ------------------------------------------------------------------ 03
+    {
+        "slug": "ingredients",
+        "ko_slug": "원료",
+        "num": "03",
+        "name_en": "Raw Materials & Ingredients",
+        "name_ko": "원료 · 소재",
+        "status": ("Inquiry open", "문의 접수"),
+        "status_cls": "",
+        "title": ("Korean Raw Materials & Ingredient Sourcing · AIDODO Global Trade",
+                  "원료·소재 소싱 · AIDODO Global Trade"),
+        "desc": ("Korean ingredient sourcing by grade: cosmetic, food, health-functional and industrial raw materials with "
+                 "TDS, batch CoA, SDS, certificate of origin, halal/kosher and heavy-metal reports, sample-first and a "
+                 "provisional PI before any price.",
+                 "등급별 한국 원료 소싱. 화장품·식품·건강기능식품·산업용 원료의 TDS, 배치 CoA, SDS, 원산지증명, 할랄·코셔, "
+                 "중금속 성적서. 샘플 우선, 가격 이전의 가견적 PI."),
+        "eyebrow": ("Vertical 03 · Raw Materials & Ingredients", "업종 03 · 원료 · 소재"),
+        "h1": ("Same CAS number, different grade. The grade comes first.",
+               "같은 CAS 번호, 다른 등급. 등급을 먼저 확정합니다."),
+        "sub": ("This vertical covers cosmetic, food, health-functional and industrial raw materials. Two suppliers can quote the "
+                "same CAS number and deliver two different products: the grade decides the document set, the testing and the "
+                "price. The desk settles the grade in writing before a sample is sent.",
+                "화장품·식품·건강기능식품·산업용 원료를 다룹니다. 같은 CAS 번호로 두 공급사가 견적해도 서로 다른 제품이 옵니다. "
+                "등급이 서류 세트와 시험 항목, 가격을 결정합니다. 데스크는 샘플을 보내기 전에 등급을 서면으로 확정합니다."),
+        "note": ("No price per kilogram, no MOQ and no supplier name is published on this page. A quote follows a sample and a "
+                 "batch-specific CoA.",
+                 "이 페이지에는 kg당 가격, MOQ, 공급사 실명을 싣지 않습니다. 견적은 샘플과 배치별 CoA 다음에 나옵니다."),
+        "cta1": ("Send an ingredient inquiry", "원료 소싱 문의"),
+        "cta2": ("What we check", "점검 항목 보기"),
+        "cta2_href": "#verify",
+        "board": [
+            ("Grade", "등급", "Cosmetic · food · technical", "화장품 · 식품 · 산업용",
+             "fixed before the quote", "견적 전에 확정"),
+            ("Batch proof", "배치 증명", "CoA per lot", "로트별 CoA",
+             "spec vs actual", "규격 대비 실측"),
+            ("Origin", "원산지", "COO · FTA · HS", "COO · FTA · HS",
+             "tariff before price", "가격보다 관세 먼저"),
+            ("Sample", "샘플", "Lab sample first", "실험실 샘플 먼저",
+             "then drum or IBC", "그 다음 드럼·IBC"),
+        ],
+        "verify": {
+            "eyebrow": ("What a formulator or a QA team asks", "처방 연구원이나 QA가 묻는 것"),
+            "h2": ("Six questions that decide whether a drum is accepted.", "드럼 한 통이 입고되느냐를 가르는 여섯 가지 질문."),
+            "lead": ("The usual failure in ingredients is not fraud but a grade mismatch: food-grade material offered for a cosmetic "
+                     "brief, or a technical grade with the right assay and the wrong impurity profile.",
+                     "원료에서 흔한 실패는 사기가 아니라 등급 불일치입니다. 화장품 과제에 식품 등급을 제안하거나, 함량은 맞지만 "
+                     "불순물 프로파일이 다른 공업용 등급을 보내는 경우입니다."),
+            "specs": [
+                ("Grade", "등급",
+                 "Which grade, in writing", "어떤 등급인지, 서면으로",
+                 "Cosmetic, food, feed, technical or pharmacopoeial (USP/EP/JP). The same substance has different impurity limits, "
+                 "different testing and a different price per kilogram. The grade is written on the quote, the CoA and the label — "
+                 "or it is not agreed.",
+                 "화장품용, 식품용, 사료용, 공업용, 또는 약전 등급(USP/EP/JP). 같은 물질도 불순물 한도, 시험 항목, kg당 가격이 "
+                 "다릅니다. 등급은 견적서와 CoA, 라벨에 적혀야 하고, 적혀 있지 않으면 합의된 것이 아닙니다.",
+                 ["cosmetic", "food", "USP/EP", "technical"]),
+                ("Specification", "규격",
+                 "TDS against the batch CoA", "TDS와 배치 CoA의 대조",
+                 "The TDS states the target; the CoA states what this lot actually measured. Assay method, impurity profile, heavy "
+                 "metals, microbial limits, residual solvents, particle size and moisture are checked line by line, not by the "
+                 "headline assay.",
+                 "TDS는 목표 규격을, CoA는 이 로트의 실측값을 적습니다. 함량 시험법, 불순물 프로파일, 중금속, 미생물 한도, "
+                 "잔류용매, 입도, 수분을 항목별로 대조하며, 대표 함량 숫자 하나로 판단하지 않습니다.",
+                 ["Assay", "Impurity", "Heavy metals", "Residual solvents"]),
+                ("Safety data", "안전 자료",
+                 "SDS and what section 14 says", "SDS와 14항의 의미",
+                 "GHS classification, UN number, packing group and transport mode decide whether the material moves by sea, by "
+                 "air, or not at all in the quantity requested. The importer's Korean MSDS obligation is checked at the same time.",
+                 "GHS 분류, UN 번호, 포장 등급, 운송 모드가 해상인지 항공인지, 아니면 요청 수량으로는 아예 못 보내는지를 "
+                 "결정합니다. 수입사의 국내 MSDS 작성 의무도 함께 확인합니다.",
+                 ["GHS", "UN No.", "IMDG", "IATA"]),
+                ("Origin and tariff", "원산지·관세",
+                 "Country of origin, not country of shipping", "선적국이 아니라 원산지",
+                 "Certificate of origin, FTA eligibility (KORUS, EU-Korea, RCEP), HS code and anti-dumping exposure. A two-percent "
+                 "tariff difference can outweigh the price difference the buyer negotiated for.",
+                 "원산지증명, FTA 적용 가능성(KORUS, 한-EU, RCEP), HS 코드, 반덤핑 노출. 2%의 관세 차이가 바이어가 협상한 "
+                 "가격 차이를 덮어버릴 수 있습니다.",
+                 ["COO", "FTA", "HS", "Anti-dumping"]),
+                ("Certification", "인증",
+                 "Halal, kosher, non-GMO, organic", "할랄, 코셔, Non-GMO, 유기",
+                 "A certificate is only useful if it covers this manufacturing site and this line, and if the certifier is "
+                 "recognised in the buyer's market. The desk checks the scope and the expiry date, not just the logo.",
+                 "인증서는 이 제조 사이트와 이 라인을 덮고, 그 인증기관이 바이어 시장에서 인정될 때만 쓸모가 있습니다. 로고만 "
+                 "보지 않고 범위와 유효기간을 확인합니다.",
+                 ["Halal", "Kosher", "Non-GMO", "Organic"]),
+                ("Handling", "취급",
+                 "Packaging, shelf life and retest", "포장, 유통기한, 재시험",
+                 "25 kg bag, 200 L drum or IBC; a food-contact statement for the packaging; storage temperature, humidity and "
+                 "light sensitivity; shelf life and retest date against the buyer's production schedule.",
+                 "25kg 지대, 200L 드럼, IBC. 포장재의 식품접촉 성명, 보관 온도·습도·차광, 바이어 생산 일정에 맞춘 유통기한과 "
+                 "재시험일을 확인합니다.",
+                 ["Packaging", "Storage", "Shelf life", "Retest"]),
+            ],
+        },
+        "docs": {
+            "eyebrow": ("Document pack", "서류 세트"),
+            "h2": ("The document set behind one drum", "드럼 한 통 뒤에 있는 서류 세트"),
+            "lead": ("Per lot, per grade. The desk collects these and reports any line the manufacturer cannot issue.",
+                     "로트별, 등급별로 모으는 서류입니다. 제조사가 발급하지 못하는 항목은 그대로 보고합니다."),
+            "rows": [
+                ("TDS (technical data sheet)", "TDS(기술자료)", "Manufacturer", "제조사",
+                 "The specification the material is sold against", "어떤 규격으로 판매되는지",
+                 "Grade, application and limits stated, not implied", "등급·용도·한도가 암시가 아니라 명시인지"),
+                ("Batch CoA", "배치 CoA", "Manufacturer QC", "제조사 품질팀",
+                 "What this lot measured", "이 로트의 실측값",
+                 "Batch number, test methods and limits printed beside the results", "배치 번호, 시험법, 규격 한도가 결과 옆에 있는지"),
+                ("SDS (GHS)", "SDS (GHS)", "Manufacturer", "제조사",
+                 "Hazard, handling and transport", "유해성·취급·운송",
+                 "Current version; section 14 matches the shipping mode", "최신판, 14항이 실제 운송 모드와 일치하는지"),
+                ("Certificate of origin / FTA", "원산지증명·FTA", "Chamber of commerce / authority", "상공회의소·기관",
+                 "Origin and tariff eligibility", "원산지와 관세 적용 근거",
+                 "Origin criterion stated; issuer recognised by the buyer's customs", "원산지 기준 명시, 바이어 세관이 인정하는 발급기관인지"),
+                ("Allergen / GMO statement", "알레르겐·GMO 성명", "Manufacturer", "제조사",
+                 "Labelling and claim basis", "라벨·표방의 근거",
+                 "Covers this line, dated and signed", "이 라인을 덮는지, 날짜와 서명이 있는지"),
+                ("Halal / kosher / organic certificate", "할랄·코셔·유기 인증서", "Certifier", "인증기관",
+                 "Claim basis for the market", "시장별 표방 근거",
+                 "Site scope, product scope, expiry", "사이트 범위, 제품 범위, 유효기간"),
+                ("Heavy metals / micro report", "중금속·미생물 성적서", "Third-party lab", "제3자 시험기관",
+                 "Safety limits against the destination rule", "수입국 기준 대비 안전 한도",
+                 "Methods and limits stated; sample date against lot date", "시험법·한도 명시, 시료일과 로트일의 간격"),
+                ("Food additive / excipient grade statement", "식품첨가물·부형제 등급 성명", "Manufacturer", "제조사",
+                 "FCC, USP/EP/JP conformity", "FCC, USP/EP/JP 적합성",
+                 "Grade and monograph edition named", "등급과 공전 판(edition) 명시"),
+            ],
+            "callout": ("Provisional", "가견적",
+                        "No price per kilogram, no MOQ and no supplier name is published here. A quote follows a sample and a "
+                        "batch-specific CoA from a dated manufacturer price snapshot, as a provisional PI valid 14 days.",
+                        "이 페이지에는 kg당 가격, MOQ, 공급사 실명을 싣지 않습니다. 견적은 샘플과 배치별 CoA를 확인한 뒤, 기준일이 "
+                        "있는 제조사 단가표로 유효기간 14일의 가견적 PI로 발급합니다."),
+        },
+        "flow": {
+            "eyebrow": ("How a drum moves", "드럼이 움직이는 순서"),
+            "h2": ("Sample first, drum second", "샘플 먼저, 드럼은 그다음"),
+            "lead": ("", ""),
+            "steps": [
+                ("Brief", "과제 접수",
+                 "Application, grade, target specification, destination market and the annual volume band.",
+                 "용도, 등급, 목표 규격, 수입국, 연간 수량 구간."),
+                ("Grade and document check", "등급·서류 점검",
+                 "The grade is fixed in writing and the manufacturer's documents are checked against the destination rule.",
+                 "등급을 서면으로 고정하고, 제조사 서류를 수입국 기준과 대조합니다."),
+                ("Sample", "샘플",
+                 "A lab sample with its CoA; the buyer tests it in its own formulation or process before volume is discussed.",
+                 "CoA가 붙은 실험실 샘플. 수량을 논하기 전에 바이어가 자기 처방이나 공정에서 시험합니다."),
+                ("Provisional PI", "가견적 PI",
+                 "Price per kg from a dated snapshot, packaging, Incoterms and lead time — with the grade on the document.",
+                 "기준일이 있는 단가표로 kg당 가격, 포장, 인코텀즈, 리드타임을 적고, 서류에 등급을 명시합니다."),
+            ],
+        },
+        "scope": {
+            "eyebrow": ("By use", "용도별"),
+            "h2": ("The same substance, four different rulebooks.", "같은 물질, 네 개의 다른 규정집."),
+            "lead": ("The document emphasis changes with the use. A material that is fine for a cosmetic brief can be unusable "
+                     "for a food brief with the very same CoA.",
+                     "용도가 바뀌면 서류의 무게중심도 바뀝니다. 화장품 과제에 맞는 원료가 같은 CoA로 식품 과제에는 쓸 수 없는 "
+                     "경우가 있습니다."),
+            "rows": [
+                ("Cosmetic ingredients", "화장품 원료", "safety standards · INCI", "안전기준 · INCI",
+                 "Restricted and prohibited lists per market, INCI naming, purity and impurity limits, and a supplier statement "
+                 "that the material is intended for cosmetic use.",
+                 "수입국별 사용제한·금지 원료 목록, INCI 명칭, 순도·불순물 한도, 그리고 화장품 용도로 공급한다는 제조사 성명."),
+                ("Food and food additives", "식품·식품첨가물", "food code · additives", "식품공전 · 첨가물",
+                 "A food-grade statement, additive monograph conformity, allergen and GMO statements, and the importer's "
+                 "food-import registration.",
+                 "식품 등급 성명, 첨가물 공전 적합성, 알레르겐·GMO 성명, 수입사의 수입식품 등록."),
+                ("Health-functional ingredients", "건강기능식품 원료", "MFDS · functional raw material", "식약처 · 기능성 원료",
+                 "Whether the ingredient is a recognised functional raw material, an individually recognised one, or neither. "
+                 "That single answer changes the entire registration route.",
+                 "그 원료가 고시형 기능성 원료인지, 개별인정형인지, 아니면 둘 다 아닌지. 이 한 가지 답이 등록 경로 전체를 "
+                 "바꿉니다."),
+                ("Industrial and technical", "산업용·기술 등급", "purity · performance", "순도 · 성능",
+                 "Assay and performance matter more than food-contact statements, but transport classification and any impurity "
+                 "limit that affects the process still have to be on the CoA.",
+                 "식품접촉 성명보다 함량과 성능이 중요하지만, 운송 분류와 공정에 영향을 주는 불순물 한도는 여전히 CoA에 있어야 "
+                 "합니다."),
+            ],
+        },
+        "inquiry": {
+            "eyebrow": ("Ingredients inquiry", "원료 소싱 문의"),
+            "h2": ("Name the substance, the grade and the use.", "물질명, 등급, 용도를 알려 주십시오."),
+            "lead": ("A CAS number and a quantity is a start. A grade, an application and a destination market is a brief the desk "
+                     "can actually screen.",
+                     "CAS 번호와 수량은 시작입니다. 등급, 용도, 수입국까지 있어야 데스크가 실제로 점검할 수 있는 과제가 됩니다."),
+            "cats": [                     ("Cosmetic ingredient", "Cosmetic ingredient", "화장품 원료"),
+                     ("Food / food additive", "Food / food additive", "식품·식품첨가물"),
+                     ("Health-functional ingredient", "Health-functional ingredient", "건강기능식품 원료"),
+                     ("Industrial / technical", "Industrial / technical", "산업용·기술 등급")],
+        },
+    },
+
+    # ------------------------------------------------------------------ 04
+    {
+        "slug": "healthcare",
+        "ko_slug": "헬스케어",
+        "num": "04",
+        "name_en": "Health Supplements & Healthcare",
+        "name_ko": "건강기능식품 · 헬스케어",
+        "status": ("Next — opening", "다음 단계"),
+        "status_cls": "status--next",
+        "title": ("Health Supplements & Healthcare Sourcing · AIDODO Global Trade",
+                  "건강기능식품·헬스케어 소싱 · AIDODO Global Trade"),
+        "desc": ("The food track of the AIDODO sourcing desk: health-functional foods and supplements with their own GMP, "
+                 "registration and claims rules. Prepared and scheduled to open after the first cosmetics shipment — "
+                 "inquiries are accepted now.",
+                 "AIDODO 소싱 데스크의 식품 트랙. 건강기능식품과 서플리먼트의 GMP, 등록, 표방 규정. 첫 화장품 선적 이후 개시 "
+                 "예정이며 지금 문의를 접수합니다."),
+        "eyebrow": ("Vertical 04 · Health Supplements & Healthcare", "업종 04 · 건강기능식품 · 헬스케어"),
+        "h1": ("A food track, not an extension of skincare.", "스킨케어의 연장이 아니라, 별도의 식품 트랙입니다."),
+        "sub": ("Health-functional foods and supplements are regulated as food, with their own registration, their own claims "
+                "rules and their own document set. The desk opens this vertical after the first cosmetics shipment closes, with "
+                "its own manufacturers and its own buyers. Inquiries are accepted now; a quote still needs a confirmed "
+                "manufacturer snapshot.",
+                "건강기능식품과 서플리먼트는 식품으로 규제되며, 별도의 등록, 별도의 표방 규정, 별도의 서류 세트를 가집니다. 이 "
+                "업종은 첫 화장품 선적이 마무리된 뒤 전용 제조사와 전용 바이어로 엽니다. 문의는 지금 접수하고, 견적은 여전히 "
+                "제조사 확정 단가표가 있어야 가능합니다."),
+        "note": ("This vertical is prepared, not open. The status is stated on purpose: no supplier, price or MOQ is published, "
+                 "and no delivery date is promised before a manufacturer confirms one.",
+                 "이 업종은 준비 단계이며 아직 열리지 않았습니다. 상태를 분명히 적는 이유는, 공급사·가격·MOQ를 싣지 않고 "
+                 "제조사가 확인하기 전에 납기를 약속하지 않기 위해서입니다."),
+        "cta1": ("Register an inquiry", "문의 접수하기"),
+        "cta2": ("What we will check", "점검 예정 항목"),
+        "cta2_href": "#verify",
+        "board": [
+            ("Status", "상태", "Next — opening", "다음 단계",
+             "after the first cosmetics shipment", "화장품 첫 선적 이후"),
+            ("Track", "트랙", "Food, not cosmetics", "화장품이 아닌 식품",
+             "own registration", "별도 등록"),
+            ("Documents", "서류", "CFS · GMP · HACCP · CoA", "CFS · GMP · HACCP · CoA",
+             "plus ingredient specification", "원료 규격 포함"),
+            ("Claims", "표방", "Per-market rules", "시장별 규정",
+             "disease claims prohibited", "질병 표방 금지"),
+        ],
+        "verify": {
+            "eyebrow": ("Where a supplement inquiry actually stops", "서플리먼트 문의가 실제로 멈추는 지점"),
+            "h2": ("Most inquiries stop at the ingredient, not at the price.",
+                   "대부분의 문의는 가격이 아니라 원료에서 멈춥니다."),
+            "lead": ("Whether the ingredient may be sold at all in the destination, and under which claim, decides everything that "
+                     "follows — formula, label, registration and price. The desk screens that first.",
+                     "그 원료가 수입국에서 판매될 수 있는지, 어떤 표방이 가능한지가 이후의 모든 것 — 처방, 라벨, 등록, 가격 — 을 "
+                     "결정합니다. 데스크는 그것을 먼저 확인합니다."),
+            "specs": [
+                ("Ingredient", "원료",
+                 "Is the ingredient allowed at all?", "그 원료가 허용되는가",
+                 "In Korea: a recognised functional raw material, an individually recognised one, or neither. In the US: a dietary "
+                 "ingredient, an NDI, or a drug. In the EU: a permitted substance, a novel food, or not. This answer decides "
+                 "whether a product can exist in that market.",
+                 "국내에서는 고시형 기능성 원료, 개별인정형, 또는 둘 다 아님. 미국에서는 디어터리 성분, NDI, 또는 의약품. EU에서는 "
+                 "허용 물질, 신소재 식품, 또는 불가. 이 답이 그 시장에 제품이 존재할 수 있는지를 결정합니다.",
+                 ["Functional raw material", "NDI", "Novel food"]),
+                ("Manufacturing", "제조",
+                 "GMP and HACCP at the actual site", "실제 사이트의 GMP·HACCP",
+                 "Health-functional food GMP at the manufacturing site, HACCP where food safety applies, facility registration for "
+                 "the US route, and an audit report that names the line rather than the group.",
+                 "제조 사이트의 건강기능식품 GMP, 식품안전이 적용되는 곳의 HACCP, 미국 경로의 시설 등록, 그리고 그룹이 아니라 "
+                 "라인을 특정하는 심사 보고서.",
+                 ["GMP", "HACCP", "Facility registration"]),
+                ("Registration", "등록",
+                 "Who registers what, in which country", "누가 어느 나라에 무엇을 등록하는가",
+                 "Korea: importer registration, product-level import declaration and business registration. US: facility "
+                 "registration plus FSVP on the importer. EU: member-state notification. Japan: notification for foods with "
+                 "function claims. Each market has a different holder.",
+                 "국내: 수입식품 판매업 등록, 제품별 수입 신고, 영업 등록. 미국: 시설 등록과 수입자 책임(FSVP). EU: 회원국별 "
+                 "통보. 일본: 기능성 표시 식품 신고. 시장마다 명의자가 다릅니다.",
+                 ["Import declaration", "FSVP", "Notification"]),
+                ("Claims", "표방",
+                 "The sentence that changes the product class", "제품 분류를 바꾸는 문장",
+                 "A structure/function sentence, a recognised functional claim and a disease claim are three different legal "
+                 "objects. The intended label is screened against the destination's claim rules before a formula is developed "
+                 "around it.",
+                 "구조·기능 표방, 인정된 기능성 표방, 질병 표방은 서로 다른 법적 대상입니다. 처방을 개발하기 전에 의도한 라벨을 "
+                 "수입국 표방 규정과 대조합니다.",
+                 ["Labelling", "Structure/function", "Disease claim"]),
+                ("Documents", "서류",
+                 "The pack a food authority expects", "식품 당국이 기대하는 서류",
+                 "CFS, GMP and HACCP certificates, batch CoA, ingredient specification, nutrition analysis, allergen statement and "
+                 "shelf-life data. A missing allergen statement stops a container faster than a price difference.",
+                 "CFS, GMP·HACCP 인증서, 배치 CoA, 원료 규격, 영양 성분 분석, 알레르겐 성명, 유통기한 자료. 알레르겐 성명이 "
+                 "빠지면 가격 차이보다 빨리 컨테이너가 멈춥니다.",
+                 ["CFS", "CoA", "Nutrition", "Allergen"]),
+                ("Logistics", "물류",
+                 "Temperature, moisture, shelf life", "온도, 습도, 유통기한",
+                 "Supplements travel badly: heat and humidity degrade actives, and a short shelf life consumes the buyer's sell-by "
+                 "window. Storage condition, packaging barrier and remaining shelf life at arrival are quoted as terms, not as "
+                 "hopes.",
+                 "서플리먼트는 운송에 약합니다. 열과 습도가 유효 성분을 떨어뜨리고, 짧은 유통기한은 바이어의 판매 기간을 "
+                 "먹어버립니다. 보관 조건, 포장 차단성, 도착 시 잔여 유통기한을 희망이 아니라 조건으로 적습니다.",
+                 ["Storage temp.", "Moisture", "Shelf life"]),
+            ],
+        },
+        "docs": {
+            "eyebrow": ("Document pack", "서류 세트"),
+            "h2": ("The pack for a food-track shipment", "식품 트랙 선적의 서류 세트"),
+            "lead": ("These are the documents checked once this vertical opens. They are listed now so that a buyer can see what "
+                     "the first reply will ask for.",
+                     "이 업종이 열리면 확인할 서류입니다. 첫 회신이 무엇을 요구할지 미리 볼 수 있도록 지금 적어 둡니다."),
+            "rows": [
+                ("CFS — Certificate of Free Sale", "CFS — 자유판매증명", "MFDS / authority", "식약처",
+                 "Legal sale in Korea", "한국에서 적법한 판매",
+                 "Product and manufacturer match the PI", "제품·제조사가 PI와 일치하는지"),
+                ("GMP certificate", "GMP 인증서", "MFDS / certification body", "식약처·인증기관",
+                 "The site meets health-functional food GMP", "사이트가 건강기능식품 GMP를 충족한다는 것",
+                 "Site and product scope, validity", "사이트·제품 범위, 유효기간"),
+                ("HACCP certificate", "HACCP 인증서", "Certification body", "인증기관",
+                 "Food-safety control at the line", "라인의 식품안전 관리",
+                 "Line scope, audit date", "라인 범위, 심사일"),
+                ("Batch CoA", "배치 CoA", "Manufacturer QC", "제조사 품질팀",
+                 "This lot against specification", "이 로트의 규격 적합",
+                 "Functional marker content, not just appearance", "외관만이 아니라 기능성 지표 성분 함량"),
+                ("Ingredient specification", "원료 규격서", "Manufacturer", "제조사",
+                 "What the actives are and their limits", "유효 성분과 그 한도",
+                 "Recognised or individually recognised status in the destination", "수입국에서 고시형·개별인정형 여부"),
+                ("Nutrition and allergen analysis", "영양·알레르겐 분석", "Third-party lab", "제3자 시험기관",
+                 "The numbers printed on the label", "라벨에 찍히는 숫자",
+                 "Per serving and per 100 g, method stated", "1회 제공량·100g 기준, 시험법 명시"),
+                ("Shelf-life / stability data", "유통기한·안정성 자료", "Manufacturer / lab", "제조사·시험기관",
+                 "The expiry date on the box", "박스에 찍히는 유통기한",
+                 "Real-time vs accelerated; remaining life at arrival", "실시간·가속 구분, 도착 시 잔여 기한"),
+            ],
+            "callout": ("Prepared", "준비 단계",
+                        "This vertical is not open yet. No supplier, no price and no MOQ is published, and no launch date is "
+                        "promised. When it opens, it opens on a confirmed manufacturer snapshot and a document pack that has "
+                        "passed the screening above.",
+                        "이 업종은 아직 열리지 않았습니다. 공급사, 가격, MOQ를 싣지 않고 개시일도 약속하지 않습니다. 열릴 때는 "
+                        "제조사 확정 단가표와 위 점검을 통과한 서류 세트를 기준으로 엽니다."),
+        },
+        "flow": {
+            "eyebrow": ("How it will run", "운영 예정 순서"),
+            "h2": ("Register now, quote when it opens", "지금 접수하고, 열리면 견적합니다"),
+            "lead": ("", ""),
+            "steps": [
+                ("Register the inquiry", "문의 접수",
+                 "Ingredient, function, destination and volume band. A reference product helps; the intended claim sentence "
+                 "helps more.",
+                 "원료, 기능, 수입국, 수량 구간. 참고 제품도 도움이 되지만, 의도한 표방 문장이 더 도움이 됩니다."),
+                ("Eligibility check", "적격성 점검",
+                 "Whether the ingredient and the claim are possible in that market — before a manufacturer is approached.",
+                 "제조사에 접근하기 전에, 그 원료와 표방이 해당 시장에서 가능한지 확인합니다."),
+                ("Manufacturer screen", "제조사 스크리닝",
+                 "GMP and HACCP scope, export experience for the category, and the document pack.",
+                 "GMP·HACCP 범위, 해당 카테고리 수출 경험, 서류 세트를 확인합니다."),
+                ("Quote when open", "개시 후 견적",
+                 "A provisional PI from a dated snapshot, with the claim and the grade written on it.",
+                 "기준일이 있는 단가표로 가견적 PI를 발급하고, 표방과 등급을 서류에 적습니다."),
+            ],
+        },
+        "scope": {
+            "eyebrow": ("Markets", "시장"),
+            "h2": ("Five markets, five different doors.", "다섯 시장, 다섯 개의 다른 문."),
+            "lead": ("Screening notes, not legal advice. The importer's registration agent holds the final word in each market.",
+                     "점검용 메모이며 법률 자문이 아닙니다. 각 시장의 최종 판단은 수입사의 등록 대행사에 있습니다."),
+            "rows": [
+                ("Korea", "대한민국", "MFDS", "식약처",
+                 "Import business registration, product-level import declaration, functional raw material status, and labelling "
+                 "review under the food labelling and advertising act.",
+                 "수입식품 판매업 등록, 제품별 수입 신고, 기능성 원료 해당 여부, 식품 등의 표시·광고법에 따른 라벨 검토."),
+                ("United States", "미국", "FDA · DSHEA", "FDA · DSHEA",
+                 "The dietary supplement route under DSHEA: facility registration, NDI consideration for a new ingredient, a "
+                 "structure/function notification, and FSVP responsibility on the importer.",
+                 "DSHEA에 따른 디어터리 서플리먼트 경로. 시설 등록, 신규 원료의 NDI 검토, 구조·기능 표방 통보, 수입자의 FSVP "
+                 "책임."),
+                ("European Union", "유럽연합", "2002/46/EC · novel food", "2002/46/EC · 신소재 식품",
+                 "Food supplement rules sit on a common directive with member-state implementation; novel foods need "
+                 "authorisation, and claims fall under the health-claims regulation.",
+                 "식품 보충제 규정은 공통 지침과 회원국 시행이 겹쳐 있고, 신소재 식품은 승인이 필요하며, 표방은 건강강조표시 "
+                 "규정의 적용을 받습니다."),
+                ("Japan", "일본", "Foods with function claims", "기능성 표시 식품",
+                 "Foods with function claims require notification with scientific evidence to the Consumer Affairs Agency, and the "
+                 "importer needs a Japanese entity.",
+                 "기능성 표시 식품은 소비자청에 과학적 근거를 붙여 신고해야 하고, 수입자에게 일본 내 법인이 있어야 합니다."),
+                ("ASEAN", "아세안", "national food authorities", "국가별 식품 당국",
+                 "Product registration per country, local-language labelling and, in several markets, a local responsible importer.",
+                 "국가별 제품 등록, 현지어 라벨, 여러 시장에서 현지 책임 수입자."),
+            ],
+        },
+        "inquiry": {
+            "eyebrow": ("Healthcare inquiry · pre-open", "헬스케어 문의 · 개시 전"),
+            "h2": ("Register the inquiry now; the quote comes when the vertical opens.",
+                   "지금 문의를 남겨 주십시오. 견적은 업종이 열릴 때 나옵니다."),
+            "lead": ("This vertical is prepared but not open. An inquiry is logged now so that the first manufacturer screen starts "
+                     "with a real requirement rather than a brochure.",
+                     "이 업종은 준비 중이며 아직 열리지 않았습니다. 지금 문의를 남겨 두면 첫 제조사 스크리닝이 소개서가 아니라 "
+                     "실제 요구에서 시작됩니다."),
+            "cats": [                     ("Health-functional food", "Health-functional food", "건강기능식품"),
+                     ("Dietary supplement (US)", "Dietary supplement (US)", "미국 디어터리 서플리먼트"),
+                     ("Functional food / beverage", "Functional food / beverage", "기능성 식품·음료"),
+                     ("Medical device / other", "Medical device / other", "의료기기·기타")],
+        },
+    },
+]

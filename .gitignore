@@ -1,3 +1,4 @@
 .DS_Store
 screenshots/
 DEPLOY_STATUS.md
+__pycache__/

@@ -1,0 +1,693 @@
+# -*- coding: utf-8 -*-
+"""Builds the AIDODO Global Trade vertical pages, the Korean path stubs and sitemap.xml.
+
+Run from work/b2b-aidodo:
+    python3 build_pages.py
+
+Outputs:
+    cosmetics/index.html  semiconductor/index.html  ingredients/index.html  healthcare/index.html
+    화장품/index.html      반도체/index.html         원료/index.html          헬스케어/index.html   (redirect stubs)
+    sitemap.xml
+"""
+import re
+from pathlib import Path
+
+from vertical_content import VERTICALS, DOC_COLS
+
+ROOT = Path(__file__).resolve().parent
+SITE = "https://b2b.aidodo.kr"
+MAIL = "bitcard1@gmail.com"
+CARD = "https://panc.krsys.net/c/cmxgltk5t01c15t7gf46t05lr"
+
+
+def esc(s: str) -> str:
+    return re.sub(r"&(?!(?:amp|lt|gt|quot|#\d+|#x[0-9A-Fa-f]+);)", "&amp;", s)
+
+
+COMMON = {
+    "brandSub": ("Global Trade · B2B Desk", "글로벌 트레이드 · B2B 데스크"),
+    "navVert": ("All verticals", "업종별 전용관"),
+    "navGov": ("Governance", "거래 통제"),
+    "navPrin": ("Trade principles", "거래 원칙"),
+    "navCta": ("Send an inquiry", "문의하기"),
+    "crumbHome": ("B2B sourcing desk", "B2B 소싱 데스크"),
+    "trustOp": ("Operated by <b>Youngdo Lee</b> — Founder &amp; Chairman, KRSYS Inc.",
+                "<b>이영도</b> 운영 — 케이알시스 창업자 겸 의장"),
+    "trustArch": ("30+ years IT solution architect", "IT 솔루션 아키텍트 경력 30년 이상"),
+    "trustPat": ("Korean patent applications 10-2026-0142305 · 10-2026-0142332",
+                 "국내 특허출원 10-2026-0142305 · 10-2026-0142332"),
+    "trustKrsys": ("krsys.net ↗", "krsys.net ↗"),
+    # inquiry block (side)
+    "cL1": ("Card", "명함"), "cL1v": ("B2B sourcing card — ask directly ↗", "B2B 소싱 명함 — 바로 문의 ↗"),
+    "cL2": ("Email", "이메일"),
+    "cL3": ("Reply", "회신"), "cL3v": ("Within 30 minutes, Korean business hours (KST)", "한국 영업시간(KST) 기준 30분 이내"),
+    # form
+    "lblRole": ("I am writing as <span class=\"req\">*</span>", "문의 주체 <span class=\"req\">*</span>"),
+    "roleBuyer": ("Global buyer / importer", "해외 바이어 / 수입사"),
+    "roleMaker": ("Korean manufacturer", "한국 제조사"),
+    "lblCompany": ("Company <span class=\"req\">*</span>", "회사명 <span class=\"req\">*</span>"),
+    "phCompany": ("Company name", "회사명"),
+    "lblName": ("Contact name", "담당자명"),
+    "phName": ("Full name", "이름"),
+    "lblEmail": ("Email <span class=\"req\">*</span>", "이메일 <span class=\"req\">*</span>"),
+    "phEmail": ("you@company.com", "you@company.com"),
+    "lblMarket": ("Target market", "목표 시장"),
+    "phMarket": ("Country or region", "국가 또는 지역"),
+    "lblVertical": ("Vertical", "업종"),
+    "vertLock": ("Fixed by the page you opened", "지금 열린 페이지 기준으로 고정"),
+    "lblCategory": ("Category", "카테고리"),
+    "lblQty": ("Estimated quantity", "예상 수량"),
+    "phQty": ("e.g. 3,000 pcs / SKU", "예: SKU당 3,000개"),
+    "lblMsg": ("What do you need?", "무엇이 필요하십니까"),
+    "phMsg": ("Product, destination port, document or certification you must have, and the date you need it.",
+              "제품, 도착항, 반드시 갖춰야 하는 서류·인증, 필요한 시점을 적어 주십시오."),
+    "submit": ("Prepare inquiry", "문의 내용 정리"),
+    "privacyInline": ("Nothing is stored in your browser.", "브라우저에 아무것도 저장하지 않습니다."),
+    "privacy": ("Your details are used only to answer this inquiry — no mailing list, no third party. Submitting prepares a "
+                "structured summary you send to our desk; a direct form submission with email confirmation is being connected.",
+                "입력하신 정보는 이 문의에 답하기 위해서만 사용합니다. 메일링 리스트나 제3자에게 넘기지 않습니다. 제출하면 데스크로 "
+                "보낼 정리된 문의문이 만들어지며, 메일 발송까지 자동으로 연결하는 기능은 준비 중입니다."),
+    "resH": ("Inquiry summary ready", "문의 내용이 정리되었습니다"),
+    "resP": ("Copy it, or open it in your mail app addressed to our desk. The first reply includes which documents we can "
+             "already confirm and what we still need from the manufacturer.",
+             "복사하거나, 메일 앱에서 데스크 앞으로 바로 보내실 수 있습니다. 첫 회신에는 지금 확인 가능한 서류와 제조사에 더 받아야 할 "
+             "항목을 함께 적어 보냅니다."),
+    "resCopy": ("Copy summary", "문의문 복사"),
+    "resMail": ("Open in email", "메일로 보내기"),
+    "resCard": ("Ask on the sourcing card ↗", "소싱 명함으로 문의 ↗"),
+    "errRequired": ("Company and email are required.", "회사명과 이메일을 입력해 주십시오."),
+    "errEmail": ("Please check the email address.", "이메일 주소 형식을 확인해 주십시오."),
+    "copied": ("Copied", "복사되었습니다"),
+    # related
+    "relEyebrow": ("Other verticals", "다른 업종"),
+    "relH2": ("One governance, several product tracks.", "통제는 하나, 제품 트랙은 여럿."),
+    "relLead": ("The three-gate check, the NCNDA, the standard PI and the TRACE log do not change with the product. What changes "
+                "is the regulation, so each vertical is opened with its own document set.",
+                "3단계 점검, NCNDA, 표준 PI, TRACE 기록은 제품이 바뀌어도 그대로입니다. 바뀌는 것은 규제이므로, 업종마다 전용 서류 "
+                "세트로 엽니다."),
+    "relAll": ("See all verticals on the desk page ↗", "데스크 메인에서 업종 전체 보기 ↗"),
+    # footer
+    "footIntro": ("Korean B2B sourcing desk for importers. Independent, document-first, operated under KRSYS Inc. governance.",
+                  "해외 수입사를 위한 한국 B2B 소싱 데스크. 독립적이고 서류를 먼저 보며, 케이알시스 거버넌스 아래 운영합니다."),
+    "footNav": ("Desk", "데스크"),
+    "footVert": ("Verticals", "업종별 전용관"),
+    "footContact": ("Contact", "연락"),
+    "footCard": ("B2B sourcing card ↗", "B2B 소싱 명함 ↗"),
+    "footLegal": ("<b>AIDODO Global Trade</b> is an independent sourcing desk operated by Youngdo Lee, Founder &amp; Chairman "
+                  "of KRSYS Inc. It is not a manufacturer, brand owner, importer of record or registration agent, and it issues "
+                  "no certificate of any kind. Product safety, formula and GMP compliance remain with the manufacturer; "
+                  "registration, import licensing, local labelling and customs clearance remain with the importer of record. "
+                  "Korean patent applications 10-2026-0142305 and 10-2026-0142332 are filed and not yet granted. Nothing on this "
+                  "page is an offer, a certificate, or a guarantee of registration, approval or customs clearance in any market. "
+                  "Prices, quantities and lead times are provisional until a manufacturer confirms them in writing and they are "
+                  "issued on a proforma invoice.",
+                  "<b>AIDODO Global Trade</b>는 케이알시스 창업자 겸 의장 이영도가 운영하는 독립 소싱 데스크입니다. 제조사, 브랜드 "
+                  "오너, 수입자(Importer of Record), 등록 대행사가 아니며 어떤 인증서도 발급하지 않습니다. 제품 안전성·배합·GMP "
+                  "준수는 제조사 책임이고, 등록·수입 허가·현지 라벨·통관은 수입자 책임입니다. 국내 특허출원 "
+                  "10-2026-0142305, 10-2026-0142332는 출원 상태로 아직 등록되지 않았습니다. 이 페이지의 어떤 문장도 청약, 인증서, "
+                  "또는 통관·등록·승인 보장이 아닙니다. 가격·수량·납기는 제조사가 서면으로 확정하고 프로포마 인보이스로 "
+                  "발급하기 전까지 가견적입니다."),
+    "footLoc": ("Seoul, Korea", "서울, 대한민국"),
+}
+
+SHORT = {
+    "cosmetics": ("Cosmetics that pass the first filing: one product track, one document set, no claim that has to be defended.",
+                  "첫 신고에 통과하는 화장품. 제품 트랙 하나, 서류 한 세트, 방어할 표방 없음."),
+    "semiconductor": ("Packaging and test consumables, spare parts and precision machining — quoted from a drawing revision.",
+                      "패키징·테스트 소모품, 예비품, 정밀 가공. 도면 리비전에서 시작하는 견적."),
+    "ingredients": ("Cosmetic, food, health-functional and industrial raw materials — the grade decides the document set.",
+                    "화장품·식품·건기식·산업용 원료. 등급이 서류 세트를 결정합니다."),
+    "healthcare": ("The food track, prepared: GMP, registration and claims rules of their own. Opening after the first cosmetics shipment.",
+                   "별도의 식품 트랙. GMP·등록·표방 규정이 따로 있습니다. 화장품 첫 선적 이후 개시."),
+}
+
+
+def pair(KO, key, value):
+    en, ko = value
+    KO[key] = ko
+    return esc(en)
+
+
+def head(v, KO):
+    slug = v["slug"]
+    name_en, name_ko = v["name_en"], v["name_ko"]
+    title_en = esc(v["title"][0])
+    title_ko = esc(v["title"][1])
+    KO["metaTitle"] = title_ko
+    KO["metaDesc"] = v["desc"][1]
+    desc_en = esc(v["desc"][0])
+    url = f"{SITE}/{slug}/"
+    ld = (f'{{"@context":"https://schema.org","@type":"WebPage","name":"{v["title"][0]}","url":"{url}",'
+          f'"description":"{v["desc"][0]}",'
+          f'"isPartOf":{{"@type":"WebSite","name":"AIDODO Global Trade","url":"https://b2b.aidodo.kr/"}},'
+          f'"about":{{"@type":"Service","name":"{name_en} B2B sourcing","serviceType":"B2B sourcing and document desk",'
+          f'"provider":{{"@type":"Organization","name":"AIDODO Global Trade",'
+          f'"parentOrganization":{{"@type":"Organization","name":"KRSYS Inc.","url":"https://krsys.net"}},'
+          f'"founder":{{"@type":"Person","name":"Youngdo Lee","jobTitle":"Founder and Chairman, KRSYS Inc."}},'
+          f'"email":"{MAIL}"}}}}}}')
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{title_en}</title>
+<meta name="description" content="{desc_en}">
+<meta name="author" content="Youngdo Lee · KRSYS Inc.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="{url}">
+<meta name="theme-color" content="#0F172A">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIDODO Global Trade">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:title" content="{title_en}">
+<meta property="og:description" content="{desc_en}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE}/assets/og-b2b.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title_en}">
+<meta name="twitter:description" content="{desc_en}">
+<meta name="twitter:image" content="{SITE}/assets/og-b2b.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230F172A'/%3E%3Cpath d='M20 44 32 20l12 24' stroke='%23fff' stroke-width='4' fill='none' stroke-linecap='square'/%3E%3Crect x='41' y='43' width='7' height='7' fill='%23B08344'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/b2b.css?v=20261211a">
+<script type="application/ld+json">
+{ld}
+</script>
+</head>
+<body>
+"""
+
+
+def header(KO):
+    return f"""
+<header class="site-header">
+  <div class="nav-inner">
+    <a class="brand" href="../" aria-label="AIDODO Global Trade — home">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="13" fill="#0F172A"/><path d="M18 45 32 18l14 27" stroke="#fff" stroke-width="4.2" fill="none"/><rect x="42" y="43" width="8" height="8" fill="#B08344"/></svg>
+      <span class="brand-txt">
+        <span class="brand-name">AIDODO</span>
+        <span class="brand-sub" data-i18n="brandSub">{pair(KO, "brandSub", COMMON["brandSub"])}</span>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="../#verticals" data-i18n="navVert">{pair(KO, "navVert", COMMON["navVert"])}</a>
+      <a href="../#governance" data-i18n="navGov">{pair(KO, "navGov", COMMON["navGov"])}</a>
+      <a href="../#principles" data-i18n="navPrin">{pair(KO, "navPrin", COMMON["navPrin"])}</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button class="lang-btn" type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button class="lang-btn" type="button" data-lang="ko" aria-pressed="false">KO</button>
+    </div>
+    <div class="nav-cta">
+      <a class="btn btn-primary btn-sm" href="#inquiry" data-i18n="navCta">{pair(KO, "navCta", COMMON["navCta"])}</a>
+    </div>
+  </div>
+</header>
+"""
+
+
+def hero(v, KO):
+    name = esc(v["name_en"])
+    out = [f"""
+<main id="top">
+  <section class="hero hero--ind">
+    <div class="container hero-in">
+      <p class="crumb"><a href="../" data-i18n="crumbHome">{pair(KO, "crumbHome", COMMON["crumbHome"])}</a><span class="sep">/</span><b data-i18n="vertName">{name}</b></p>
+      <p class="eyebrow" data-i18n="eyebrow">{pair(KO, "eyebrow", v["eyebrow"])}</p>
+      <h1 data-i18n="h1">{pair(KO, "h1", v["h1"])}</h1>
+      <p class="hero-sub" data-i18n="sub">{pair(KO, "sub", v["sub"])}</p>
+      <div class="hero-cta">
+        <a class="btn btn-light" href="#inquiry" data-i18n="cta1">{pair(KO, "cta1", v["cta1"])}</a>
+        <a class="btn btn-ghost-light" href="{v["cta2_href"]}" data-i18n="cta2">{pair(KO, "cta2", v["cta2"])}</a>
+      </div>
+      <p class="hero-note" data-i18n="note">{pair(KO, "note", v["note"])}</p>
+      <div class="board">"""]
+    for i, b in enumerate(v["board"], start=1):
+        t_en, t_ko, v_en, v_ko, s_en, s_ko = b
+        KO[f"b{i}t"] = t_ko
+        KO[f"b{i}v"] = v_ko + "<small>" + s_ko + "</small>"
+        out.append(f"""
+        <div>
+          <dt data-i18n="b{i}t">{esc(t_en)}</dt>
+          <dd data-i18n="b{i}v">{esc(v_en)}<small>{esc(s_en)}</small></dd>
+        </div>""")
+    out.append("""
+      </div>
+    </div>
+  </section>
+
+  <div class="trust">
+    <div class="container">
+      <div class="trust-in">""")
+    out.append(f"""
+        <span data-i18n="trustOp">{pair(KO, "trustOp", COMMON["trustOp"])}</span>
+        <span class="trust-sep"></span>
+        <span data-i18n="trustArch">{pair(KO, "trustArch", COMMON["trustArch"])}</span>
+        <span class="trust-sep"></span>
+        <span data-i18n="trustPat">{pair(KO, "trustPat", COMMON["trustPat"])}</span>
+        <span class="trust-sep"></span>
+        <a href="https://krsys.net" target="_blank" rel="noopener" data-i18n="trustKrsys">{pair(KO, "trustKrsys", COMMON["trustKrsys"])}</a>
+      </div>
+    </div>
+  </div>
+""")
+    return "".join(out)
+
+
+def verify(v, KO):
+    s = v["verify"]
+    out = [f"""
+  <section class="section" id="verify">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow" data-i18n="vEyebrow">{pair(KO, "vEyebrow", s["eyebrow"])}</p>
+        <h2 data-i18n="vH2">{pair(KO, "vH2", s["h2"])}</h2>
+        <p class="lead" data-i18n="vLead">{pair(KO, "vLead", s["lead"])}</p>
+      </div>
+      <div class="specs">"""]
+    for i, sp in enumerate(s["specs"], start=1):
+        k_en, k_ko, h_en, h_ko, p_en, p_ko, tags = sp
+        KO[f"s{i}k"] = k_ko
+        KO[f"s{i}h"] = h_ko
+        KO[f"s{i}p"] = p_ko
+        KO[f"s{i}t"] = "".join(f"<span>{esc(t)}</span>" for t in tags)
+        out.append(f"""
+        <article class="spec">
+          <span class="k" data-i18n="s{i}k">{esc(k_en)}</span>
+          <h3 data-i18n="s{i}h">{esc(h_en)}</h3>
+          <p data-i18n="s{i}p">{esc(p_en)}</p>
+          <div class="taglist" data-i18n="s{i}t">{KO[f"s{i}t"]}</div>
+        </article>""")
+    out.append("""
+      </div>
+    </div>
+  </section>
+""")
+    return "".join(out)
+
+
+def docs(v, KO):
+    d = v["docs"]
+    cols = DOC_COLS
+    out = [f"""
+  <section class="section section--soft" id="documents">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow" data-i18n="dEyebrow">{pair(KO, "dEyebrow", d["eyebrow"])}</p>
+        <h2 data-i18n="dH2">{pair(KO, "dH2", d["h2"])}</h2>
+        <p class="lead" data-i18n="dLead">{pair(KO, "dLead", d["lead"])}</p>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead>
+            <tr>"""]
+    for i, (c_en, c_ko) in enumerate(zip(cols[0], cols[1]), start=1):
+        KO[f"col{i}"] = c_ko
+        out.append(f'<th scope="col" data-i18n="col{i}">{esc(c_en)}</th>')
+    out.append("""
+            </tr>
+          </thead>
+          <tbody>""")
+    for i, row in enumerate(d["rows"], start=1):
+        name_en, name_ko, iss_en, iss_ko, pr_en, pr_ko, ch_en, ch_ko = row
+        for k, (en, ko) in zip(("a", "b", "c", "d"), ((name_en, name_ko), (iss_en, iss_ko), (pr_en, pr_ko), (ch_en, ch_ko))):
+            KO[f"r{i}{k}"] = ko
+        out.append(f"""
+            <tr>
+              <td><b data-i18n="r{i}a">{esc(name_en)}</b></td>
+              <td data-i18n="r{i}b">{esc(iss_en)}</td>
+              <td data-i18n="r{i}c">{esc(pr_en)}</td>
+              <td data-i18n="r{i}d">{esc(ch_en)}</td>
+            </tr>""")
+    ck_en, ck_ko, cp_en, cp_ko = d["callout"]
+    out.append(f"""
+          </tbody>
+        </table>
+      </div>
+      <div class="callout">
+        <span class="mark" data-i18n="callMark">{esc(ck_en)}</span>
+        <p data-i18n="callP">{esc(cp_en)}</p>
+      </div>
+    </div>
+  </section>
+""")
+    KO["callMark"] = ck_ko
+    KO["callP"] = cp_ko
+    return "".join(out)
+
+
+def flow(v, KO):
+    f = v["flow"]
+    out = [f"""
+  <section class="section" id="flow">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow" data-i18n="fEyebrow">{pair(KO, "fEyebrow", f["eyebrow"])}</p>
+        <h2 data-i18n="fH2">{pair(KO, "fH2", f["h2"])}</h2>"""]
+    if f["lead"][0]:
+        out.append(f"""
+        <p class="lead" data-i18n="fLead">{pair(KO, "fLead", f["lead"])}</p>""")
+    out.append("""
+      </div>
+      <div class="flow">""")
+    for i, (h_en, h_ko, p_en, p_ko) in enumerate(f["steps"], start=1):
+        KO[f"f{i}h"] = h_ko
+        KO[f"f{i}p"] = p_ko
+        out.append(f"""
+        <div>
+          <span class="n">{"0" + str(i)}</span>
+          <h3 data-i18n="f{i}h">{esc(h_en)}</h3>
+          <p data-i18n="f{i}p">{esc(p_en)}</p>
+        </div>""")
+    out.append("""
+      </div>
+    </div>
+  </section>
+""")
+    return "".join(out)
+
+
+def scope(v, KO):
+    s = v["scope"]
+    out = [f"""
+  <section class="section section--soft" id="scope">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow" data-i18n="scEyebrow">{pair(KO, "scEyebrow", s["eyebrow"])}</p>
+        <h2 data-i18n="scH2">{pair(KO, "scH2", s["h2"])}</h2>
+        <p class="lead" data-i18n="scLead">{pair(KO, "scLead", s["lead"])}</p>
+      </div>
+      <dl class="rows">"""]
+    for i, (k_en, k_ko, sm_en, sm_ko, p_en, p_ko) in enumerate(s["rows"], start=1):
+        KO[f"sc{i}k"] = k_ko + f"<small>{sm_ko}</small>"
+        KO[f"sc{i}p"] = p_ko
+        out.append(f"""
+        <div class="row">
+          <dt class="row-k" data-i18n="sc{i}k">{esc(k_en)}<small>{esc(sm_en)}</small></dt>
+          <dd><p data-i18n="sc{i}p">{esc(p_en)}</p></dd>
+        </div>""")
+    out.append("""
+      </dl>
+    </div>
+  </section>
+""")
+    return "".join(out)
+
+
+def inquiry(v, KO):
+    q = v["inquiry"]
+    name_en, name_ko = esc(v["name_en"]), v["name_ko"]
+    out = [f"""
+  <section class="section" id="inquiry">
+    <div class="container">
+      <div class="rfq">
+        <div class="rfq-side">
+          <p class="eyebrow" data-i18n="qEyebrow">{pair(KO, "qEyebrow", q["eyebrow"])}</p>
+          <h2 data-i18n="qH2">{pair(KO, "qH2", q["h2"])}</h2>
+          <p class="lead" data-i18n="qLead">{pair(KO, "qLead", q["lead"])}</p>
+          <div class="contact-list">
+            <a href="{CARD}" target="_blank" rel="noopener"><b data-i18n="cL1">{pair(KO, "cL1", COMMON["cL1"])}</b><span data-i18n="cL1v">{pair(KO, "cL1v", COMMON["cL1v"])}</span></a>
+            <a href="mailto:{MAIL}"><b data-i18n="cL2">{pair(KO, "cL2", COMMON["cL2"])}</b><span>{MAIL}</span></a>
+            <span><b data-i18n="cL3">{pair(KO, "cL3", COMMON["cL3"])}</b><span data-i18n="cL3v">{pair(KO, "cL3v", COMMON["cL3v"])}</span></span>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <form id="rfqForm" novalidate>
+            <div class="form-row">
+              <div class="field field--full">
+                <div class="locked"><span data-i18n="vertName">{name_en}</span><small data-i18n="vertLock">{pair(KO, "vertLock", COMMON["vertLock"])}</small></div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field field--full">
+                <label data-i18n="lblRole">{pair(KO, "lblRole", COMMON["lblRole"])}</label>
+                <div class="role" role="radiogroup" aria-label="Role">
+                  <label><input type="radio" name="role" value="Global buyer" checked><span data-i18n="roleBuyer">{pair(KO, "roleBuyer", COMMON["roleBuyer"])}</span></label>
+                  <label><input type="radio" name="role" value="Korean manufacturer"><span data-i18n="roleMaker">{pair(KO, "roleMaker", COMMON["roleMaker"])}</span></label>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="f_company" data-i18n="lblCompany">{pair(KO, "lblCompany", COMMON["lblCompany"])}</label>
+                <input id="f_company" name="company" type="text" autocomplete="organization" data-i18n-ph="phCompany" placeholder="{esc(COMMON["phCompany"][0])}">
+              </div>
+              <div class="field">
+                <label for="f_name" data-i18n="lblName">{pair(KO, "lblName", COMMON["lblName"])}</label>
+                <input id="f_name" name="name" type="text" autocomplete="name" data-i18n-ph="phName" placeholder="{esc(COMMON["phName"][0])}">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="f_email" data-i18n="lblEmail">{pair(KO, "lblEmail", COMMON["lblEmail"])}</label>
+                <input id="f_email" name="email" type="email" autocomplete="email" inputmode="email" data-i18n-ph="phEmail" placeholder="{esc(COMMON["phEmail"][0])}">
+              </div>
+              <div class="field">
+                <label for="f_market" data-i18n="lblMarket">{pair(KO, "lblMarket", COMMON["lblMarket"])}</label>
+                <input id="f_market" name="market" type="text" autocomplete="country-name" data-i18n-ph="phMarket" placeholder="{esc(COMMON["phMarket"][0])}">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="f_category" data-i18n="lblCategory">{pair(KO, "lblCategory", COMMON["lblCategory"])}</label>
+                <select id="f_category" name="category">"""]
+    for i, (val, en, ko) in enumerate(q["cats"]):
+        KO[f"opt{i}"] = ko
+        sel = " selected" if i == 0 else ""
+        out.append(f'\n                  <option value="{esc(val)}" data-i18n="opt{i}"{sel}>{esc(en)}</option>')
+    out.append(f"""
+                </select>
+              </div>
+              <div class="field">
+                <label for="f_qty" data-i18n="lblQty">{pair(KO, "lblQty", COMMON["lblQty"])}</label>
+                <input id="f_qty" name="quantity" type="text" inputmode="numeric" data-i18n-ph="phQty" placeholder="{esc(COMMON["phQty"][0])}">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field field--full">
+                <label for="f_message" data-i18n="lblMsg">{pair(KO, "lblMsg", COMMON["lblMsg"])}</label>
+                <textarea id="f_message" name="message" data-i18n-ph="phMsg" placeholder="{esc(COMMON["phMsg"][0])}"></textarea>
+              </div>
+            </div>
+
+            <div class="form-foot">
+              <button class="btn btn-primary" type="submit" data-i18n="submit">{pair(KO, "submit", COMMON["submit"])}</button>
+              <span class="privacy" style="margin:0" data-i18n="privacyInline">{pair(KO, "privacyInline", COMMON["privacyInline"])}</span>
+            </div>
+            <p class="err" id="formErr" role="alert"></p>
+            <p class="privacy" data-i18n="privacy">{pair(KO, "privacy", COMMON["privacy"])}</p>
+
+            <div class="result" id="result" hidden aria-live="polite">
+              <h3 data-i18n="resH">{pair(KO, "resH", COMMON["resH"])}</h3>
+              <p data-i18n="resP">{pair(KO, "resP", COMMON["resP"])}</p>
+              <pre id="summary"></pre>
+              <div class="result-actions">
+                <button class="btn btn-outline btn-sm" type="button" id="copyBtn" data-i18n="resCopy">{pair(KO, "resCopy", COMMON["resCopy"])}</button>
+                <a class="btn btn-primary btn-sm" id="mailBtn" href="mailto:{MAIL}" data-i18n="resMail">{pair(KO, "resMail", COMMON["resMail"])}</a>
+                <a class="btn btn-outline btn-sm" href="{CARD}" target="_blank" rel="noopener" data-i18n="resCard">{pair(KO, "resCard", COMMON["resCard"])}</a>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+""")
+    KO["vertName"] = name_ko
+    KO["phCompany"] = COMMON["phCompany"][1]
+    KO["phName"] = COMMON["phName"][1]
+    KO["phEmail"] = COMMON["phEmail"][1]
+    KO["phMarket"] = COMMON["phMarket"][1]
+    KO["phQty"] = COMMON["phQty"][1]
+    KO["phMsg"] = COMMON["phMsg"][1]
+    return "".join(out)
+
+
+def related(v, KO):
+    others = [o for o in VERTICALS if o["slug"] != v["slug"]][:3]
+    out = [f"""
+  <section class="section section--soft" id="related">
+    <div class="container">
+      <div class="ind-head">
+        <div>
+          <p class="eyebrow" data-i18n="relEyebrow">{pair(KO, "relEyebrow", COMMON["relEyebrow"])}</p>
+          <h2 data-i18n="relH2">{pair(KO, "relH2", COMMON["relH2"])}</h2>
+          <p data-i18n="relLead">{pair(KO, "relLead", COMMON["relLead"])}</p>
+        </div>
+        <a class="ind-head-link" href="../#verticals" data-i18n="relAll">{pair(KO, "relAll", COMMON["relAll"])}</a>
+      </div>
+      <div class="related">"""]
+    for i, o in enumerate(others, start=1):
+        sh_en, sh_ko = SHORT[o["slug"]]
+        KO[f"rel{i}n"] = esc(o["name_ko"])
+        KO[f"rel{i}num"] = "업종 " + o["num"]
+        KO["relGo"] = "열기 ↗"
+        KO[f"rel{i}s"] = o["status"][1]
+        KO[f"rel{i}p"] = esc(sh_ko)
+        out.append(f"""
+        <a class="ind-card" href="../{o["slug"]}/">
+          <span class="ind-num" data-i18n="rel{i}num">Vertical {o["num"]}</span>
+          <h3 data-i18n="rel{i}n">{esc(o["name_en"])}</h3>
+          <p data-i18n="rel{i}p">{esc(sh_en)}</p>
+          <div class="ind-foot"><span class="ind-go" data-i18n="relGo">Open ↗</span><span class="status {o["status_cls"]}" data-i18n="rel{i}s">{esc(o["status"][0])}</span></div>
+        </a>""")
+    out.append("""
+      </div>
+    </div>
+  </section>
+</main>
+""")
+    return "".join(out)
+
+
+FOOT_V = [("fv1", "화장품 · K-뷰티"), ("fv2", "반도체 · 부품"),
+          ("fv3", "원료 · 소재"), ("fv4", "건강기능식품 · 헬스케어")]
+
+
+def footer(KO):
+    for k, v in FOOT_V:
+        KO[k] = v
+    return f"""
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="brand" href="../" style="text-decoration:none">
+          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="13" fill="#1E2C47"/><path d="M18 45 32 18l14 27" stroke="#fff" stroke-width="4.2" fill="none"/><rect x="42" y="43" width="8" height="8" fill="#B08344"/></svg>
+          <span class="brand-txt">
+            <span class="brand-name">AIDODO</span>
+            <span class="brand-sub" data-i18n="brandSub">{pair(KO, "brandSub", COMMON["brandSub"])}</span>
+          </span>
+        </a>
+        <p data-i18n="footIntro">{pair(KO, "footIntro", COMMON["footIntro"])}</p>
+      </div>
+      <div class="foot-col">
+        <h4 data-i18n="footVert">{pair(KO, "footVert", COMMON["footVert"])}</h4>
+        <ul>
+          <li><a href="../cosmetics/" data-i18n="fv1">K-Beauty &amp; Cosmetics</a></li>
+          <li><a href="../semiconductor/" data-i18n="fv2">Semiconductor &amp; Parts</a></li>
+          <li><a href="../ingredients/" data-i18n="fv3">Raw Materials &amp; Ingredients</a></li>
+          <li><a href="../healthcare/" data-i18n="fv4">Health Supplements &amp; Healthcare</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4 data-i18n="footContact">{pair(KO, "footContact", COMMON["footContact"])}</h4>
+        <ul>
+          <li><a href="mailto:{MAIL}">{MAIL}</a></li>
+          <li><a href="{CARD}" target="_blank" rel="noopener" data-i18n="footCard">{pair(KO, "footCard", COMMON["footCard"])}</a></li>
+          <li><a href="https://krsys.net" target="_blank" rel="noopener">krsys.net ↗</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="foot-legal" data-i18n="footLegal">{pair(KO, "footLegal", COMMON["footLegal"])}</p>
+
+    <div class="foot-bottom">
+      <span>© <span id="yr">2026</span> AIDODO Global Trade · KRSYS Inc.</span>
+      <span data-i18n="footLoc">{pair(KO, "footLoc", COMMON["footLoc"])}</span>
+      <a href="{CARD}" target="_blank" rel="noopener">panc.krsys.net</a>
+    </div>
+  </div>
+</footer>
+"""
+
+
+def js_block(v, KO):
+    import json
+    ko_json = json.dumps(KO, ensure_ascii=False, indent=2)
+    meta = json.dumps({"industry": {"en": v["name_en"], "ko": v["name_ko"]}, "mail": MAIL},
+                      ensure_ascii=False)
+    return f"""
+<script>
+window.B2B_KO = {ko_json};
+window.B2B_META = {meta};
+</script>
+<script src="../assets/b2b.js?v=20261211a"></script>
+</body>
+</html>
+"""
+
+
+def build_page(v):
+    KO = {}
+    parts = [head(v, KO), header(KO), hero(v, KO), verify(v, KO), docs(v, KO), flow(v, KO),
+             scope(v, KO), inquiry(v, KO), related(v, KO), footer(KO), js_block(v, KO)]
+    return "".join(parts)
+
+
+def build_stub(v):
+    slug, ko_slug = v["slug"], v["ko_slug"]
+    title = esc(v["title"][1])
+    return f"""<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="{SITE}/{slug}/">
+<meta http-equiv="refresh" content="0; url=../{slug}/">
+<link rel="alternate" hreflang="en" href="{SITE}/{slug}/">
+<link rel="stylesheet" href="../assets/b2b.css?v=20261211a">
+<style>
+  body{{display:flex;align-items:center;justify-content:center;min-height:100vh;background:#0F172A;color:#fff;text-align:center;padding:24px;}}
+  .stub{{max-width:520px;}}
+  .stub p{{margin-top:14px;font-size:14.5px;line-height:1.7;color:#C3CEDF;}}
+  .stub a{{color:#D9BE93;}}
+  .stub .btn{{margin-top:22px;}}
+</style>
+<script>location.replace("../{slug}/" + (location.hash || ""));</script>
+</head>
+<body>
+  <div class="stub">
+    <p class="eyebrow">{esc(v["eyebrow"][1])}</p>
+    <h1 style="font-size:26px">{esc(v["name_ko"])}</h1>
+    <p>한국어 페이지로 이동합니다. 잠시 후 자동으로 열리지 않으면 아래 링크를 눌러 주십시오.</p>
+    <a class="btn btn-light" href="../{slug}/">열기 ↗</a>
+  </div>
+</body>
+</html>
+"""
+
+
+def build_sitemap():
+    urls = [f"{SITE}/"] + [f"{SITE}/{v['slug']}/" for v in VERTICALS]
+    items = []
+    for u in urls:
+        pri = "1.0" if u == f"{SITE}/" else "0.9"
+        items.append(f"""  <url>
+    <loc>{u}</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>{pri}</priority>
+  </url>""")
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            + "\n".join(items) + "\n</urlset>\n")
+
+
+def main():
+    for v in VERTICALS:
+        d = ROOT / v["slug"]
+        d.mkdir(exist_ok=True)
+        (d / "index.html").write_text(build_page(v), encoding="utf-8")
+        s = ROOT / v["ko_slug"]
+        s.mkdir(exist_ok=True)
+        (s / "index.html").write_text(build_stub(v), encoding="utf-8")
+        print("built", v["slug"], "<-", v["ko_slug"])
+    (ROOT / "sitemap.xml").write_text(build_sitemap(), encoding="utf-8")
+    print("sitemap.xml written")
+
+
+if __name__ == "__main__":
+    main()
