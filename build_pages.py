@@ -33,6 +33,15 @@ def card_of(v):
     return CARDS.get(v["slug"], CARD)
 
 
+# 판크 명함 카드에 적는 업종별 직함 (명함 페이지의 제목과 같은 문구)
+CARD_ROLE = {
+    "cosmetics": ("K-Beauty & Healthcare B2B Sourcing Partner", "K-뷰티·헬스케어 B2B 소싱 파트너"),
+    "healthcare": ("K-Beauty & Healthcare B2B Sourcing Partner", "K-뷰티·헬스케어 B2B 소싱 파트너"),
+    "semiconductor": ("Semiconductor Parts & Materials B2B Sourcing Partner", "반도체 부품·소재 B2B 소싱 파트너"),
+    "ingredients": ("Functional Ingredients B2B Sourcing Partner", "기능성 원료·소재 B2B 소싱 파트너"),
+}
+
+
 def esc(s: str) -> str:
     return re.sub(r"&(?!(?:amp|lt|gt|quot|#\d+|#x[0-9A-Fa-f]+);)", "&amp;", s)
 
@@ -53,9 +62,11 @@ COMMON = {
                  "국내 특허출원 10-2026-0142305 · 10-2026-0142332"),
     "trustKrsys": ("krsys.net ↗", "krsys.net ↗"),
     # inquiry block (side)
-    "cL1": ("Card", "명함"), "cL1v": ("B2B sourcing card — ask directly ↗", "B2B 소싱 명함 — 바로 문의 ↗"),
     "cL2": ("Email", "이메일"),
     "cL3": ("Reply", "회신"), "cL3v": ("Within 30 minutes, Korean business hours (KST)", "한국 영업시간(KST) 기준 30분 이내"),
+    # PANC business-card preview (photo + name + industry title + live CTA)
+    "pcSub": ("Founder &amp; Chairman, KRSYS Inc.", "케이알시스 창업자·의장"),
+    "pcCta": ("Live inquiry, 24 hours a day", "24시간 실시간 문의"),
     # form
     "lblRole": ("I am writing as <span class=\"req\">*</span>", "문의 주체 <span class=\"req\">*</span>"),
     "roleBuyer": ("Global buyer / importer", "해외 바이어 / 수입사"),
@@ -233,7 +244,7 @@ def head(v, KO):
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230F172A'/%3E%3Cpath d='M20 44 32 20l12 24' stroke='%23fff' stroke-width='4' fill='none' stroke-linecap='square'/%3E%3Crect x='41' y='43' width='7' height='7' fill='%23B08344'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="../assets/b2b.css?v=20261211f">
+<link rel="stylesheet" href="../assets/b2b.css?v=20261211g">
 <script type="application/ld+json">
 {ld}
 </script>
@@ -503,6 +514,28 @@ def partner(v, KO):
 """
 
 
+def panc_card(v, KO):
+    """업종 전용관 문의 왼쪽에 놓는 판크 명함 카드(대표 사진 + 업종별 직함 + 실시간 문의)."""
+    role_en, role_ko = CARD_ROLE.get(v["slug"], ("B2B Sourcing Partner", "B2B 소싱 파트너"))
+    return f"""
+          <a class="panc-card" href="{card_of(v)}" target="_blank" rel="noopener" aria-label="이영도 Youngdo Lee — PANC B2B sourcing card">
+            <div class="panc-card-body">
+              <img class="panc-card-photo" src="../assets/lee-youngdo-panc.jpg" width="84" height="112" loading="lazy" decoding="async" alt="이영도 Youngdo Lee — PANC profile photo">
+              <div class="panc-card-id">
+                <span class="panc-card-name">이영도<span>Youngdo Lee</span></span>
+                <span class="panc-card-rule" aria-hidden="true"></span>
+                <span class="panc-card-role" data-i18n="pcRole">{pair(KO, "pcRole", (role_en, role_ko))}</span>
+                <span class="panc-card-sub" data-i18n="pcSub">{pair(KO, "pcSub", COMMON["pcSub"])}</span>
+              </div>
+            </div>
+            <span class="panc-card-badge" aria-hidden="true">PANC AI</span>
+            <div class="panc-card-foot">
+              <span class="panc-card-live"><i aria-hidden="true"></i><span data-i18n="pcCta">{pair(KO, "pcCta", COMMON["pcCta"])}</span></span>
+              <span class="panc-card-arrow" aria-hidden="true">↗</span>
+            </div>
+          </a>"""
+
+
 def inquiry(v, KO):
     q = v["inquiry"]
     name_en, name_ko = esc(v["name_en"]), v["name_ko"]
@@ -514,9 +547,8 @@ def inquiry(v, KO):
         <div class="rfq-side">
           <p class="eyebrow" data-i18n="qEyebrow">{pair(KO, "qEyebrow", q["eyebrow"])}</p>
           <h2 data-i18n="qH2">{pair(KO, "qH2", q["h2"])}</h2>
-          <p class="lead" data-i18n="qLead">{pair(KO, "qLead", q["lead"])}</p>
+          <p class="lead" data-i18n="qLead">{pair(KO, "qLead", q["lead"])}</p>{panc_card(v, KO)}
           <div class="contact-list">
-            <a href="{card}" target="_blank" rel="noopener"><b data-i18n="cL1">{pair(KO, "cL1", COMMON["cL1"])}</b><span data-i18n="cL1v">{pair(KO, "cL1v", COMMON["cL1v"])}</span></a>
             <a href="mailto:{MAIL}"><b data-i18n="cL2">{pair(KO, "cL2", COMMON["cL2"])}</b><span>{MAIL}</span></a>
             <span><b data-i18n="cL3">{pair(KO, "cL3", COMMON["cL3"])}</b><span data-i18n="cL3v">{pair(KO, "cL3v", COMMON["cL3v"])}</span></span>
           </div>
@@ -748,7 +780,7 @@ def build_stub(v):
 <link rel="canonical" href="{SITE}/{slug}/">
 <meta http-equiv="refresh" content="0; url=../{slug}/">
 <link rel="alternate" hreflang="en" href="{SITE}/{slug}/">
-<link rel="stylesheet" href="../assets/b2b.css?v=20261211f">
+<link rel="stylesheet" href="../assets/b2b.css?v=20261211g">
 <style>
   body{{display:flex;align-items:center;justify-content:center;min-height:100vh;background:#0F172A;color:#fff;text-align:center;padding:24px;}}
   .stub{{max-width:520px;}}
