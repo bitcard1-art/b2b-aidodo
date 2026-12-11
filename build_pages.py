@@ -63,10 +63,10 @@ COMMON = {
               "제품, 도착항, 반드시 갖춰야 하는 서류·인증, 필요한 시점을 적어 주십시오."),
     "submit": ("Prepare inquiry", "문의 내용 정리"),
     "privacyInline": ("Nothing is stored in your browser.", "브라우저에 아무것도 저장하지 않습니다."),
-    "privacy": ("Your details are used only to answer this inquiry — no mailing list, no third party. Submitting prepares a "
-                "structured summary you send to our desk; a direct form submission with email confirmation is being connected.",
-                "입력하신 정보는 이 문의에 답하기 위해서만 사용합니다. 메일링 리스트나 제3자에게 넘기지 않습니다. 제출하면 데스크로 "
-                "보낼 정리된 문의문이 만들어지며, 메일 발송까지 자동으로 연결하는 기능은 준비 중입니다."),
+    "privacy": ("Your details are used only to answer this inquiry — no mailing list, no third party. Submitting records the "
+                "inquiry at our desk and shows you a summary you can keep.",
+                "입력하신 정보는 이 문의에 답하기 위해서만 사용합니다. 메일링 리스트나 제3자에게 넘기지 않습니다. 제출하면 문의가 "
+                "데스크에 접수되고, 보관할 수 있는 요약문이 함께 표시됩니다."),
     "resH": ("Inquiry summary ready", "문의 내용이 정리되었습니다"),
     "resP": ("Copy it, or open it in your mail app addressed to our desk. The first reply includes which documents we can "
              "already confirm and what we still need from the manufacturer.",
