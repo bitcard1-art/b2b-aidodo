@@ -245,6 +245,14 @@ GUIDE = {
                  "route, with its own registration and claim rules.",
                  "다음 업종으로 준비 중이며 아직 문의를 받지 않습니다. 건강기능식품은 식품 경로로, 등록과 표방 규정이 "
                  "따로 있습니다."),
+                ("Export Logistics & Customs", "수출입 물류 · 통관",
+                 "Commercial invoice · packing list · HS code · certificate of origin · SDS",
+                 "상업송장·패킹리스트·HS코드·원산지증명·SDS",
+                 "Whether the file is consistent as a set before a forwarder quotes it: the same HS code on invoice, "
+                 "declaration and origin certificate, CBM that matches the booking, the FTA form for the agreement "
+                 "being claimed, and a dangerous-goods classification if the cargo flies.",
+                 "포워더가 견적하기 전에 서류가 세트로 일관되는지. 인보이스·수출신고·원산지증명의 HS코드 일치, 부킹과 "
+                 "맞는 CBM, 적용 협정에 맞는 FTA 서식, 항공 운송이면 위험물 분류."),
             ],
         },
     },
@@ -316,12 +324,12 @@ GUIDE = {
              "가견적 PI에 함께 적습니다. 샘플 수량은 그 서면 확인 전까지 목표치입니다."),
             ("Which verticals are open right now?",
              "지금 어느 업종이 열려 있습니까?",
-             "Cosmetics is the pilot line and is open. Semiconductor &amp; parts and raw materials &amp; ingredients are "
-             "open for inquiry. Health supplements &amp; healthcare is prepared as the next vertical and not open yet — "
-             "each page says which one it is instead of implying a supplier list.",
-             "화장품이 파일럿 라인으로 열려 있습니다. 반도체·부품과 원료·소재는 문의를 받고 있습니다. 건강기능식품·헬스케어는 "
-             "다음 업종으로 준비 중이며 아직 열지 않았습니다. 각 페이지는 공급사 목록이 있는 것처럼 보이게 하지 않고 상태를 "
-             "그대로 적습니다."),
+             "Cosmetics is the pilot line and is open. Semiconductor &amp; parts, raw materials &amp; ingredients and "
+             "export logistics &amp; customs are open for inquiry. Health supplements &amp; healthcare is prepared as the "
+             "next vertical and not open yet — each page says which one it is instead of implying a supplier list.",
+             "화장품이 파일럿 라인으로 열려 있습니다. 반도체·부품, 원료·소재, 수출입 물류·통관은 문의를 받고 있습니다. "
+             "건강기능식품·헬스케어는 다음 업종으로 준비 중이며 아직 열지 않았습니다. 각 페이지는 공급사 목록이 있는 것처럼 "
+             "보이게 하지 않고 상태를 그대로 적습니다."),
         ],
     },
     "start": {

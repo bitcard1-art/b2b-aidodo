@@ -192,6 +192,8 @@ SHORT = {
                     "화장품·식품·건기식·산업용 원료. 등급이 서류 세트를 결정합니다."),
     "healthcare": ("The food track, prepared: GMP, registration and claims rules of their own. Opening after the first cosmetics shipment.",
                    "별도의 식품 트랙. GMP·등록·표방 규정이 따로 있습니다. 화장품 첫 선적 이후 개시."),
+    "logistics": ("Korean export cargo cleared of document errors before the forwarder quotes — then one comparable rate table.",
+                  "포워더가 견적하기 전에 서류 오류를 걷어낸 한국 수출 화물. 그다음 하나의 비교 가능한 운임표."),
 }
 
 
@@ -415,6 +417,56 @@ def docs(v, KO):
 """)
     KO["callMark"] = ck_ko
     KO["callP"] = cp_ko
+    return "".join(out)
+
+
+def rates(v, KO):
+    """선택 섹션: 제휴 포워더 운임·리드타임 비교 기준표 (rates 키가 있는 업종만)."""
+    r = v.get("rates")
+    if not r:
+        return ""
+    out = [f"""
+  <section class="section" id="rates">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow" data-i18n="rtEyebrow">{pair(KO, "rtEyebrow", r["eyebrow"])}</p>
+        <h2 data-i18n="rtH2">{pair(KO, "rtH2", r["h2"])}</h2>
+        <p class="lead" data-i18n="rtLead">{pair(KO, "rtLead", r["lead"])}</p>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead>
+            <tr>"""]
+    for j, (c_en, c_ko) in enumerate(r["cols"], start=1):
+        KO[f"rtc{j}"] = c_ko
+        out.append(f'<th scope="col" data-i18n="rtc{j}">{esc(c_en)}</th>')
+    out.append("""
+            </tr>
+          </thead>
+          <tbody>""")
+    for i, row in enumerate(r["rows"], start=1):
+        out.append("\n            <tr>")
+        for j, (en, ko) in enumerate(row, start=1):
+            KO[f"rt{i}c{j}"] = ko
+            if j == 1:
+                out.append(f'\n              <td><b data-i18n="rt{i}c{j}">{esc(en)}</b></td>')
+            else:
+                out.append(f'\n              <td data-i18n="rt{i}c{j}">{esc(en)}</td>')
+        out.append("\n            </tr>")
+    nk_en, nk_ko, np_en, np_ko = r["note"]
+    KO["rtNoteMark"] = nk_ko
+    KO["rtNote"] = np_ko
+    out.append(f"""
+          </tbody>
+        </table>
+      </div>
+      <div class="callout">
+        <span class="mark" data-i18n="rtNoteMark">{esc(nk_en)}</span>
+        <p data-i18n="rtNote">{esc(np_en)}</p>
+      </div>
+    </div>
+  </section>
+""")
     return "".join(out)
 
 
@@ -692,7 +744,8 @@ def related(v, KO):
 
 
 FOOT_V = [("fv1", "화장품 · K-뷰티"), ("fv2", "반도체 · 부품"),
-          ("fv3", "원료 · 소재"), ("fv4", "건강기능식품 · 헬스케어")]
+          ("fv3", "원료 · 소재"), ("fv4", "건강기능식품 · 헬스케어"),
+          ("fv5", "수출입 물류 · 통관")]
 
 
 def footer(KO, guide_page=False, card=None):
@@ -721,6 +774,7 @@ def footer(KO, guide_page=False, card=None):
           <li><a href="../semiconductor/" data-i18n="fv2">Semiconductor &amp; Parts</a></li>
           <li><a href="../ingredients/" data-i18n="fv3">Raw Materials &amp; Ingredients</a></li>
           <li><a href="../healthcare/" data-i18n="fv4">Health Supplements &amp; Healthcare</a></li>
+          <li><a href="../logistics/" data-i18n="fv5">Export Logistics &amp; Customs</a></li>
         </ul>
       </div>
       <div class="foot-col">
@@ -764,7 +818,7 @@ window.B2B_META = {meta};
 
 def build_page(v):
     KO = {}
-    parts = [head(v, KO), header(KO), hero(v, KO), verify(v, KO), docs(v, KO), flow(v, KO),
+    parts = [head(v, KO), header(KO), hero(v, KO), verify(v, KO), docs(v, KO), rates(v, KO), flow(v, KO),
              scope(v, KO), partner(v, KO), inquiry(v, KO), related(v, KO), footer(KO, card=card_of(v)),
              js_block(v, KO)]
     return "".join(parts)

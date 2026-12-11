@@ -816,4 +816,318 @@ VERTICALS = [
                      ("Medical device / other", "Medical device / other", "의료기기·기타")],
         },
     },
+
+    # ------------------------------------------------------------------ 05
+    {
+        "slug": "logistics",
+        "ko_slug": "물류",
+        "num": "05",
+        "name_en": "Export Logistics & Customs",
+        "name_ko": "수출입 물류 · 통관",
+        "status": ("Inquiry open", "문의 접수"),
+        "status_cls": "",
+        "title": ("Export Logistics & Customs Document Check · AIDODO Global Trade",
+                  "수출입 물류·통관 서류 검증 · AIDODO Global Trade"),
+        "desc": ("Export logistics desk for Korean shippers: commercial invoice, packing list, HS code and certificate "
+                 "of origin checked against the booking before the file reaches a forwarder, then ocean FCL, LCL and "
+                 "air freight compared across three to five partner forwarders on one all-in basis.",
+                 "한국 화주를 위한 수출 물류 데스크. 상업송장·패킹리스트·HS코드·원산지증명을 포워더에 넘기기 전에 부킹과 "
+                 "대조하고, 제휴 포워더 3~5곳의 해상 FCL·LCL·항공 운임을 같은 올인 기준으로 비교합니다."),
+        "eyebrow": ("Vertical 05 · Export Logistics & Customs", "업종 05 · 수출입 물류 · 통관"),
+        "h1": ("The forwarder quotes exactly what you send it. Fix the file first.",
+               "포워더는 받은 서류 그대로 견적합니다. 서류를 먼저 바로잡으십시오."),
+        "sub": ("A freight rate takes an hour to obtain. What costs a week is a commercial invoice whose lines do not add "
+                "up, an HS code that differs between the invoice and the origin certificate, or an FTA form issued on the "
+                "wrong template. This desk checks the export file against the booking before an RFQ leaves, then puts one "
+                "normalised RFQ in front of three to five Korean partner forwarders and returns a single table: same "
+                "Incoterm, same all-in scope, same quote date. <b>No freight rate is published here</b> — a rate holds "
+                "only for the lane, the mode and the date it was quoted for.",
+                "운임 한 건은 한 시간이면 받습니다. 한 주를 잃는 것은 줄이 맞지 않는 상업송장, 인보이스와 원산지증명에서 "
+                "서로 다른 HS코드, 서식이 틀린 FTA 원산지증명입니다. 이 데스크는 RFQ가 나가기 전에 수출 서류를 부킹과 "
+                "대조하고, 같은 기준으로 정리한 하나의 RFQ를 국내 제휴 포워더 3~5곳에 보내 하나의 표로 돌려드립니다. "
+                "인코텀즈도, 올인 범위도, 견적 기준일도 같습니다. <b>운임은 이 페이지에 싣지 않습니다.</b> 운임은 그 "
+                "레인과 모드, 견적일 안에서만 유효합니다."),
+        "note": ("This desk is not a licensed customs broker (관세사) and not a freight forwarder: it does not clear "
+                 "customs, issue a bill of lading or carry cargo. The forwarder and the broker of record do that. What "
+                 "happens here is the file check before the RFQ and the written comparison after it.",
+                 "이 데스크는 관세사가 아니고 포워더도 아닙니다. 통관을 대신하지 않고, 선하증권을 발급하지 않으며, 화물을 "
+                 "운송하지 않습니다. 그것은 포워더와 신고 대리인이 합니다. 이 데스크가 하는 일은 RFQ 이전의 서류 점검과 "
+                 "그 뒤의 서면 비교입니다."),
+        "cta1": ("Send an export file for a check", "수출 서류 점검 요청"),
+        "cta2": ("How freight is compared", "운임 비교 방식"),
+        "cta2_href": "#rates",
+        "board": [
+            ("File check", "서류 점검", "C/I · P/L · HS · CO", "상업송장·패킹리스트·HS·원산지",
+             "before the RFQ", "RFQ 이전"),
+            ("Rate basis", "운임 기준", "All-in · dated", "올인 · 기준일",
+             "FCL · LCL · air", "FCL · LCL · 항공"),
+            ("Partners", "제휴 포워더", "3–5 houses", "3~5곳",
+             "Korean, screened", "국내 · 검증"),
+            ("Linked cargo", "연계 화물", "Cosmetics · parts", "화장품 · 부품",
+             "· ingredients", "· 원료"),
+        ],
+        "verify": {
+            "eyebrow": ("What stops a shipment after the rate is agreed",
+                        "운임을 정한 뒤에 선적을 막는 것"),
+            "h2": ("Six checks. None of them is the freight rate.",
+                   "여섯 가지 점검. 그중에 운임은 없습니다."),
+            "lead": ("A booked rate is not a cleared shipment. These are the things a forwarder, a broker or a "
+                     "destination authority asks for after the container is already on the books — checked here before "
+                     "the RFQ goes out, so the quote is answered once.",
+                     "부킹된 운임은 통관된 선적이 아닙니다. 컨테이너가 이미 부킹된 뒤에 포워더·관세사·수입국 당국이 "
+                     "요구하는 항목입니다. RFQ가 나가기 전에 여기서 확인하므로, 견적은 한 번에 끝납니다."),
+            "specs": [
+                ("Value", "금액",
+                 "The invoice and the customs value it builds",
+                 "상업송장과 그것이 만드는 과세가격",
+                 "Incoterms 2020 term, currency, unit price basis (per kg, per piece, per carton) and whether freight and "
+                 "insurance sit inside the price. A single lump sum at the bottom of the invoice is not a customs value; "
+                 "it is a question that arrives after the cargo does.",
+                 "인코텀즈 2020 조건, 통화, 단가 기준(kg당·개당·카톤당), 그리고 운임·보험이 가격에 포함되어 있는지. "
+                 "인보이스 맨 아래의 총액 한 줄은 과세가격이 아니라, 화물이 도착한 뒤에 오는 질문입니다.",
+                 ["Incoterms 2020", "Currency", "Unit basis"]),
+                ("Classification", "분류",
+                 "One HS code across four documents",
+                 "네 서류에 같은 HS코드",
+                 "The six-digit heading is international, Korea declares ten digits, and the code has to be identical on "
+                 "the invoice, the packing list, the origin certificate and the export declaration. The code decides duty, "
+                 "FTA eligibility and, for some products, whether an import permit is needed at all.",
+                 "6단위 호는 국제 공통이고 한국은 10단위로 신고합니다. 그 코드가 상업송장·패킹리스트·원산지증명·수출신고서 "
+                 "네 곳에서 같아야 합니다. 코드가 관세율과 FTA 적용 여부, 그리고 품목에 따라 수입 허가 필요 여부까지 "
+                 "결정합니다.",
+                 ["HS 6", "HS 10 (KR)", "Duty", "Permit"]),
+                ("Origin", "원산지",
+                 "The right certificate, not merely a certificate",
+                 "아무 증명서가 아니라 맞는 증명서",
+                 "General or simplified certificate of origin, or the specific FTA form for the agreement being claimed — "
+                 "KORUS, EU, RCEP, ASEAN. The product-specific rule has to be met, the HS code on the form has to match "
+                 "the invoice, and the issuing body has to be one the destination accepts.",
+                 "일반·간이 원산지증명이거나, 적용하려는 협정의 전용 서식입니다. KORUS, EU, RCEP, 아세안. 품목별 원산지 "
+                 "결정기준을 충족해야 하고, 증명서의 HS코드가 인보이스와 같아야 하며, 발급기관이 수입국이 인정하는 곳이어야 "
+                 "합니다.",
+                 ["CO", "FTA form", "RCEP", "PSR"]),
+                ("Dimensions", "치수·중량",
+                 "CBM and chargeable weight decide the price",
+                 "CBM과 청구 중량이 운임을 정한다",
+                 "LCL is charged per W/M — one cubic metre or one tonne, whichever is greater — so the packing list's carton "
+                 "dimensions are not a detail, they are the freight. Air freight is charged on the greater of actual and "
+                 "volumetric weight, and cosmetic cartons are usually light and bulky.",
+                 "LCL은 W/M 기준, 즉 1CBM과 1톤 중 큰 쪽으로 과금됩니다. 그래서 패킹리스트의 카톤 치수는 세부 사항이 "
+                 "아니라 운임 자체입니다. 항공은 실중량과 용적 중량 중 큰 쪽으로 과금되고, 화장품 카톤은 대개 가볍고 "
+                 "부피가 큽니다.",
+                 ["CBM", "W/M", "Volumetric"]),
+                ("Carriage", "운송 계약",
+                 "Who holds the B/L, and who pays the freight",
+                 "B/L을 누가 쥐고, 운임을 누가 내는가",
+                 "House or master bill, consignee and notify party, and whether freight is prepaid or collect — which has "
+                 "to follow the Incoterm, not the habit of the last shipment. Under FOB the buyer pays freight; an invoice "
+                 "that quietly builds it in is a dispute waiting at destination.",
+                 "하우스·마스터 선하증권, 수하인과 통지처, 운임 선불·후불 여부입니다. 이는 지난 선적의 관행이 아니라 "
+                 "인코텀즈를 따라야 합니다. FOB에서는 바이어가 운임을 부담합니다. 인보이스에 그것을 슬며시 넣으면 "
+                 "도착지에서 분쟁이 됩니다.",
+                 ["HBL / MBL", "Consignee", "Prepaid / collect"]),
+                ("Restriction", "규제 물품",
+                 "Dangerous goods and destination documents",
+                 "위험물과 수입국 서류",
+                 "SDS section 14, UN number and packing instruction for anything flammable, pressurised or battery-powered "
+                 "— alcohol-based cosmetics and aerosols included. Air has its own rules and its own surcharge. The "
+                 "destination side is checked at the same time: CPNP or MoCRA for cosmetics, an import declaration for "
+                 "food, local-language labelling.",
+                 "인화성·가압·배터리 품목의 SDS 14항, UN 번호, 포장 지침입니다. 알코올 기반 화장품과 에어로졸도 "
+                 "포함됩니다. 항공은 규정도 할증도 따로 있습니다. 수입국 쪽도 함께 봅니다. 화장품의 CPNP·MoCRA, "
+                 "식품의 수입신고, 현지어 라벨입니다.",
+                 ["MSDS §14", "UN / PI", "CPNP · MoCRA", "Label"]),
+            ],
+        },
+        "docs": {
+            "eyebrow": ("Export file", "수출 서류"),
+            "h2": ("The eight documents that travel with the cargo", "화물과 함께 가는 여덟 가지 서류"),
+            "lead": ("Each one is issued by someone else, and each one can be right while the set is wrong. The desk checks "
+                     "them as a set, against the booking.",
+                     "각 서류는 발급 주체가 다르고, 각각 맞아도 세트로는 틀릴 수 있습니다. 데스크는 부킹과 대조해 세트로 "
+                     "점검합니다."),
+            "rows": [
+                ("Commercial invoice", "상업송장", "Shipper", "화주",
+                 "Value and the terms of sale", "금액과 매매 조건",
+                 "Incoterms term, currency, unit basis, per-line HS code, and that the lines add up to the total",
+                 "인코텀즈 조건, 통화, 단가 기준, 줄별 HS코드, 그리고 줄의 합이 총액과 맞는지"),
+                ("Packing list", "패킹리스트", "Shipper", "화주",
+                 "What physically ships", "실제로 실리는 것",
+                 "Carton count, dimensions, gross and net weight, CBM — and whether that CBM matches the booking",
+                 "카톤 수, 치수, 총중량·순중량, CBM, 그리고 그 CBM이 부킹과 맞는지"),
+                ("HS code and export declaration", "HS코드·수출신고", "Shipper / broker", "화주·관세사",
+                 "Duty, regulation and that the goods left legally", "관세율·규제, 그리고 적법하게 나갔는지",
+                 "Same ten-digit code on invoice, declaration and origin certificate; declared value equals the invoice",
+                 "인보이스·수출신고·원산지증명의 10단위 코드 일치, 신고가액과 인보이스 금액의 일치"),
+                ("Certificate of origin", "원산지증명", "Chamber / KITA / aT", "상공회의소·무역협회·aT",
+                 "Origin, and a preferential rate if claimed", "원산지, 그리고 특혜 적용 시 그 근거",
+                 "The form matches the agreement claimed, the HS code matches the invoice, the issuer is accepted at destination",
+                 "적용 협정과 서식의 일치, 인보이스와의 HS코드 일치, 수입국이 인정하는 발급기관인지"),
+                ("Bill of lading or air waybill", "선하증권·항공운송장", "Carrier / forwarder", "선사·포워더",
+                 "The contract of carriage and title", "운송 계약과 권리증서",
+                 "HBL against MBL, consignee and notify party, freight prepaid or collect as the Incoterm requires",
+                 "HBL·MBL 구분, 수하인·통지처, 인코텀즈에 맞는 운임 선불·후불"),
+                ("Insurance certificate", "보험증권", "Insurer", "보험사",
+                 "Cover, and who holds it", "보험 범위와 보험 권리자",
+                 "Under CIF the shipper insures at 110% of the invoice value; under FOB the buyer does, and the file says so",
+                 "CIF면 화주가 인보이스 금액의 110%로 보험에 들고, FOB면 바이어가 들며, 서류에 그 사실이 적혀 있는지"),
+                ("MSDS / DG declaration", "MSDS·위험물 신고", "Manufacturer", "제조사",
+                 "Transport classification", "운송 분류",
+                 "Section 14, UN number, packing instruction, and whether air accepts it at all",
+                 "14항, UN 번호, 포장 지침, 그리고 항공 운송이 가능한 품목인지"),
+                ("Destination import documents", "수입국 서류", "Importer / broker", "수입자·현지 대행사",
+                 "Market access at the other end", "도착지 시장 접근",
+                 "Registration (CPNP, MoCRA, food import), permit, local-language label — listed before the booking, not after",
+                 "등록(CPNP·MoCRA·식품 수입신고), 허가, 현지어 라벨. 부킹 전에 목록화되어 있는지"),
+            ],
+            "callout": ("Quoted, not listed", "게시하지 않고 견적",
+                        "No freight rate, no transit time and no clearance promise is published on this page. Rates are "
+                        "written quotes with a lane, a mode, an all-in scope and a date; anything older than the quote's "
+                        "own validity is re-quoted rather than repeated.",
+                        "이 페이지에는 운임, 리드타임, 통관 보장을 싣지 않습니다. 운임은 레인·모드·올인 범위·기준일이 있는 "
+                        "서면 견적이며, 견적 자체의 유효기간이 지나면 그대로 옮기지 않고 다시 받습니다."),
+        },
+        "rates": {
+            "eyebrow": ("Partner forwarders · how freight is compared", "제휴 포워더 · 운임 비교 방식"),
+            "h2": ("Three to five quotes are comparable only when they contain the same lines.",
+                   "3~5곳의 견적은 같은 항목을 담고 있을 때만 비교할 수 있습니다."),
+            "lead": ("Every forwarder quotes a little differently: one folds the terminal handling into the ocean freight, "
+                     "one leaves the document fee out, one quotes port-to-port while the other quotes door-to-door. Before "
+                     "anything is compared, the scope is normalised to the lines below, each with its own date. The partner "
+                     "houses are Korean small and mid-sized forwarders that take LCL and air cargo for cosmetics, "
+                     "ingredients and semiconductor parts — three to five are being contracted now, and a lane appears in a "
+                     "comparison only after that house has confirmed it in writing.",
+                     "포워더마다 견적을 담는 방식이 조금씩 다릅니다. 어떤 곳은 터미널 비용을 해상운임에 넣고, 어떤 곳은 "
+                     "서류비를 빼고, 어떤 곳은 port-to-port, 다른 곳은 door-to-door로 견적합니다. 비교 전에 아래 항목으로 "
+                     "범위를 맞추고, 항목마다 기준일을 붙입니다. 제휴 대상은 화장품·원료·반도체 부품의 LCL과 항공을 "
+                     "취급하는 국내 중소·중견 포워더이며, 지금 3~5곳과 제휴를 진행하고 있습니다. 레인은 그 포워더가 "
+                     "서면으로 확인한 뒤에만 비교표에 올라갑니다."),
+            "cols": (("What is compared", "비교 항목"), ("Ocean FCL", "해상 FCL"),
+                     ("Ocean LCL", "해상 LCL"), ("Air freight", "항공")),
+            "rows": [
+                (("Quote unit", "견적 단위"),
+                 ("per 20GP or 40HQ container", "20GP·40HQ 컨테이너당"),
+                 ("per W/M (1 CBM or 1,000 kg)", "W/M 기준(1CBM 또는 1톤)"),
+                 ("per chargeable kg", "청구 중량 kg당")),
+                (("Freight line", "기준 운임"),
+                 ("ocean freight, per container", "해상운임, 컨테이너당"),
+                 ("ocean freight, per W/M", "해상운임, W/M당"),
+                 ("air freight, per kg", "항공운임, kg당")),
+                (("Origin charges", "출발지 비용"),
+                 ("THC, document fee, seal, VGM", "THC·서류비·씰·VGM"),
+                 ("CFS, THC, document fee", "CFS·THC·서류비"),
+                 ("terminal, screening, AWB fee", "터미널·스크리닝·AWB 비용")),
+                (("Destination charges", "도착지 비용"),
+                 ("THC, delivery order, demurrage", "THC·D/O·체선료"),
+                 ("CFS, delivery order, storage", "CFS·D/O·보관료"),
+                 ("handling, storage, customs", "핸들링·보관·통관")),
+                (("Transit time", "리드타임"),
+                 ("port-to-port and door-to-door, in days", "port-to-port·door-to-door, 일수"),
+                 ("with CFS cut-off, in days", "CFS 마감 포함, 일수"),
+                 ("airport-to-airport and door-to-door", "공항 간·door-to-door")),
+                (("Cut-off and free time", "마감·무료 기간"),
+                 ("port cut-off, demurrage and detention days", "반입 마감, 체선·체화 무료일"),
+                 ("CFS cut-off, destination storage days", "CFS 마감, 도착지 보관 무료일"),
+                 ("flight cut-off, time on hand", "편 마감, 보관 시간")),
+                (("Scope stated", "범위 표기"),
+                 ("included and excluded, line by line", "포함·별도 항목 구분"),
+                 ("included and excluded, line by line", "포함·별도 항목 구분"),
+                 ("included and excluded, line by line", "포함·별도 항목 구분")),
+                (("Validity", "유효기간"),
+                 ("quote date and validity, in writing", "견적일과 유효기간, 서면"),
+                 ("quote date and validity, in writing", "견적일과 유효기간, 서면"),
+                 ("quote date and validity, in writing", "견적일과 유효기간, 서면")),
+            ],
+            "note": ("Same lines, one date", "같은 항목, 한 기준일",
+                     "What the shipper gets back is one table with the same lines in the same order, the differences named, "
+                     "and the quote date on every column. The shipper books directly with the forwarder it chooses; the "
+                     "desk is paid an introduction fee by the forwarder, disclosed before the RFQ is sent, and never takes "
+                     "a spread on the freight.",
+                     "화주가 돌려받는 것은 같은 항목이 같은 순서로 놓인 하나의 표, 차이가 표시된 항목, 그리고 열마다 붙은 "
+                     "견적일입니다. 부킹은 화주가 고른 포워더와 직접 합니다. 데스크는 포워더로부터 소개 수수료를 받고, 그 "
+                     "사실은 RFQ를 보내기 전에 밝히며, 운임에 마진을 얹지 않습니다."),
+        },
+        "flow": {
+            "eyebrow": ("How a shipment is prepared", "선적이 준비되는 순서"),
+            "h2": ("From the export file to a booked container", "수출 서류에서 부킹된 컨테이너까지"),
+            "lead": ("", ""),
+            "steps": [
+                ("The file comes in", "서류 접수",
+                 "Invoice, packing list, HS code, origin certificate where one is needed, SDS if the cargo is regulated, "
+                 "and the booking request: lane, mode, cargo-ready date, weight and CBM, Incoterm.",
+                 "인보이스, 패킹리스트, HS코드, 필요한 경우 원산지증명과 규제 품목의 SDS, 그리고 부킹 요청입니다. "
+                 "레인, 모드, 화물 준비일, 중량·CBM, 인코텀즈."),
+                ("Checked against the booking", "부킹과 대조",
+                 "Value, code, origin, dimensions and documents are cross-checked as a set; what is missing or "
+                 "inconsistent is listed back in writing, with the document that has to change.",
+                 "금액·코드·원산지·치수·서류를 세트로 대조합니다. 빠졌거나 서로 맞지 않는 항목은 어느 서류를 고쳐야 "
+                 "하는지와 함께 서면으로 돌려드립니다."),
+                ("One normalised RFQ", "표준 RFQ 하나",
+                 "The same scope goes to three to five partner forwarders on the same day, with the same lane, weight, "
+                 "CBM and Incoterm — so the answers can be compared at all.",
+                 "같은 범위를 같은 날 제휴 포워더 3~5곳에 보냅니다. 레인, 중량, CBM, 인코텀즈가 같아야 답을 비교할 수 "
+                 "있습니다."),
+                ("One comparison table", "비교표 하나",
+                 "All-in cost, transit time, cut-off, free time and validity per forwarder, with the differences that "
+                 "survive normalisation named rather than hidden in a total.",
+                 "포워더별 올인 비용, 리드타임, 마감, 무료 기간, 유효기간입니다. 범위를 맞춰도 남는 차이는 총액에 "
+                 "묻지 않고 항목으로 적습니다."),
+                ("The shipper books", "화주가 부킹",
+                 "The contract is between the shipper and the forwarder it chooses. The desk stays for the document "
+                 "follow-up and the second shipment, and is paid by the forwarder, not by a margin on the freight.",
+                 "계약은 화주와 화주가 고른 포워더 사이에 있습니다. 데스크는 서류 후속과 두 번째 선적까지 함께하고, "
+                 "운임 마진이 아니라 포워더로부터 보수를 받습니다."),
+            ],
+        },
+        "scope": {
+            "eyebrow": ("Scope", "취급 범위"),
+            "h2": ("What this desk takes on", "이 데스크가 맡는 것"),
+            "lead": ("Small and mid-sized export cargo, in the three product lines the desk already sources — plus the "
+                     "documents that go with them.",
+                     "데스크가 이미 소싱하는 세 제품군의 중소 규모 수출 화물, 그리고 그 화물에 붙는 서류입니다."),
+            "rows": [
+                ("Ocean FCL", "해상 FCL", "20GP · 40HQ", "20GP · 40HQ",
+                 "Full containers of cosmetics cartons, ingredient drums and palletised parts, loaded at Busan or "
+                 "Incheon. The file check matters most here: one wrong HS code on a 40HQ is a hold on the whole box.",
+                 "화장품 카톤, 원료 드럼, 팔레트 부품의 컨테이너 화물입니다. 부산·인천에서 선적합니다. 이 규모에서 서류 "
+                 "점검이 가장 중요합니다. 40HQ 한 대의 HS코드 하나가 컨테이너 전체를 세웁니다."),
+                ("Ocean LCL", "해상 LCL", "1–8 CBM", "1~8 CBM",
+                 "Consolidated lots charged per W/M, with a CFS cut-off that is earlier than the port cut-off. Cosmetic "
+                 "cartons are bulky for their weight, so the CBM is usually the number that decides the price.",
+                 "W/M 기준으로 과금되는 혼재 화물이고, CFS 마감이 항만 마감보다 이릅니다. 화장품 카톤은 중량에 비해 "
+                 "부피가 커서 보통 CBM이 가격을 결정합니다."),
+                ("Air freight", "항공", "45 kg+", "45kg 이상",
+                 "Semiconductor samples, spare parts and small ingredient lots where the date matters more than the rate. "
+                 "Charged on the greater of actual and volumetric weight, with DG rules if the cargo needs them.",
+                 "반도체 샘플, 예비품, 소량 원료처럼 운임보다 날짜가 중요한 화물입니다. 실중량과 용적 중량 중 큰 쪽으로 "
+                 "과금하고, 해당되면 위험물 규정이 붙습니다."),
+                ("Documents and regulated cargo", "서류·규제 화물", "DG · temperature", "위험물 · 온도",
+                 "Alcohol-based cosmetics, aerosols, lithium batteries, and anything that needs a temperature range or a "
+                 "destination registration before it can move. The classification is settled before a rate is requested.",
+                 "알코올 기반 화장품, 에어로졸, 리튬 배터리, 그리고 온도 관리나 수입국 등록이 선행되어야 하는 품목입니다. "
+                 "운임을 요청하기 전에 분류를 확정합니다."),
+                ("Linked shipments", "연계 선적", "cosmetics · parts · ingredients", "화장품 · 부품 · 원료",
+                 "An export from another vertical of this desk arrives with its document check already done — the "
+                 "cosmetics CPNP route, the semiconductor drawing revision, the ingredient grade — so the freight "
+                 "conversation starts from a file that is already consistent.",
+                 "이 데스크의 다른 업종 전용관에서 나온 수출 건은 서류 점검이 이미 끝난 상태로 옵니다. 화장품 CPNP 경로, "
+                 "반도체 도면 리비전, 원료 등급입니다. 그래서 운임 협의가 이미 일관된 파일에서 시작합니다."),
+            ],
+        },
+        "inquiry": {
+            "eyebrow": ("Logistics inquiry", "물류 문의"),
+            "h2": ("Send the lane and the file. The check comes before the rate.",
+                   "레인과 서류를 보내 주십시오. 운임보다 점검이 먼저입니다."),
+            "lead": ("Cargo-ready date, origin and destination, mode, weight and CBM, Incoterm, and whatever documents "
+                     "already exist. If a document is missing, that is the first thing the reply will say — before a "
+                     "number is quoted.",
+                     "화물 준비일, 출발지·도착지, 모드, 중량·CBM, 인코텀즈, 그리고 이미 있는 서류입니다. 빠진 서류가 "
+                     "있으면 숫자를 말하기 전에 그것부터 알려 드립니다."),
+            "cats": [("Cosmetics export", "Cosmetics export", "화장품 수출"),
+                     ("Semiconductor / parts export", "Semiconductor / parts export", "반도체·부품 수출"),
+                     ("Ingredients export", "Ingredients export", "원료 수출"),
+                     ("Import into Korea", "Import into Korea", "한국 수입"),
+                     ("Other / general cargo", "Other / general cargo", "기타·일반 화물")],
+        },
+    },
 ]
