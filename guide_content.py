@@ -284,13 +284,13 @@ GUIDE = {
              "실제로 파는 것이 그 검증과 기록입니다."),
             ("What email comes back after I send an inquiry?",
              "문의를 보내면 어떤 메일이 옵니까?",
-             "The inquiry is recorded at the desk the moment you submit it, with a reference number, and a receipt "
-             "confirmation is sent to the address you entered. The desk address is <b>b2b@aidodo.kr</b> — reply to that "
-             "mail and the thread continues with your reference attached. If no mail arrives, check the spam folder, "
-             "then write to the same address and the desk will look the reference up.",
-             "제출하는 순간 문의가 접수번호와 함께 데스크에 기록되고, 입력하신 주소로 접수 확인 메일이 발송됩니다. 데스크 "
-             "주소는 <b>b2b@aidodo.kr</b>이며, 그 메일에 회신하시면 문의 번호가 붙은 채로 대화가 이어집니다. 메일이 "
-             "보이지 않으면 스팸함을 확인하신 뒤 같은 주소로 알려 주십시오. 접수번호로 찾아 드립니다."),
+             "The inquiry is recorded at the desk the moment you submit it, with a reference number. The desk address "
+             "is <b>b2b@aidodo.kr</b> — reply to that mail and the thread continues with your reference attached. If no "
+             "mail has arrived, check the spam folder, then write to the same address and the desk will look the "
+             "reference up.",
+             "제출하는 순간 문의가 접수번호와 함께 데스크에 기록됩니다. 접수와 회신은 데스크 주소 <b>b2b@aidodo.kr</b>로 "
+             "오가며, 그 메일에 회신하시면 문의 번호가 붙은 채로 대화가 이어집니다. 메일이 보이지 않으면 스팸함을 확인하신 "
+             "뒤 같은 주소로 알려 주십시오. 접수번호로 찾아 드립니다."),
             ("How is the desk paid?",
              "수수료는 어떻게 됩니까?",
              "On FOB value, as a success fee under the written terms — the fee structure, rate, currency and payment "
