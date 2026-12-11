@@ -17,7 +17,20 @@ from vertical_content import VERTICALS, DOC_COLS
 ROOT = Path(__file__).resolve().parent
 SITE = "https://b2b.aidodo.kr"
 MAIL = "bitcard1@gmail.com"
+# 대표(허브·가이드) 명함: 코스메틱·헬스케어 겸용 판크 명함
 CARD = "https://panc.krsys.net/c/cmxgltk5t01c15t7gf46t05lr"
+# 업종 전용관별 판크 명함 (2026-12-11: 반도체·원료 전용 명함 신설)
+CARDS = {
+    "cosmetics": "https://panc.krsys.net/c/cmxgltk5t01c15t7gf46t05lr",
+    "healthcare": "https://panc.krsys.net/c/cmxgltk5t01c15t7gf46t05lr",
+    "semiconductor": "https://panc.krsys.net/c/cmxikjyhl001q7bppvawvxohd",
+    "ingredients": "https://panc.krsys.net/c/cmxikqxxl002m7bpph264jhzh",
+}
+
+
+def card_of(v):
+    """업종 전용관이 문의 창구로 쓰는 판크 명함 URL."""
+    return CARDS.get(v["slug"], CARD)
 
 
 def esc(s: str) -> str:
@@ -407,6 +420,7 @@ def scope(v, KO):
 def inquiry(v, KO):
     q = v["inquiry"]
     name_en, name_ko = esc(v["name_en"]), v["name_ko"]
+    card = card_of(v)
     out = [f"""
   <section class="section" id="inquiry">
     <div class="container">
@@ -416,7 +430,7 @@ def inquiry(v, KO):
           <h2 data-i18n="qH2">{pair(KO, "qH2", q["h2"])}</h2>
           <p class="lead" data-i18n="qLead">{pair(KO, "qLead", q["lead"])}</p>
           <div class="contact-list">
-            <a href="{CARD}" target="_blank" rel="noopener"><b data-i18n="cL1">{pair(KO, "cL1", COMMON["cL1"])}</b><span data-i18n="cL1v">{pair(KO, "cL1v", COMMON["cL1v"])}</span></a>
+            <a href="{card}" target="_blank" rel="noopener"><b data-i18n="cL1">{pair(KO, "cL1", COMMON["cL1"])}</b><span data-i18n="cL1v">{pair(KO, "cL1v", COMMON["cL1v"])}</span></a>
             <a href="mailto:{MAIL}"><b data-i18n="cL2">{pair(KO, "cL2", COMMON["cL2"])}</b><span>{MAIL}</span></a>
             <span><b data-i18n="cL3">{pair(KO, "cL3", COMMON["cL3"])}</b><span data-i18n="cL3v">{pair(KO, "cL3v", COMMON["cL3v"])}</span></span>
           </div>
@@ -500,7 +514,7 @@ def inquiry(v, KO):
               <div class="result-actions">
                 <button class="btn btn-outline btn-sm" type="button" id="copyBtn" data-i18n="resCopy">{pair(KO, "resCopy", COMMON["resCopy"])}</button>
                 <a class="btn btn-primary btn-sm" id="mailBtn" href="mailto:{MAIL}" data-i18n="resMail">{pair(KO, "resMail", COMMON["resMail"])}</a>
-                <a class="btn btn-outline btn-sm" href="{CARD}" target="_blank" rel="noopener" data-i18n="resCard">{pair(KO, "resCard", COMMON["resCard"])}</a>
+                <a class="btn btn-outline btn-sm" href="{card}" target="_blank" rel="noopener" data-i18n="resCard">{pair(KO, "resCard", COMMON["resCard"])}</a>
               </div>
             </div>
           </form>
@@ -560,7 +574,8 @@ FOOT_V = [("fv1", "화장품 · K-뷰티"), ("fv2", "반도체 · 부품"),
           ("fv3", "원료 · 소재"), ("fv4", "건강기능식품 · 헬스케어")]
 
 
-def footer(KO, guide_page=False):
+def footer(KO, guide_page=False, card=None):
+    card = card or CARD
     guide_href = "./" if guide_page else "../guide/"
     for k, v in FOOT_V:
         KO[k] = v
@@ -592,7 +607,7 @@ def footer(KO, guide_page=False):
         <ul>
           <li><a href="{guide_href}" data-i18n="footGuide">{pair(KO, "footGuide", COMMON["footGuide"])}</a></li>
           <li><a href="mailto:{MAIL}">{MAIL}</a></li>
-          <li><a href="{CARD}" target="_blank" rel="noopener" data-i18n="footCard">{pair(KO, "footCard", COMMON["footCard"])}</a></li>
+          <li><a href="{card}" target="_blank" rel="noopener" data-i18n="footCard">{pair(KO, "footCard", COMMON["footCard"])}</a></li>
           <li><a href="https://krsys.net" target="_blank" rel="noopener">krsys.net ↗</a></li>
         </ul>
       </div>
@@ -603,7 +618,7 @@ def footer(KO, guide_page=False):
     <div class="foot-bottom">
       <span>© <span id="yr">2026</span> AIDODO Global Trade · KRSYS Inc.</span>
       <span data-i18n="footLoc">{pair(KO, "footLoc", COMMON["footLoc"])}</span>
-      <a href="{CARD}" target="_blank" rel="noopener">panc.krsys.net</a>
+      <a href="{card}" target="_blank" rel="noopener">panc.krsys.net</a>
     </div>
   </div>
 </footer>
@@ -629,7 +644,8 @@ window.B2B_META = {meta};
 def build_page(v):
     KO = {}
     parts = [head(v, KO), header(KO), hero(v, KO), verify(v, KO), docs(v, KO), flow(v, KO),
-             scope(v, KO), inquiry(v, KO), related(v, KO), footer(KO), js_block(v, KO)]
+             scope(v, KO), inquiry(v, KO), related(v, KO), footer(KO, card=card_of(v)),
+             js_block(v, KO)]
     return "".join(parts)
 
 
