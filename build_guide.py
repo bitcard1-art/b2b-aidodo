@@ -12,10 +12,10 @@ import json
 import re
 from pathlib import Path
 
-from build_pages import COMMON, CARD, MAIL, ROOT, SITE, esc, footer, header, pair
+from build_pages import COMMON, CARD, MAIL, ROOT, SITE, esc, footer, header, pair, ecosystem
 from guide_content import GUIDE
 
-CSS_VER = "20261211m"
+CSS_VER = "20261211n"
 JS_VER = "20261211e"
 
 
@@ -389,7 +389,7 @@ def build_guide():
     parts = [head(KO_G), header(KO_G, guide_page=True), hero(KO_G), model(KO_G), flow(), checklist(), faq(), start()]
     html = "".join(parts)
     # footer() registers its own keys, so it is called after the body is rendered.
-    html += footer(KO_G, guide_page=True) + js_block()
+    html += footer(KO_G, guide_page=True, eco=ecosystem(KO_G, "b2b")) + js_block()
     d = ROOT / GUIDE["slug"]
     d.mkdir(exist_ok=True)
     (d / "index.html").write_text(html, encoding="utf-8")

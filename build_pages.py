@@ -283,7 +283,7 @@ def head(v, KO):
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230F172A'/%3E%3Cpath d='M20 44 32 20l12 24' stroke='%23fff' stroke-width='4' fill='none' stroke-linecap='square'/%3E%3Crect x='41' y='43' width='7' height='7' fill='%23B08344'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="../assets/b2b.css?v=20261211m">
+<link rel="stylesheet" href="../assets/b2b.css?v=20261211n">
 <script type="application/ld+json">
 {ld}
 </script>
@@ -780,13 +780,64 @@ def related(v, KO):
     return "".join(out)
 
 
+
+ECO_HEAD = ("Related Sites · AIDODO Ecosystem", "관련 사이트 · AIDODO 생태계")
+ECO_LEAD = ("Four sites run by the same team and the same engine.",
+            "같은 사람과 같은 엔진이 운영하는 네 개의 사이트입니다.")
+ECO_BADGE = ("Current site", "현재 사이트")
+ECO_SITES = [
+    ("aidodo", "ecoLino", "https://aidodo.kr/", "aidodo.kr",
+     ("AIDODO · Lino", "AIDODO · 작가 리노"),
+     ("Unmanned AX diagnosis — one workstream, a 4-page report by email within 24 hours",
+      "무인 AX 경영진단 — 업무 하나를 네 쪽 진단서로, 24시간 내 이메일")),
+    ("b2b", "ecoB2b", "https://b2b.aidodo.kr/", "b2b.aidodo.kr",
+     ("AIDODO B2B · Global Trade", "AIDODO B2B · 글로벌 트레이드"),
+     ("Cross-border B2B sourcing desk across seven verticals",
+      "7대 업종 크로스보더 B2B 소싱·무역 중개 데스크")),
+    ("cloud", "ecoCloud", "https://cloud.aidodo.kr/", "cloud.aidodo.kr",
+     ("KR AX Cloud", "KR AX Cloud"),
+     ("The same engine inside your company — enterprise AI SaaS work infrastructure",
+      "같은 엔진을 우리 회사에 — 기업용 AI SaaS 업무 인프라")),
+    ("bpo", "ecoBpo", "https://bpo.aidodo.kr/", "bpo.aidodo.kr",
+     ("AIDODO AI Outsourcing", "AIDODO AI 아웃소싱"),
+     ("Call centre, CS, trade documents and settlement — AI BPO",
+      "콜센터·CS·수출입 서류·정산을 통째로 — AI BPO 위탁")),
+]
+
+
+def ecosystem(KO, current="b2b"):
+    """네 AIDODO 사이트를 서로 잇는 「관련 사이트」 밴드 (푸터 상단 공통 영역)."""
+    out = ['\n<nav class="eco" aria-labelledby="ecoSitesTitle">\n',
+           '  <div class="eco-head">\n',
+           '    <p class="eco-kicker" id="ecoSitesTitle" data-i18n="ecoHead">'
+           + pair(KO, "ecoHead", ECO_HEAD) + '</p>\n',
+           '    <p class="eco-lead" data-i18n="ecoLead">' + pair(KO, "ecoLead", ECO_LEAD) + '</p>\n',
+           '  </div>\n  <ul class="eco-grid">\n']
+    for slug, key, href, domain, name, role in ECO_SITES:
+        n = pair(KO, key + "Name", name)
+        r = pair(KO, key + "Role", role)
+        if slug == current:
+            out.append(f'    <li><a class="eco-card is-current" href="{href}" aria-current="page">'
+                       f'<span class="eco-name"><span data-i18n="{key}Name">{n}</span>'
+                       f'<span class="eco-tag" data-i18n="ecoBadge">{pair(KO, "ecoBadge", ECO_BADGE)}</span></span>'
+                       f'<span class="eco-role" data-i18n="{key}Role">{r}</span>'
+                       f'<span class="eco-dom">{domain}</span></a></li>\n')
+        else:
+            out.append(f'    <li><a class="eco-card" href="{href}">'
+                       f'<span class="eco-name" data-i18n="{key}Name">{n}</span>'
+                       f'<span class="eco-role" data-i18n="{key}Role">{r}</span>'
+                       f'<span class="eco-dom">{domain}</span></a></li>\n')
+    out.append('  </ul>\n</nav>\n')
+    return "".join(out)
+
+
 FOOT_V = [("fv1", "화장품 · K-뷰티"), ("fv2", "반도체 · 부품"),
           ("fv3", "원료 · 소재"), ("fv4", "건강기능식품 · 헬스케어"),
           ("fv5", "수출입 물류 · 통관"), ("fv6", "제조 · 임가공"),
           ("fv7", "수출 인증 · 시험 · 규제")]
 
 
-def footer(KO, guide_page=False, card=None):
+def footer(KO, guide_page=False, card=None, eco=""):
     card = card or CARD
     guide_href = "./" if guide_page else "../guide/"
     for k, v in FOOT_V:
@@ -794,7 +845,7 @@ def footer(KO, guide_page=False, card=None):
     return f"""
 <footer class="site-footer">
   <div class="container">
-    <div class="foot-top">
+{eco}    <div class="foot-top">
       <div class="foot-brand">
         <a class="brand" href="../" style="text-decoration:none">
           <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="13" fill="#1E2C47"/><path d="M18 45 32 18l14 27" stroke="#fff" stroke-width="4.2" fill="none"/><rect x="42" y="43" width="8" height="8" fill="#B08344"/></svg>
@@ -864,7 +915,8 @@ window.B2B_META = {meta};
 def build_page(v):
     KO = {}
     parts = [head(v, KO), header(KO), hero(v, KO), verify(v, KO), docs(v, KO), rates(v, KO), flow(v, KO),
-             scope(v, KO), partner(v, KO), inquiry(v, KO), related(v, KO), footer(KO, card=card_of(v)),
+             scope(v, KO), partner(v, KO), inquiry(v, KO), related(v, KO),
+             footer(KO, card=card_of(v), eco=ecosystem(KO, "b2b")),
              js_block(v, KO)]
     return "".join(parts)
 
@@ -882,7 +934,7 @@ def build_stub(v):
 <link rel="canonical" href="{SITE}/{slug}/">
 <meta http-equiv="refresh" content="0; url=../{slug}/">
 <link rel="alternate" hreflang="en" href="{SITE}/{slug}/">
-<link rel="stylesheet" href="../assets/b2b.css?v=20261211m">
+<link rel="stylesheet" href="../assets/b2b.css?v=20261211n">
 <style>
   body{{display:flex;align-items:center;justify-content:center;min-height:100vh;background:#0F172A;color:#fff;text-align:center;padding:24px;}}
   .stub{{max-width:520px;}}
