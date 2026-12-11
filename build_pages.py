@@ -67,6 +67,8 @@ COMMON = {
     # PANC business-card preview (photo + name + industry title + live CTA)
     "pcSub": ("Founder &amp; Chairman, KRSYS Inc.", "케이알시스 창업자·의장"),
     "pcCta": ("Live inquiry, 24 hours a day", "24시간 실시간 문의"),
+    # hero third button — straight to that vertical's PANC card (24/7)
+    "heroCta3": ("PANC AI 24/7 inquiry ↗", "판크 AI 24시간 문의 ↗"),
     # form
     "lblRole": ("I am writing as <span class=\"req\">*</span>", "문의 주체 <span class=\"req\">*</span>"),
     "roleBuyer": ("Global buyer / importer", "해외 바이어 / 수입사"),
@@ -244,7 +246,7 @@ def head(v, KO):
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230F172A'/%3E%3Cpath d='M20 44 32 20l12 24' stroke='%23fff' stroke-width='4' fill='none' stroke-linecap='square'/%3E%3Crect x='41' y='43' width='7' height='7' fill='%23B08344'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="../assets/b2b.css?v=20261211i">
+<link rel="stylesheet" href="../assets/b2b.css?v=20261211j">
 <script type="application/ld+json">
 {ld}
 </script>
@@ -298,6 +300,7 @@ def hero(v, KO):
       <div class="hero-cta">
         <a class="btn btn-light" href="#inquiry" data-i18n="cta1">{pair(KO, "cta1", v["cta1"])}</a>
         <a class="btn btn-ghost-light" href="{v["cta2_href"]}" data-i18n="cta2">{pair(KO, "cta2", v["cta2"])}</a>
+        <a class="btn btn-card-light" href="{card_of(v)}" target="_blank" rel="noopener" data-i18n="cta3">{pair(KO, "cta3", COMMON["heroCta3"])}</a>
       </div>
       <p class="hero-note" data-i18n="note">{pair(KO, "note", v["note"])}</p>
       <div class="board">"""]
@@ -780,7 +783,7 @@ def build_stub(v):
 <link rel="canonical" href="{SITE}/{slug}/">
 <meta http-equiv="refresh" content="0; url=../{slug}/">
 <link rel="alternate" hreflang="en" href="{SITE}/{slug}/">
-<link rel="stylesheet" href="../assets/b2b.css?v=20261211i">
+<link rel="stylesheet" href="../assets/b2b.css?v=20261211j">
 <style>
   body{{display:flex;align-items:center;justify-content:center;min-height:100vh;background:#0F172A;color:#fff;text-align:center;padding:24px;}}
   .stub{{max-width:520px;}}

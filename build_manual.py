@@ -94,25 +94,25 @@ def html():
   <tr><td class="k">② Supabase</td><td>프로젝트 <span class="mono">vera-market</span> → Table Editor → <span class="mono">b2b_rfq_inquiries</span> (최근순은 뷰 <span class="mono">b2b_rfq_recent</span>). <span class="mono">status</span> 와 <span class="mono">mail_admin</span>·<span class="mono">mail_confirm</span> 으로 저장·발송 여부까지 확인합니다. <span class="tiny">ANON 키로는 열리지 않습니다(RLS).</span></td></tr>
 </table>
 
-<h2>3 · 접수 후 처리 루틴 — 피클에게 맡길 일과 대표님이 멈춰 설 지점</h2>
+<h2>3 · 접수 후 처리 루틴 — 판크 소싱파트너(AI) 주도 · 대표님은 예외·최종 서명만</h2>
 <table class="kv">
-  <tr><td class="k">0 · 접수<br><span class="tiny">new</span></td>
-      <td><span class="who">피클</span> 30분 내 1차 확인(KST 업무시간). 빠진 항목(SKU·수량·목적지·필수서류)을 정리해 회신 초안을 만듭니다.<br>
-          <span class="who2">대표님</span> 초안이 그대로 나가도 되는지만 봐 주십시오.</td></tr>
+  <tr><td class="k">0 · 접수·1차 응대<br><span class="tiny">new</span></td>
+      <td><span class="who">판크 AI·피클</span> 업종별 판크 명함(30년 노하우 학습)이 24시간 즉시 응대하고, 웹 폼 문의는 30분 내(KST) 표준 회신·진성 바이어 필터링을 끝냅니다.<br>
+          <span class="who2">대표님</span> 없음 (완전 자동)</td></tr>
   <tr><td class="k">1 · 서류 검증<br><span class="tiny">screening</span></td>
-      <td><span class="who">피클</span> 제조사 서류 세트를 수입국 요건과 대조해 표로 정리합니다. 확인 가능과 추가 필요로 나눠 적습니다.<br>
-          <span class="who2">대표님</span> 없음</td></tr>
+      <td><span class="who">판크 AI·피클</span> 제조사 서류(INCI·CoA·CFS·CoC·EAR·TDS 등)를 수입국 요건과 대조해 누락 항목을 자동 안내합니다.<br>
+          <span class="who2">대표님</span> 없음 (완전 자동)</td></tr>
   <tr><td class="k">2 · 가견적 PI<br><span class="tiny">quoted</span></td>
-      <td><span class="who">피클</span> 기준일 있는 제조사 단가표로 가견적 PI 초안을 만듭니다(14일 유효, FOB, 운임·보험은 바이어 부담으로 명시).<br>
-          <span class="who2">대표님</span> <span class="navy">단가·조건 확정 서명.</span> 여기서만 가격이 확정됩니다.</td></tr>
+      <td><span class="who">판크 AI·피클</span> 확정 단가표 기준으로 14일 유효 가견적 PI(FOB)를 산출·회신합니다.<br>
+          <span class="who2">대표님</span> <span class="navy">예외 요청 시만 확인</span> (3% 초과 할인·60일 외상·독점 요구 등)</td></tr>
   <tr><td class="k">3 · NCNDA<br><span class="tiny">quoted</span></td>
-      <td><span class="who">피클</span> 1장 NCNDA 초안, 상대 법인·담당자 확인, 소개 순서 정리(24개월 적용).<br>
-          <span class="who2">대표님</span> <span class="navy">계약 상대와 서명.</span> 실명이 오가기 전 마지막 지점입니다.</td></tr>
+      <td><span class="who">판크 AI·피클</span> 1장 표준 NCNDA(24개월) 발송 및 상대 법인·담당자 확인.<br>
+          <span class="who2">대표님</span> <span class="navy">최종 서명.</span> 제조사 실명·도면·배합비 공개 직전 관문입니다.</td></tr>
   <tr><td class="k">4 · 샘플·주문<br><span class="tiny">won</span></td>
-      <td><span class="who">피클</span> 샘플 라운드 진행, PI 확정본 정리, 후속 리마인드.<br>
-          <span class="who2">대표님</span> <span class="navy">주문 확정.</span> 선적·결제 조건은 대표님 판단입니다.</td></tr>
+      <td><span class="who">판크 AI·피클</span> 샘플 라운드 조율, 정식 PI 발급 준비, 대금 직결제 안내.<br>
+          <span class="who2">대표님</span> <span class="navy">최종 주문 확정 서명.</span></td></tr>
   <tr><td class="k">5 · 종결<br><span class="tiny">closed / spam</span></td>
-      <td><span class="who">피클</span> 종결·스팸 정리. 같은 바이어의 재문의는 기존 문의에 이어 붙입니다.<br>
+      <td><span class="who">판크 AI·피클</span> 종결·스팸 자동 정리 및 이력 기록(TRACE).<br>
           <span class="who2">대표님</span> 없음</td></tr>
 </table>
 <p class="tiny" style="margin-top:3pt;">상태값은 <span class="mono">new → screening → quoted → won</span>, 종결은 <span class="mono">closed</span>, 광고는 <span class="mono">spam</span> 입니다.</p>
@@ -125,16 +125,16 @@ def html():
   <tr><td class="k">데이터베이스</td><td>Supabase <span class="mono">vera-market</span> (ap-northeast-2) · <span class="mono">public.b2b_rfq_inquiries</span></td></tr>
   <tr><td class="k">메일</td><td>Resend 도메인 <span class="mono">aidodo.kr</span> · 관리자 수신 <span class="mono">bitcard1@gmail.com</span></td></tr>
   <tr><td class="k">코드</td><td>GitHub <span class="mono">bitcard1-art/b2b-aidodo</span> (사이트) · <span class="mono">bitcard1-art/b2b-aidodo-api</span> (서버)</td></tr>
-  <tr><td class="k">서버</td><td>Render <span class="mono">b2b-aidodo-api</span> · Singapore · Free · main 자동 배포</td></tr>
+  <tr><td class="k">서버</td><td>Render <span class="mono">b2b-aidodo-api</span> · Singapore · Starter(0.5 CPU·512MB, 월 $7) · 상시 가동 · main 자동 배포</td></tr>
 </table>
 
 <h2>5 · 주의사항 — 여기서 대부분의 사고가 납니다</h2>
-<div class="warn"><p><b>Render 무료 플랜은 15분 놀면 잠듭니다.</b> 잠든 뒤 첫 요청은 30~50초. 폼은 그 지연을 조용히 넘기므로 방문자는 "안 보내졌다"고 느낄 수 있습니다. 확인은 화면이 아니라 메일과 Supabase 로.</p></div>
+<div class="warn"><p><b>Render 서버는 Starter 플랜(월 $7)으로 24시간 상시 가동합니다.</b> 2026-12-11 전환 완료 — 무료 플랜의 15분 유휴 잠들기와 첫 요청 30~50초 지연은 없어졌습니다. 그래도 확인은 화면이 아니라 메일과 Supabase 로 합니다.</p></div>
 <div class="warn"><p><b>Resend 무료 한도는 하루 100통·월 3,000통</b> — 문의 1건에 2통이니 하루 50건까지 여유. 넘으면 메일만 실패하고 접수는 저장됩니다(<span class="mono">warnings</span>).</p></div>
-<div class="warn"><p><b>aidodo.kr 도메인 인증이 아직 끝나지 않았습니다.</b> Resend DNS 4개를 넣고 Verify 하기 전까지 발신은 <span class="mono">onboarding@resend.dev</span>, 접수자 확인 메일은 실패합니다(관리자 알림은 정상). DNS 입력 후 Render 의 <span class="mono">MAIL_FROM</span> 한 줄만 <span class="mono">AIDODO B2B Desk &lt;b2b@aidodo.kr&gt;</span> 로.</p></div>
+<div class="warn"><p><b>aidodo.kr 도메인 인증과 <span class="mono">b2b@aidodo.kr</span> 발신 전환이 완료되었습니다</b>(DKIM·SPF 통과). 접수 시 관리자 알림과 문의자 확인 메일 2통이 모두 발송됩니다. <span class="mono">_dmarc</span>는 현재 모니터링(<span class="mono">p=none</span>) 상태입니다.</p></div>
 <div class="warn"><p><b>비밀키는 문서·채팅·깃허브에 절대 적지 않습니다.</b> <span class="mono">SUPABASE_SERVICE_ROLE_KEY</span>·<span class="mono">RESEND_API_KEY</span> 는 Render 환경변수에만.</p></div>
 <div class="warn"><p><b>방문자에게 한 약속 세 가지</b> — 30분 내 1차 확인(KST 업무시간), 가견적 PI 14일, NCNDA 24개월. /guide/ 에 그대로 적혀 있으니 회신이 늦으면 문구가 아니라 신뢰가 깎입니다.</p></div>
-<p class="tiny rule">유료 전환(Render Starter 월 $7, Supabase 플랜 변경 등)은 돈이 나가는 결정이므로 대표님 승인 후에만 진행합니다. 이 문서에는 어떤 키도 들어 있지 않습니다.</p>
+<p class="tiny rule">Render Starter(월 $7) 전환은 2026-12-11 대표님 지시로 완료했습니다(결제 카드 Visa 8849, 월말 청구). 그 밖의 유료 전환(Supabase 플랜 변경 등)은 돈이 나가는 결정이므로 대표님 승인 후에만 진행합니다. 이 문서에는 어떤 키도 들어 있지 않습니다.</p>
 
 </body></html>
 """

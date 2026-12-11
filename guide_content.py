@@ -284,13 +284,13 @@ GUIDE = {
              "실제로 파는 것이 그 검증과 기록입니다."),
             ("What email comes back after I send an inquiry?",
              "문의를 보내면 어떤 메일이 옵니까?",
-             "The inquiry is recorded at the desk the moment you submit it, with a reference number. The desk address "
-             "is <b>b2b@aidodo.kr</b> — reply to that mail and the thread continues with your reference attached. If no "
-             "mail has arrived, check the spam folder, then write to the same address and the desk will look the "
-             "reference up.",
-             "제출하는 순간 문의가 접수번호와 함께 데스크에 기록됩니다. 접수와 회신은 데스크 주소 <b>b2b@aidodo.kr</b>로 "
-             "오가며, 그 메일에 회신하시면 문의 번호가 붙은 채로 대화가 이어집니다. 메일이 보이지 않으면 스팸함을 확인하신 "
-             "뒤 같은 주소로 알려 주십시오. 접수번호로 찾아 드립니다."),
+             "The inquiry is recorded at the desk the moment you submit it, with a reference number. The desk answers "
+             "from <b>bitcard1@gmail.com</b> — reply to that mail and the thread continues with your reference "
+             "attached. If no mail has arrived, check the spam folder, then write to bitcard1@gmail.com and the desk "
+             "will look the reference up.",
+             "제출하는 순간 문의가 접수번호와 함께 데스크에 기록됩니다. 회신은 <b>bitcard1@gmail.com</b>에서 오며, "
+             "그 메일에 회신하시면 문의 번호가 붙은 채로 대화가 이어집니다. 메일이 보이지 않으면 스팸함을 확인하신 "
+             "뒤 bitcard1@gmail.com 으로 알려 주십시오. 접수번호로 찾아 드립니다."),
             ("How is the desk paid?",
              "수수료는 어떻게 됩니까?",
              "On FOB value, as a success fee under the written terms — the fee structure, rate, currency and payment "
@@ -334,8 +334,8 @@ GUIDE = {
             ("Form — recommended", "폼 — 권장", "The form at the bottom of any vertical page attaches the vertical and "
                                                   "the document set automatically.",
              "업종 페이지 하단의 폼은 업종과 서류 세트를 자동으로 붙여 접수합니다."),
-            ("Email", "메일", "b2b@aidodo.kr — for a document, a drawing or a question that does not fit a form.",
-             "b2b@aidodo.kr — 서류, 도면, 폼에 담기지 않는 질문."),
+            ("Email", "메일", "bitcard1@gmail.com — for a document, a drawing or a question that does not fit a form.",
+             "bitcard1@gmail.com — 서류, 도면, 폼에 담기지 않는 질문."),
             ("Sourcing card", "소싱 명함", "The B2B sourcing card reaches the same desk, with the same reference number.",
              "B2B 소싱 명함으로 보내도 같은 데스크, 같은 접수번호로 들어옵니다."),
         ],

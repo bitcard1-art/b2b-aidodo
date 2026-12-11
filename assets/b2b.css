@@ -88,6 +88,9 @@
   .btn-light:hover{background:#f4f7fb;}
   .btn-ghost-light{background:transparent;color:#fff;border-color:rgba(255,255,255,.34);}
   .btn-ghost-light:hover{border-color:rgba(255,255,255,.72);background:rgba(255,255,255,.06);}
+  /* hero third action — the 24/7 PANC card, set apart from the two form actions */
+  .btn-card-light{background:rgba(176,131,68,.16);color:#fff;border-color:rgba(176,131,68,.62);}
+  .btn-card-light:hover{background:rgba(176,131,68,.28);border-color:var(--gold);}
   .btn-outline{background:#fff;color:var(--navy);border-color:#CBD5E1;}
   .btn-outline:hover{border-color:var(--navy);}
   .btn-sm{padding:9px 14px;font-size:13px;border-radius:9px;}
