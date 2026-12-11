@@ -612,7 +612,7 @@ def js_block(v, KO):
 window.B2B_KO = {ko_json};
 window.B2B_META = {meta};
 </script>
-<script src="../assets/b2b.js?v=20261211b"></script>
+<script src="../assets/b2b.js?v=20261211c"></script>
 </body>
 </html>
 """

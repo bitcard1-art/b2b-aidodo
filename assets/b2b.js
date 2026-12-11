@@ -27,9 +27,9 @@
   var enDesc = descEl ? descEl.getAttribute("content") : "";
 
   var current = "en";
-  /* 접수 API: 배포 후 아래 값을 실제 URL 로 바꾸면 폼이 서버로 접수된다.
-     예) "https://b2b-aidodo-api.onrender.com/api/rfq" — 비우면 요약/메일 방식만 동작. */
-  var ENDPOINT = window.B2B_ENDPOINT || null;
+  /* 접수 API: 기본값은 Render 에 배포된 b2b-aidodo-api. 페이지에서 window.B2B_ENDPOINT 를
+     먼저 선언하면 그 값이 우선한다(스테이징 등). */
+  var ENDPOINT = window.B2B_ENDPOINT || "https://b2b-aidodo-api.onrender.com/api/rfq";
   var result = document.getElementById("result");
   var summaryEl = document.getElementById("summary");
   var mailBtn = document.getElementById("mailBtn");
