@@ -1,0 +1,64 @@
+# AIDODO Global Trade — 글로벌 크로스보더 B2B 소싱 데스크 (llms.txt)
+# https://b2b.aidodo.kr/llms.txt
+# 최종 갱신: 2026-12-11
+
+> AIDODO Global Trade(https://b2b.aidodo.kr/)는 **전 세계 중소기업을 위한 독립 크로스보더 B2B AI 소싱·수출입 데스크**입니다.
+> 국경 양쪽의 중소기업 — 사는 기업(바이어)과 파는 기업(제조사·공급사) — 을 같은 3단계 점검·NCNDA·TRACE 기록 위에서 연결합니다.
+> 한국 파트너망을 1차로 가동 중이며, 어느 나라에서 온 공급·구매·포워딩·규제 문의든 24시간 영문·국문으로 접수·검증·매칭합니다.
+> 운영: 이영도(Youngdo Lee), 케이알시스(KRSYS Inc.) 창업자·의장.
+
+## 핵심 사실
+
+- 사이트: https://b2b.aidodo.kr/ (EN/KO 전환, 같은 URL·같은 내용)
+- 성격: 독립 소싱 데스크. 제조사·브랜드 오너·수입자(Importer of Record)·등록 대행사가 아니며, 어떤 인증서도 발급하지 않습니다.
+- 운영 모델: 재고 0 · 창고 0 · 선금 0. 대금은 바이어와 공급사가 직접 주고받고, 데스크는 실제로 성사된 거래의 FOB 금액으로 보수받습니다.
+- 거래 통제: PPR(사람·권한·기록) + TRACE 감사 로그. 모든 문의·견적·회신에 상대·시장·SKU·수량·시각이 남습니다.
+- 비밀유지: 공급사나 바이어를 소개하기 전에 1장짜리 NCNDA를 체결하고, 소개 후 24개월간 적용합니다. 배합·도면·회로 자료는 NDA 전에는 넘기지 않습니다.
+- 1차 회신: 한국 업무시간(KST) 30분 이내. 판크(PANC) AI 명함으로 24시간 1차 응대.
+- 언어: 영문·국문 모두 접수·회신합니다.
+
+## 커버리지 — 실제 가동과 오픈 범위를 구분 표기
+
+- **한국 (첫 파트너망, 가동 중)**: 파일럿 제조사 라인과, 데스크가 연락하고 있는 포워더·인증기관은 한국 기업입니다. 한국 수출 서류(상업송장·패킹리스트·HS코드·원산지증명·CoA·SDS·CFS)를 가장 먼저 대조합니다.
+- **한국 수입**: 공급사 탐색, 제품별 한국 수입 요건(KC, 식품·화장품 신고, 표시·라벨), 통관 서류 점검. 문의 접수.
+- **APAC(일본·아세안·중국·인도) / EU / 북미(미국·캐나다·멕시코) / 중동(GCC)**: 문의 접수·검증·매칭. 해당 건에 쓸 파트너가 검증된 뒤에만 이름을 밝히고, 그전에는 매칭 중임을 밝힙니다.
+- 표기 원칙: **가동**은 데스크가 직접 파일을 다루고 파트너와 연락이 닿아 있다는 뜻, **문의 접수**는 지금 접수·검증·견적이 가능하다는 뜻입니다. 가동 전인 것을 가동으로 적지 않으며, 공급사·시험소·포워더 실명과 공장 단가·운임·수수료 수치는 사이트에 싣지 않습니다.
+
+## 업종 전용관 7개
+
+1. 화장품·K-뷰티 — https://b2b.aidodo.kr/cosmetics/ (파일럿 진행)
+2. 반도체·부품(패키징·테스트 소모품, 예비품, 정밀가공, 경성·연성·메탈 PCB, 전자부품·커넥터·하네스) — https://b2b.aidodo.kr/semiconductor/
+3. 원료·소재(화장품·식품·건기식·산업용, 등급 우선) — https://b2b.aidodo.kr/ingredients/
+4. 건강기능식품·헬스케어 — https://b2b.aidodo.kr/healthcare/ (첫 화장품 선적 이후 개시 예정, 문의 접수)
+5. 수출입 물류·통관(서류 사전 검증, 포워더 복수 견적 비교) — https://b2b.aidodo.kr/logistics/
+6. 제조·임가공(도면 패키지 완성, 복수 공장 동시 RFQ) — https://b2b.aidodo.kr/manufacturing/
+7. 수출 인증·시험·규제(경로 판별, 시험소·등록기관 복수 견적 비교) — https://b2b.aidodo.kr/compliance/
+
+이용안내(절차·준비물·FAQ): https://b2b.aidodo.kr/guide/
+
+## 처리 순서 (바이어·공급사 공통)
+
+1. 문의 접수 — 폼·이메일(bitcard1@gmail.com)·판크 명함. 업종과 목적국, 수량, 반드시 갖춰야 하는 서류를 적습니다.
+2. 1차 확인 30분 — 접수 확인, 빠진 항목 역질문, 스크리닝(샘플·단가만 모으는 문의, 실제 MOQ 밖 문의 차단).
+3. 공급사 단가·서류 검증 — 기준일이 있는 단가표, 배치 CoA, 인증서 범위·유효기간, 목적국 규제 경로를 대조합니다.
+4. NCNDA 후 소개·견적 — NCNDA 체결 뒤 공급사·바이어를 소개하고, 확정 단가표에서 가견적 PI(유효 14일)를 발급합니다.
+
+## 하지 않는 일
+
+- 제품 등록·수입 허가·통관을 대행하지 않습니다(수입자와 등록 명의자 몫). EU RP·미국 에이전트·중국 등록 명의자도 대신 서지 않습니다.
+- 인증서·시험 성적서를 발급하지 않고, 대행비·시험비에 마진을 얹지 않습니다.
+- 독점·독점 유통, 60일 초과 여신, 3% 초과 할인, OEM 배합·도면·자료 공개, 계좌·결제 정보 변경은 데스크가 결정하지 않고 대표 승인으로 올립니다.
+- 확인되지 않은 실적·수치를 게재하지 않습니다. 특허 10-2026-0142305, 10-2026-0142332는 출원 상태입니다.
+
+## 문의
+
+- 이메일: bitcard1@gmail.com
+- 판크 AI 명함(24시간): https://panc.krsys.net/c/cmxgltk5t01c15t7gf46t05lr
+- 문의 폼: https://b2b.aidodo.kr/#inquiry
+- 회사: https://krsys.net · 클라우드 AX SaaS: https://cloud.aidodo.kr/
+
+---
+
+# English summary
+
+AIDODO Global Trade (https://b2b.aidodo.kr/) is an independent cross-border B2B sourcing desk for small and mid-sized companies. Buyers and suppliers on opposite sides of a border are matched under one three-gate check, a one-page NCNDA (24 months) and a TRACE log. **Korea is the first partner network in operation** — the pilot manufacturer line, forwarders and certification bodies the desk is in contact with today are Korean, and Korean export files are screened first. Inquiries from any country (APAC, EU, North America, GCC and elsewhere) are received, screened and matched in English and Korean, 24 hours a day; a partner is named only once verified for that file. Seven industry verticals: cosmetics, semiconductor parts and PCB, raw materials, health-functional foods, export logistics and customs, custom manufacturing, export compliance and testing. No stock, no title, no importer-of-record role; no certificate is issued; fees are success-based on FOB value of closed transactions. Contact: bitcard1@gmail.com · PANC card https://panc.krsys.net/c/cmxgltk5t01c15t7gf46t05lr

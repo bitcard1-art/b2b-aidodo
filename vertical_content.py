@@ -18,10 +18,10 @@ VERTICALS = [
         "status_cls": "status--live",
         "title": ("K-Beauty & Cosmetics B2B Sourcing · AIDODO Global Trade",
                   "화장품 B2B 소싱 · AIDODO Global Trade"),
-        "desc": ("Korean cosmetics sourcing for importers: INCI, batch CoA, SDS, CFS and ISO 22716 screening, "
+        "desc": ("Cross-border cosmetics sourcing, Korea first: INCI, batch CoA, SDS, CFS and ISO 22716 screening, "
                  "destination registration (EU CPNP, US MoCRA, ASEAN, GCC ECAS/Montaji, Japan), OEM/ODM private label, "
                  "and a provisional PI before any price is discussed.",
-                 "해외 수입사를 위한 한국 화장품 소싱. 전성분·배치 CoA·SDS·CFS·ISO 22716 점검, 수입국 등록(EU CPNP, "
+                 "한국 우선 크로스보더 화장품 소싱. 전성분·배치 CoA·SDS·CFS·ISO 22716 점검, 수입국 등록(EU CPNP, "
                  "미국 MoCRA, 아세안, GCC ECAS·Montaji, 일본), OEM/ODM 자체 브랜드, 가격 이전의 가견적 PI."),
         "eyebrow": ("Vertical 01 · K-Beauty & Cosmetics", "업종 01 · 화장품 · K-뷰티"),
         "h1": ("One product track, one document set — and no claim that has to be defended.",
@@ -229,12 +229,12 @@ VERTICALS = [
         "status_cls": "",
         "title": ("Semiconductor Parts & Materials Sourcing · AIDODO Global Trade",
                   "반도체 부품·소재 소싱 · AIDODO Global Trade"),
-        "desc": ("Korean sourcing for semiconductor packaging and test consumables, equipment spare parts, precision-machined "
+        "desc": ("Cross-border sourcing, Korea first, for semiconductor packaging and test consumables, equipment spare parts, precision-machined "
                  "components, near-wafer materials, and PCB — rigid multilayer, flexible FPCB and metal core — with electronic "
                  "components, connectors and harnesses: drawing- or Gerber-first quotation, material certificates, FAI, "
                  "IPC-A-600 Class 2/3 and UL, cleanroom and RoHS/REACH documentation, second-source and EOL checks.",
                  "반도체 패키징·테스트 소모품, 장비 예비품, 정밀 가공 부품, 웨이퍼 인접 소재, 그리고 경성 다층 PCB·연성 FPCB·"
-                 "메탈 PCB와 전자부품·커넥터·하네스의 한국 소싱. 도면·거버 기반 견적, 재질 증명서, FAI, IPC-A-600 Class 2/3·"
+                 "메탈 PCB와 전자부품·커넥터·하네스의 한국 우선 크로스보더 소싱. 도면·거버 기반 견적, 재질 증명서, FAI, IPC-A-600 Class 2/3·"
                  "UL, 청정도, RoHS·REACH 서류, 2차 소스·EOL 점검."),
         "eyebrow": ("Vertical 02 · Semiconductor & Parts", "업종 02 · 반도체 · 부품"),
         "h1": ("A part number is not a specification. Send the drawing — or the Gerber.",
@@ -538,12 +538,12 @@ VERTICALS = [
         "name_ko": "원료 · 소재",
         "status": ("Inquiry open", "문의 접수"),
         "status_cls": "",
-        "title": ("Korean Raw Materials & Ingredient Sourcing · AIDODO Global Trade",
+        "title": ("Raw Materials & Ingredient Sourcing — Korea and partner origins · AIDODO Global Trade",
                   "원료·소재 소싱 · AIDODO Global Trade"),
-        "desc": ("Korean ingredient sourcing by grade: cosmetic, food, health-functional and industrial raw materials with "
+        "desc": ("Ingredient sourcing by grade, Korea first: cosmetic, food, health-functional and industrial raw materials with "
                  "TDS, batch CoA, SDS, certificate of origin, halal/kosher and heavy-metal reports, sample-first and a "
                  "provisional PI before any price.",
-                 "등급별 한국 원료 소싱. 화장품·식품·건강기능식품·산업용 원료의 TDS, 배치 CoA, SDS, 원산지증명, 할랄·코셔, "
+                 "등급별 원료 소싱, 한국 원산 우선. 화장품·식품·건강기능식품·산업용 원료의 TDS, 배치 CoA, SDS, 원산지증명, 할랄·코셔, "
                  "중금속 성적서. 샘플 우선, 가격 이전의 가견적 PI."),
         "eyebrow": ("Vertical 03 · Raw Materials & Ingredients", "업종 03 · 원료 · 소재"),
         "h1": ("Same CAS number, different grade. The grade comes first.",
@@ -930,10 +930,10 @@ VERTICALS = [
         "status_cls": "",
         "title": ("Export Logistics & Customs Document Check · AIDODO Global Trade",
                   "수출입 물류·통관 서류 검증 · AIDODO Global Trade"),
-        "desc": ("Export logistics desk for Korean shippers: commercial invoice, packing list, HS code and certificate "
+        "desc": ("Export logistics desk for shippers in Korea and partner markets: commercial invoice, packing list, HS code and certificate "
                  "of origin checked against the booking before the file reaches a forwarder, then ocean FCL, LCL and "
                  "air freight compared across three to five partner forwarders on one all-in basis.",
-                 "한국 화주를 위한 수출 물류 데스크. 상업송장·패킹리스트·HS코드·원산지증명을 포워더에 넘기기 전에 부킹과 "
+                 "한국과 제휴 시장 화주를 위한 수출 물류 데스크. 상업송장·패킹리스트·HS코드·원산지증명을 포워더에 넘기기 전에 부킹과 "
                  "대조하고, 제휴 포워더 3~5곳의 해상 FCL·LCL·항공 운임을 같은 올인 기준으로 비교합니다."),
         "eyebrow": ("Vertical 05 · Export Logistics & Customs", "업종 05 · 수출입 물류 · 통관"),
         "h1": ("The forwarder quotes exactly what you send it. Fix the file first.",
@@ -941,12 +941,12 @@ VERTICALS = [
         "sub": ("A freight rate takes an hour to obtain. What costs a week is a commercial invoice whose lines do not add "
                 "up, an HS code that differs between the invoice and the origin certificate, or an FTA form issued on the "
                 "wrong template. This desk checks the export file against the booking before an RFQ leaves, then puts one "
-                "normalised RFQ in front of three to five Korean partner forwarders and returns a single table: same "
+                "normalised RFQ in front of three to five partner forwarders — the Korean roster first — and returns a single table: same "
                 "Incoterm, same all-in scope, same quote date. <b>No freight rate is published here</b> — a rate holds "
                 "only for the lane, the mode and the date it was quoted for.",
                 "운임 한 건은 한 시간이면 받습니다. 한 주를 잃는 것은 줄이 맞지 않는 상업송장, 인보이스와 원산지증명에서 "
                 "서로 다른 HS코드, 서식이 틀린 FTA 원산지증명입니다. 이 데스크는 RFQ가 나가기 전에 수출 서류를 부킹과 "
-                "대조하고, 같은 기준으로 정리한 하나의 RFQ를 국내 제휴 포워더 3~5곳에 보내 하나의 표로 돌려드립니다. "
+                "대조하고, 같은 기준으로 정리한 하나의 RFQ를 제휴 포워더 3~5곳(한국 로스터 우선)에 보내 하나의 표로 돌려드립니다. "
                 "인코텀즈도, 올인 범위도, 견적 기준일도 같습니다. <b>운임은 이 페이지에 싣지 않습니다.</b> 운임은 그 "
                 "레인과 모드, 견적일 안에서만 유효합니다."),
         "note": ("This desk is not a licensed customs broker (관세사) and not a freight forwarder: it does not clear "
@@ -1245,11 +1245,11 @@ VERTICALS = [
         "status_cls": "",
         "title": ("Custom Manufacturing & Machining B2B Sourcing · AIDODO Global Trade",
                   "주문 가공·임가공 B2B 소싱 · AIDODO Global Trade"),
-        "desc": ("Korean contract manufacturing for drawings that are not finished yet: drawing revision, CTQ, tolerance, "
+        "desc": ("Contract manufacturing across borders, Korea first, for drawings that are not finished yet: drawing revision, CTQ, tolerance, "
                  "material, finish and quantity checked before a machine shop quotes; one normalised RFQ to several "
                  "verified Korean CNC, sheet-metal and precision shops, returned as one unit-price and lead-time table, "
                  "under a 24-month NCNDA.",
-                 "아직 끝나지 않은 도면을 위한 한국 임가공 소싱. 도면 리비전·CTQ·공차·재질·표면처리·수량을 공장이 견적하기 "
+                 "아직 끝나지 않은 도면을 위한 한국 우선 크로스보더 임가공 소싱. 도면 리비전·CTQ·공차·재질·표면처리·수량을 공장이 견적하기 "
                  "전에 점검하고, 같은 기준의 RFQ 하나를 검증된 국내 CNC·판금·정밀가공 공장 여러 곳에 보내 단가·납기 비교표 "
                  "하나로 돌려드립니다. 도면은 NCNDA 24개월로 보호합니다."),
         "eyebrow": ("Vertical 06 · Custom Manufacturing & Machining", "업종 06 · 제조 · 임가공"),
@@ -1259,13 +1259,13 @@ VERTICALS = [
                 "the finish is missing, the shop either guesses — and the guess is wrong — or it sends a question and the week "
                 "goes by. This desk finishes the package before it travels: 2D revision, 3D model, CTQ and GD&amp;T, material "
                 "and mill certificate, surface treatment, quantity band and target date. Then <b>one normalised RFQ</b> goes "
-                "to several verified Korean CNC, sheet-metal and precision shops on the same day and comes back as one table: "
+                "to several verified shops — Korean CNC, sheet-metal and precision shops first — on the same day and comes back as one table: "
                 "unit price at the same quantity bands, set-up and tooling as separate lines, lead time, and what each shop "
                 "excluded. <b>No shop is named on this page</b> — drawings travel only under a 24-month NCNDA.",
                 "가공공장은 도면에 적힌 그대로 견적합니다. 리비전·공차·재질 등급·표면처리 가운데 하나가 빠지면, 공장은 추측하거나"
                 "(그리고 그 추측은 틀립니다) 질문을 보내고 일주일이 지나갑니다. 이 데스크는 도면이 오가기 전에 서류 묶음을 먼저 "
                 "완성합니다. 2D 리비전, 3D 모델, CTQ와 GD&amp;T, 재질과 밀 시트, 표면처리, 수량 구간, 목표일입니다. 그다음 "
-                "<b>같은 기준으로 정리한 RFQ 하나</b>를 검증된 국내 CNC·판금·정밀가공 공장 여러 곳에 같은 날 보내고, 하나의 "
+                "<b>같은 기준으로 정리한 RFQ 하나</b>를 검증된 공장 여러 곳(국내 CNC·판금·정밀가공 공장 우선)에 같은 날 보내고, 하나의 "
                 "표로 돌려받습니다. 같은 수량 구간의 개당 단가, 셋업·금형을 별도 항목으로, 리드타임, 그리고 각 공장이 제외한 "
                 "항목까지 적습니다. <b>이 페이지에는 공장 실명을 싣지 않습니다.</b> 도면은 24개월 NCNDA 아래에서만 오갑니다."),
         "note": ("No shop name, unit price or MOQ figure is published on this page. A price exists only against a fixed "
@@ -1564,16 +1564,16 @@ VERTICALS = [
         "status_cls": "",
         "title": ("Export Compliance, Testing & Registration · AIDODO Global Trade",
                   "수출 인증·시험·규제 사전 진단 및 대행 매칭 · AIDODO Global Trade"),
-        "desc": ("Korean export compliance desk: the certificate, the test and the label rule a product actually needs is "
+        "desc": ("Cross-border export compliance desk: the certificate, the test and the label rule a product actually needs is "
                  "identified first — from the formula, the electrical specification and the destination — before any "
                  "laboratory is asked. US MoCRA and FDA, EU CPNP, CE, REACH, FCC, UL, halal and ISO routes are checked "
-                 "against the file, then several Korean testing laboratories, certification bodies and registration "
+                 "against the file, then several testing laboratories, certification bodies and registration "
                  "consultancies are asked on the same lines and the answers come back as one quote and lead-time table. "
                  "Full formula and circuit data travel only under a 24-month NCNDA; no margin is added to agency or test "
                  "fees, and this desk issues no certificate.",
                  "수출 인증·시험·규제 데스크. 시험소에 묻기 전에 처방·전기 사양·목적국을 기준으로 그 제품에 실제로 필요한 "
                  "인증·시험·라벨 규정을 먼저 판별합니다. 미국 MoCRA·FDA, EU CPNP, CE, REACH, FCC, UL, 할랄, ISO 경로를 "
-                 "서류와 대조하고, 그다음 국내 시험소·인증기관·등록 대행사 여러 곳에 같은 항목으로 견적을 요청해 하나의 "
+                 "서류와 대조하고, 그다음 시험소·인증기관·등록 대행사 여러 곳(국내 기관 우선)에 같은 항목으로 견적을 요청해 하나의 "
                  "견적·기간 비교표로 돌려드립니다. 전성분과 회로 자료는 NCNDA 24개월 아래에서만 오가고, 대행비·시험비에 "
                  "마진을 얹지 않으며, 이 데스크는 어떤 인증서도 발급하지 않습니다."),
         "eyebrow": ("Vertical 07 · Export Compliance & Certification", "업종 07 · 수출 인증 · 시험 · 규제"),
@@ -1584,7 +1584,7 @@ VERTICALS = [
                 "a supplement labelled as a cosmetic. So the route is fixed here first. Is the product a cosmetic or a "
                 "drug in the US? A cosmetic or a medical device in the EU? A radio device or a fixed appliance? Which "
                 "document can the body actually issue, and which one the importer already holds has to be renewed instead? "
-                "Only then does <b>one normalised request</b> go to several accredited Korean laboratories, certification "
+                "Only then does <b>one normalised request</b> go to several accredited laboratories, certification "
                 "bodies and registration consultancies — same test items, same sample quantity, same market, and separate "
                 "lines for fee, lead time and exclusions, so the quotes can finally be compared. <b>No laboratory is named "
                 "on this page, no certificate is issued here, and the final judgment stays with the accredited body and "
@@ -1593,8 +1593,8 @@ VERTICALS = [
                 "시험한 화장품, 안테나를 빼고 인증한 2.4GHz 모듈, 화장품처럼 라벨을 붙인 건기식이 그렇습니다. 그래서 이 "
                 "데스크는 경로를 먼저 고정합니다. 이 제품이 미국에서 화장품인지 의약품인지, EU에서 화장품인지 의료기기인지, "
                 "무선 기기인지 고정형 전기기기인지, 어떤 기관이 무엇을 발급할 수 있는지, 수입사가 이미 가진 서류는 갱신인지 "
-                "신규인지. 그다음에야 <b>같은 기준으로 정리한 요청 하나</b>가 국내 인정 시험소·인증기관·등록 대행사 여러 "
-                "곳으로 갑니다. 같은 시험 항목, 같은 시료 수량, 같은 시장, 그리고 수수료·기간·제외 항목을 각각 별도 줄로. "
+                "신규인지. 그다음에야 <b>같은 기준으로 정리한 요청 하나</b>가 인정 시험소·인증기관·등록 대행사 여러 "
+                "곳(국내 기관 우선)으로 갑니다. 같은 시험 항목, 같은 시료 수량, 같은 시장, 그리고 수수료·기간·제외 항목을 각각 별도 줄로. "
                 "그래야 견적이 비로소 비교됩니다. <b>이 페이지에는 시험소 실명을 싣지 않고, 이 데스크는 어떤 인증서도 "
                 "발급하지 않으며, 최종 판단은 인정 기관과 수입자(Importer of Record)에게 있습니다.</b>"),
         "note": ("No fee, lead time or laboratory name is published on this page. A test is priced only against a fixed "

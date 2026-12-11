@@ -15,8 +15,8 @@ from pathlib import Path
 from build_pages import COMMON, CARD, MAIL, ROOT, SITE, esc, footer, header, pair
 from guide_content import GUIDE
 
-CSS_VER = "20261211l"
-JS_VER = "20261211d"
+CSS_VER = "20261211m"
+JS_VER = "20261211e"
 
 
 def strip_tags(s: str) -> str:

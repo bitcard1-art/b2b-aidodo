@@ -104,9 +104,9 @@
 
   function renderSummary(d) {
     var ko = current === "ko";
-    var roleLabel = d.role === "Korean manufacturer"
-      ? (ko ? "한국 제조사" : "Korean manufacturer")
-      : (ko ? "해외 바이어 / 수입사" : "Global buyer");
+    var roleLabel = (d.role === "Manufacturer / supplier" || d.role === "Korean manufacturer")
+      ? (ko ? "제조사 / 공급사" : "Manufacturer / supplier")
+      : (ko ? "글로벌 바이어 / 수입사" : "Global buyer");
     var vertical = ko ? INDUSTRY.ko : INDUSTRY.en;
     var lines = [];
     lines.push(ko ? "AIDODO GLOBAL TRADE — 소싱 문의" : "AIDODO GLOBAL TRADE — SOURCING INQUIRY");

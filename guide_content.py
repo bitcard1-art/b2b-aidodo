@@ -7,20 +7,21 @@ GUIDE = {
     "ko_slug": "이용가이드",
     "title": ("Visitor Guide — how a sourcing inquiry moves · AIDODO Global Trade",
               "이용안내 — 소싱 문의가 움직이는 순서 · AIDODO Global Trade"),
-    "desc": ("How an AIDODO Global Trade sourcing inquiry moves: the four steps for buyers and for Korean manufacturers, "
-             "the 30-minute first check, the document set checked before a price, the NCNDA, and what to prepare before "
-             "you write.",
-             "AIDODO Global Trade 소싱 문의가 움직이는 순서: 바이어와 한국 제조사 각각 네 단계, 30분 내 1차 확인, "
-             "가격 이전에 확인하는 서류 세트, NCNDA, 문의 전에 준비할 것."),
-    "eyebrow": ("Visitor guide · buyers and manufacturers", "이용안내 · 바이어와 제조사"),
+    "desc": ("How an AIDODO Global Trade sourcing inquiry moves: the four steps for buyers and for suppliers — Korean "
+             "manufacturers first, a supplier in another country on the same terms — the 30-minute first check, the "
+             "document set checked before a price, the NCNDA, and what to prepare before you write.",
+             "AIDODO Global Trade 소싱 문의가 움직이는 순서: 바이어와 공급사 각각 네 단계(한국 제조사 우선, 다른 나라 공급사도 "
+             "같은 기준), 30분 내 1차 확인, 가격 이전에 확인하는 서류 세트, NCNDA, 문의 전에 준비할 것."),
+    "eyebrow": ("Visitor guide · buyers and suppliers", "이용안내 · 바이어와 공급사"),
     "h1": ("Four steps from your first message to a signed NCNDA.",
            "첫 문의에서 NCNDA 체결까지, 네 단계."),
     "sub": ("This page explains what happens after you press send: who reads the inquiry, what is checked before a price "
             "is mentioned, which documents decide the shipment, and what this desk does not do. The process is the same "
-            "for a buyer and for a Korean manufacturer — only the things each side has to hand over are different.",
+            "for a buyer and for a supplier — Korean today, though a supplier in another country hands over the same file — only "
+            "the things each side has to hand over are different.",
             "문의를 보내신 뒤에 무슨 일이 일어나는지 이 페이지에 적었습니다. 누가 읽는지, 가격을 말하기 전에 무엇을 확인하는지, "
-            "어떤 서류가 선적을 가르는지, 그리고 이 데스크가 하지 않는 일이 무엇인지. 바이어와 한국 제조사 모두 절차는 같고, "
-            "각자 넘겨야 하는 자료만 다릅니다."),
+            "어떤 서류가 선적을 가르는지, 그리고 이 데스크가 하지 않는 일이 무엇인지. 바이어와 공급사 모두 절차는 같고 — "
+            "지금은 한국 기업이 먼저이며, 다른 나라 공급사도 같은 서류를 냅니다 — 각자 넘겨야 하는 자료만 다릅니다."),
     "cta1": ("Send an inquiry", "문의하기"),
     "cta2": ("Checklist before you write", "문의 전 준비물 보기"),
     "note": ("Last updated 11 Dec 2026 · Applies to all seven verticals and to both languages.",
@@ -117,13 +118,15 @@ GUIDE = {
                 "NCNDA 전에는 제조사 실명이 오가지 않습니다."),
     },
     "maker": {
-        "eyebrow": ("Step by step · Korean manufacturer", "단계별 · 한국 제조사"),
+        "eyebrow": ("Step by step · supplier or manufacturer", "단계별 · 공급사·제조사"),
         "h2": ("What the desk asks a supplier to hand over.",
                "공급사에 데스크가 요구하는 것."),
         "lead": ("A manufacturer is introduced only inside a live inquiry, under NCNDA. No supplier list, no name, and "
-                 "no factory price is published on the site.",
+                 "no factory price is published on the site. The suppliers in the network today are Korean; a "
+                 "manufacturer elsewhere submits the same six items and is checked the same way.",
                  "제조사는 진행 중인 문의 안에서만, NCNDA 아래에서 소개합니다. 사이트에는 공급사 목록도, 실명도, 공장 단가도 "
-                 "싣지 않습니다."),
+                 "싣지 않습니다. 지금 파트너망의 공급사는 한국 기업이며, 다른 나라 제조사도 같은 여섯 항목을 내고 같은 방식으로 "
+                 "점검받습니다."),
         "steps": [
             ("Capability submitted", "제품·공정 등록",
              "Company and site, the actual process (filling, machining, assembly, cleaning), current certificates with "
@@ -188,7 +191,7 @@ GUIDE = {
             ],
         },
         "maker": {
-            "h": ("If you are a Korean manufacturer", "한국 제조사라면"),
+            "h": ("If you are a manufacturer or supplier", "제조사·공급사라면"),
             "p": ("Six items. The certificate scope and the date on the price list matter most.",
                   "여섯 가지입니다. 인증서의 범위와 단가표의 기준일이 가장 중요합니다."),
             "items": [
@@ -338,6 +341,17 @@ GUIDE = {
              "quantities are a target until that written confirmation.",
              "가능합니다. 보통 샘플 라운드를 거친 뒤 PI로 주문을 확정합니다. 샘플 비용과 운송 조건은 제조사가 확인한 뒤 "
              "가견적 PI에 함께 적습니다. 샘플 수량은 그 서면 확인 전까지 목표치입니다."),
+            ("Do you source only from Korea?",
+             "한국에서만 소싱합니까?",
+             "No. Korea is the first partner network — the manufacturer line, the forwarders and the certification "
+             "bodies the desk is in contact with today are Korean, and a Korea-origin file is checked fastest. A "
+             "buyer anywhere can ask for a supplier in APAC, the EU, North America or the GCC: the inquiry is "
+             "screened, the destination route is checked, and a partner is named only when one has been verified "
+             "for that file. Every market's status is stated on the desk page — live, or open for inquiry.",
+             "아니요. 한국이 첫 파트너망입니다 — 지금 데스크가 연락하고 있는 제조사 라인, 포워더, 인증기관이 한국 기업이고 "
+             "한국 원산 파일이 가장 빨리 확인됩니다. 어느 나라 바이어든 APAC·EU·북미·GCC 공급사를 요청할 수 있고, 데스크는 "
+             "문의를 검증하고 목적국 규제를 확인한 뒤, 그 건에 쓸 파트너가 검증된 때에만 이름을 밝힙니다. 시장별 상태는 데스크 "
+             "메인에 가동인지 문의 접수인지 그대로 적혀 있습니다."),
             ("Which verticals are open right now?",
              "지금 어느 업종이 열려 있습니까?",
              "Cosmetics is the pilot line and is open. Semiconductor &amp; parts, raw materials &amp; ingredients, "

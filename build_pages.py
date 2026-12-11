@@ -75,7 +75,7 @@ COMMON = {
     # form
     "lblRole": ("I am writing as <span class=\"req\">*</span>", "문의 주체 <span class=\"req\">*</span>"),
     "roleBuyer": ("Global buyer / importer", "해외 바이어 / 수입사"),
-    "roleMaker": ("Korean manufacturer", "한국 제조사"),
+    "roleMaker": ("Manufacturer / supplier", "제조사 / 공급사"),
     "lblCompany": ("Company <span class=\"req\">*</span>", "회사명 <span class=\"req\">*</span>"),
     "phCompany": ("Company name", "회사명"),
     "lblName": ("Contact name", "담당자명"),
@@ -118,8 +118,10 @@ COMMON = {
                 "세트로 엽니다."),
     "relAll": ("See all verticals on the desk page ↗", "데스크 메인에서 업종 전체 보기 ↗"),
     # footer
-    "footIntro": ("Korean B2B sourcing desk for importers. Independent, document-first, operated under KRSYS Inc. governance.",
-                  "해외 수입사를 위한 한국 B2B 소싱 데스크. 독립적이고 서류를 먼저 보며, 케이알시스 거버넌스 아래 운영합니다."),
+    "footIntro": ("Cross-border B2B sourcing desk for small and mid-sized companies, on both sides of the border. Korea first, "
+                  "open worldwide. Independent, document-first, operated under KRSYS Inc. governance.",
+                  "국경 양쪽 중소기업을 위한 크로스보더 B2B 소싱 데스크. 한국 우선·전 세계 오픈. 독립적이고 서류를 먼저 보며, "
+                  "케이알시스 거버넌스 아래 운영합니다."),
     "footNav": ("Desk", "데스크"),
     "footVert": ("Verticals", "업종별 전용관"),
     "footContact": ("Contact", "연락"),
@@ -128,14 +130,18 @@ COMMON = {
                   "of KRSYS Inc. It is not a manufacturer, brand owner, importer of record or registration agent, and it issues "
                   "no certificate of any kind. Product safety, formula and GMP compliance remain with the manufacturer; "
                   "registration, import licensing, local labelling and customs clearance remain with the importer of record. "
-                  "Korean patent applications 10-2026-0142305 and 10-2026-0142332 are filed and not yet granted. Nothing on this "
+                  "Korean patent applications 10-2026-0142305 and 10-2026-0142332 are filed and not yet granted. The desk operates "
+                  "its first partner network in Korea and accepts inquiries for other markets; no partner, supplier or "
+                  "certificate is claimed for a market where none is confirmed. Nothing on this "
                   "page is an offer, a certificate, or a guarantee of registration, approval or customs clearance in any market. "
                   "Prices, quantities and lead times are provisional until a manufacturer confirms them in writing and they are "
                   "issued on a proforma invoice.",
                   "<b>AIDODO Global Trade</b>는 케이알시스 창업자 겸 의장 이영도가 운영하는 독립 소싱 데스크입니다. 제조사, 브랜드 "
                   "오너, 수입자(Importer of Record), 등록 대행사가 아니며 어떤 인증서도 발급하지 않습니다. 제품 안전성·배합·GMP "
                   "준수는 제조사 책임이고, 등록·수입 허가·현지 라벨·통관은 수입자 책임입니다. 국내 특허출원 "
-                  "10-2026-0142305, 10-2026-0142332는 출원 상태로 아직 등록되지 않았습니다. 이 페이지의 어떤 문장도 청약, 인증서, "
+                  "10-2026-0142305, 10-2026-0142332는 출원 상태로 아직 등록되지 않았습니다. 데스크는 한국 파트너망을 1차로 "
+                  "운영하며 다른 시장의 문의도 받습니다. 확인되지 않은 시장의 파트너·공급사·인증서를 주장하지 않습니다. "
+                  "이 페이지의 어떤 문장도 청약, 인증서, "
                   "또는 통관·등록·승인 보장이 아닙니다. 가격·수량·납기는 제조사가 서면으로 확정하고 프로포마 인보이스로 "
                   "발급하기 전까지 가견적입니다."),
     "footLoc": ("Seoul, Korea", "서울, 대한민국"),
@@ -146,21 +152,28 @@ COMMON = {
                       "<b>이 데스크를 쓰는 일과, 같은 엔진을 자기 회사에 설치하는 일은 다릅니다.</b> 같은 3계층을 자기 테넌트와 "
                       "권한으로 들이는 클라우드 AX SaaS가 <b>KR AX Cloud</b>이며, 케이알시스의 같은 인프라 위에서 제공됩니다."),
     "footCloudCta": ("KR AX Cloud · cloud.aidodo.kr ↗", "KR AX Cloud · cloud.aidodo.kr ↗"),
+    # coverage line under every hero — Korea first, every market open for inquiry
+    "covLine": ("Korea is the first partner network in operation — inquiries from any country are received, screened and "
+                "matched in English and Korean, 24 hours a day.",
+                "한국 파트너망을 1차로 가동 중입니다. 어느 나라에서 오는 문의든 24시간 영문·국문으로 접수·검증·매칭합니다."),
 }
 
 # Korean-manufacturer band (hub + all four verticals). Same promise, same words.
 PARTNER = {
-    "mkEyebrow": ("For Korean manufacturers · our side of the promise",
-                  "한국 제조사를 위한 약속"),
+    "mkEyebrow": ("For manufacturers &amp; suppliers · our side of the promise",
+                  "제조사·공급사를 위한 약속"),
     "mkH2": ("A partner that stays after the first shipment.",
              "첫 선적 뒤에도 남는 파트너."),
     "mkLead": ("We are not a middleman who moves one consignment and disappears. With no upfront cost and no listing fee, "
                "this desk works as your overseas sales office: inquiries that arrive in any time zone are answered in "
                "English, sample hunters and price collectors are filtered out before they reach your team, and each "
-               "destination's regulations and export documents are checked before a buyer files them.",
+               "destination's regulations and export documents are checked before a buyer files them. The manufacturers "
+               "introduced today are Korean; a supplier in another country submits the same file and is introduced the "
+               "same way, inside a live inquiry.",
                "단발성 물건만 중개하고 빠지는 중개인이 아닙니다. 초기 비용도, 입점비도 0원입니다. 이 데스크가 귀사의 해외 영업 "
                "창구가 되어, 시차와 상관없이 들어오는 해외 문의를 영문으로 응대하고, 샘플·단가만 모으는 문의는 귀사 영업팀에 "
-               "닿기 전에 걸러 내며, 수출국별 규제와 서류는 바이어가 제출하기 전에 미리 검증합니다."),
+               "닿기 전에 걸러 내며, 수출국별 규제와 서류는 바이어가 제출하기 전에 미리 검증합니다. 지금 소개하는 제조사는 한국 "
+               "기업이며, 다른 나라 공급사도 같은 서류로 등록해 진행 중인 문의 안에서 같은 방식으로 소개됩니다."),
     "mk1k": ("Cost", "비용"),
     "mk1h": ("Zero upfront, zero listing fee", "초기 비용 0원, 입점비 0원"),
     "mk1p": ("Nothing is charged to start, and there is no listing fee. The desk is paid only on the FOB value of a "
@@ -210,12 +223,12 @@ SHORT = {
                     "화장품·식품·건기식·산업용 원료. 등급이 서류 세트를 결정합니다."),
     "healthcare": ("The food track, prepared: GMP, registration and claims rules of their own. Opening after the first cosmetics shipment.",
                    "별도의 식품 트랙. GMP·등록·표방 규정이 따로 있습니다. 화장품 첫 선적 이후 개시."),
-    "logistics": ("Korean export cargo cleared of document errors before the forwarder quotes — then one comparable rate table.",
-                  "포워더가 견적하기 전에 서류 오류를 걷어낸 한국 수출 화물. 그다음 하나의 비교 가능한 운임표."),
-    "manufacturing": ("Drawings made quotable before a machine shop sees them — then several verified shops RFQ'd at once, one table back.",
-                      "가공공장이 보기 전에 견적 가능한 도면으로 정리하고, 검증된 공장 여러 곳에 동시 RFQ, 돌아오는 것은 표 하나."),
-    "compliance": ("The certificate a product actually needs, fixed before a laboratory is asked — then several Korean bodies quoted on one table.",
-                    "시험소에 묻기 전에 정한, 그 제품에 실제로 필요한 인증. 그다음 국내 기관 여러 곳의 견적을 표 하나로."),
+    "logistics": ("Export cargo cleared of document errors before the forwarder quotes — then one comparable rate table.",
+                  "포워더가 견적하기 전에 서류 오류를 걷어낸 수출 화물. 그다음 하나의 비교 가능한 운임표."),
+    "manufacturing": ("Drawings made quotable before a machine shop sees it — then several verified shops, the Korean roster first, RFQ'd at once, one table back.",
+                      "가공공장이 보기 전에 견적 가능한 도면으로 정리하고, 검증된 공장 여러 곳(한국 로스터 우선)에 동시 RFQ, 돌아오는 것은 표 하나."),
+    "compliance": ("The certificate a product actually needs, fixed before a laboratory is asked — then several bodies, the Korean roster first, quoted on one table.",
+                    "시험소에 묻기 전에 정한, 그 제품에 실제로 필요한 인증. 그다음 기관 여러 곳(한국 로스터 우선)의 견적을 표 하나로."),
 }
 
 
@@ -270,7 +283,7 @@ def head(v, KO):
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230F172A'/%3E%3Cpath d='M20 44 32 20l12 24' stroke='%23fff' stroke-width='4' fill='none' stroke-linecap='square'/%3E%3Crect x='41' y='43' width='7' height='7' fill='%23B08344'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="../assets/b2b.css?v=20261211l">
+<link rel="stylesheet" href="../assets/b2b.css?v=20261211m">
 <script type="application/ld+json">
 {ld}
 </script>
@@ -327,6 +340,7 @@ def hero(v, KO):
         <a class="btn btn-card-light" href="{card_of(v)}" target="_blank" rel="noopener" data-i18n="cta3">{pair(KO, "cta3", COMMON["heroCta3"])}</a>
       </div>
       <p class="hero-note" data-i18n="note">{pair(KO, "note", v["note"])}</p>
+      <p class="hero-note hero-note--cov" data-i18n="covLine">{pair(KO, "covLine", COMMON["covLine"])}</p>
       <div class="board">"""]
     for i, b in enumerate(v["board"], start=1):
         t_en, t_ko, v_en, v_ko, s_en, s_ko = b
@@ -645,7 +659,7 @@ def inquiry(v, KO):
                 <label data-i18n="lblRole">{pair(KO, "lblRole", COMMON["lblRole"])}</label>
                 <div class="role" role="radiogroup" aria-label="Role">
                   <label><input type="radio" name="role" value="Global buyer" checked><span data-i18n="roleBuyer">{pair(KO, "roleBuyer", COMMON["roleBuyer"])}</span></label>
-                  <label><input type="radio" name="role" value="Korean manufacturer"><span data-i18n="roleMaker">{pair(KO, "roleMaker", COMMON["roleMaker"])}</span></label>
+                  <label><input type="radio" name="role" value="Manufacturer / supplier"><span data-i18n="roleMaker">{pair(KO, "roleMaker", COMMON["roleMaker"])}</span></label>
                 </div>
               </div>
             </div>
@@ -841,7 +855,7 @@ def js_block(v, KO):
 window.B2B_KO = {ko_json};
 window.B2B_META = {meta};
 </script>
-<script src="../assets/b2b.js?v=20261211d"></script>
+<script src="../assets/b2b.js?v=20261211e"></script>
 </body>
 </html>
 """
@@ -868,7 +882,7 @@ def build_stub(v):
 <link rel="canonical" href="{SITE}/{slug}/">
 <meta http-equiv="refresh" content="0; url=../{slug}/">
 <link rel="alternate" hreflang="en" href="{SITE}/{slug}/">
-<link rel="stylesheet" href="../assets/b2b.css?v=20261211l">
+<link rel="stylesheet" href="../assets/b2b.css?v=20261211m">
 <style>
   body{{display:flex;align-items:center;justify-content:center;min-height:100vh;background:#0F172A;color:#fff;text-align:center;padding:24px;}}
   .stub{{max-width:520px;}}

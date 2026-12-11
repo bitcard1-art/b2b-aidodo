@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
+# LLM 안내: https://b2b.aidodo.kr/llms.txt
 Sitemap: https://b2b.aidodo.kr/sitemap.xml
