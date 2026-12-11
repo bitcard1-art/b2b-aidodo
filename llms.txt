@@ -1,6 +1,6 @@
 # AIDODO Global Trade — 글로벌 크로스보더 B2B 소싱 데스크 (llms.txt)
 # https://b2b.aidodo.kr/llms.txt
-# 최종 갱신: 2026-12-11
+# 최종 갱신: 2026-12-12
 
 > AIDODO Global Trade(https://b2b.aidodo.kr/)는 **전 세계 중소기업을 위한 독립 크로스보더 B2B AI 소싱·수출입 데스크**입니다.
 > 국경 양쪽의 중소기업 — 사는 기업(바이어)과 파는 기업(제조사·공급사) — 을 같은 3단계 점검·NCNDA·TRACE 기록 위에서 연결합니다.
@@ -63,6 +63,17 @@
   - `aidodo_check_status` — 확인 채널과 SLA 안내(원장 비노출)
 - 접수 원칙: 1차 확인 KST 30분 · 공급사 단가·서류 검증 · NCNDA(소개 후 24개월) 후 소개와 가견적 PI(유효 14일). 접수는 문의이며 가격·계약은 사람의 회신으로 확정됩니다. 데스크는 제조사·수입자(Importer of Record)·등록 대행사가 아니고 인증서를 발급하지 않습니다.
 - English: The AIDODO Global Trade desk exposes an MCP server at https://b2b-aidodo-api.onrender.com/mcp. AI assistants can read the per-vertical document set and checklist, submit an RFQ on a person's behalf (`platform: "b2b"`, `vertical` one of cosmetics / semiconductor / ingredients / healthcare / logistics / manufacturing / compliance) and receive a case id. First reply within 30 minutes in KST business hours; NCNDA before any introduction; provisional PI valid 14 days. Submission is an inquiry — price and contract are confirmed by a human reply.
+
+## AI 사전 조율 — AI-to-AI Pre-Negotiation (PANC × 피클) · 2026-12-12
+
+> 사람이 만나기 전에 양쪽 AI가 조건을 먼저 맞춥니다. 바이어와 공급사가 각자 조건과 거절선(PPR)을 자기 PANC에 등록하면, 두 AI가 단가·MOQ·납기·인증 서류·독점·여신 항목을 하나씩 대조하고, 양쪽 대표에게는 **합의안 1장**(합의 항목 / 보류·거절 항목 / TRACE 해시)만 올립니다. 대화는 AI가, 결정은 사람이 합니다.
+
+- 3단계: ① 양측 조건·거절선(PPR) 등록 → ② AI 간 사전 조율(단가·MOQ·납기·인증서류·독점/여신 보류 확인) → ③ 합의안 1장 상정, 양쪽 대표 승인.
+- 산출물: 합의안 1장 — 합의 항목, 보류·거절 항목(사유 포함), TRACE 해시. 계약·프로포마 인보이스·서명은 사람이 합니다.
+- AI가 결정하지 않는 항목(대표 승인으로 보류): 독점·독점 유통, 60일 초과 여신, 3% 초과 할인, OEM 배합·도면·자료 공개, 계좌·결제 정보 변경. 두 AI 모두 이 항목은 "보류"로 표시하고 사유를 남깁니다.
+- 원칙: 거래를 살리려고 없는 단가·MOQ·요율을 만들지 않습니다. 조율은 양쪽이 등록한 조건 안에서만 이뤄집니다.
+- 체험 시뮬레이터: https://b2b.aidodo.kr/#pre-negotiation — K-뷰티·건기식 수출 소싱, 현지 매장·에이전시 제휴, 반도체 부품 견적 3개 시나리오. 화면의 숫자는 예시이며 견적이 아닙니다.
+- English: AI-to-AI pre-negotiation. Each side registers its terms and its refusal lines (PPR) into its own PANC; the two AIs reconcile unit price, MOQ, lead time, certificates, exclusivity and credit item by item, and each principal is shown one page — agreed items, held or refused items with reasons, and a TRACE hash. Exclusivity, credit beyond 60 days, discounts above 3%, formula or drawing disclosure and bank-detail changes are never decided by the AIs; they are held for the principal. Figures in the on-page simulator are illustrative, not a quote. Section: https://b2b.aidodo.kr/#pre-negotiation
 
 ## 문의
 

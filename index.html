@@ -42,6 +42,7 @@
 }
 </script>
 <link rel="stylesheet" href="assets/b2b.css?v=20261211p">
+<link rel="stylesheet" href="assets/pn-section.css?v=20261212b">
 </head>
 <body>
 
@@ -87,6 +88,7 @@
       <p class="hero-sub" data-i18n="heroSub">AIDODO Global Trade is an independent sourcing desk for small and mid-sized companies on both sides of a border — the one that buys and the one that supplies. Korea is the first partner network in operation; supply, purchase, forwarding and regulatory inquiries from any country are received, screened and matched in English and Korean, 24 hours a day. Whatever the industry, the three-gate check, the NCNDA and the TRACE log are the same, and the document pack is settled before a price reaches you.</p>
       <div class="hero-cta">
         <a class="btn btn-light" href="#inquiry" data-i18n="heroCta1">Send a sourcing inquiry</a>
+        <a class="btn btn-ghost-light" href="#pre-negotiation" data-i18n="heroCta4">Watch two AIs pre-negotiate</a>
         <a class="btn btn-ghost-light" href="#industries" data-i18n="heroCta2">Browse by industry</a>
         <a class="btn btn-card-light" href="https://panc.krsys.net/c/cmxgltk5t01c15t7gf46t05lr" target="_blank" rel="noopener" data-i18n="heroCta3">PANC AI 24/7 inquiry ↗</a>
       </div>
@@ -194,6 +196,72 @@
       <div class="callout">
         <span class="mark" data-i18n="covMark">How to read it</span>
         <p data-i18n="covNote"><b>Live</b> means the desk is working the file itself and is in contact with the partner. <b>Inquiry open</b> means the inquiry is received, screened and priced now, and a partner is named only when one has been verified for that file. Nothing is listed as operating before it is, and no supplier, laboratory or forwarder is named on this site.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= AI PRE-NEGOTIATION ================= -->
+  <section class="section section--soft" id="pre-negotiation">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow" data-i18n="pnEyebrow">AI pre-negotiation · PANC × Pickle</p>
+        <h2 data-i18n="pnH2">Before the two people meet, the two AIs have already agreed the terms.</h2>
+        <p class="lead" data-i18n="pnLead">One unit price, one MOQ, one lead time and four documents — that is ten KakaoTalk messages and twenty emails before anyone signs. <b>This desk runs that stretch between the two AI counterparts first.</b> Each side registers its terms and the lines it will not cross (PPR); the two AIs reconcile price, MOQ, lead time, certificates and the items that need a principal; one agreed page goes up to each principal. The thread stays with the AIs, the decision stays with the people.</p>
+      </div>
+
+      <div class="flow flow--3">
+        <div>
+          <span class="n">01</span>
+          <h3 data-i18n="pnS1H">Both sides register terms and refusal lines (PPR)</h3>
+          <p data-i18n="pnS1P">Buyer and supplier each register quantity, target price, dates and required documents — plus the lines they will not cross — into their own PANC. A person, a permission, a record.</p>
+        </div>
+        <div>
+          <span class="n">02</span>
+          <h3 data-i18n="pnS2H">The two AIs reconcile, item by item</h3>
+          <p data-i18n="pnS2P">Unit price, MOQ, lead time, certificates, exclusivity and credit are compared one at a time. What can be agreed is agreed; what crosses a line is held with the reason attached — and no figure is invented to keep the deal alive.</p>
+        </div>
+        <div>
+          <span class="n">03</span>
+          <h3 data-i18n="pnS3H">One agreed page goes up for approval</h3>
+          <p data-i18n="pnS3P">Each principal opens a single page — agreed items, held or refused items, TRACE hash — instead of a thread. Contract, proforma invoice and signature stay with the people.</p>
+        </div>
+      </div>
+
+      <div class="pn-lab" id="pnLab">
+        <div class="pn-lab-head">
+          <div>
+            <p class="pn-kicker" data-i18n="pnLabKicker">Run it yourself · three scenarios</p>
+            <h3 data-i18n="pnLabH">Pick a deal, change the terms, watch the two AIs reconcile.</h3>
+          </div>
+          <button class="pn-replay" type="button" id="pnReplay" data-i18n="pnReplay">Run again</button>
+        </div>
+
+        <div class="pn-tabs" role="tablist" aria-label="Scenario" id="pnTabs"></div>
+
+        <div class="pn-stage">
+          <div class="pn-side">
+            <div class="pn-parties" id="pnParties"></div>
+            <div class="pn-controls" id="pnControls"></div>
+            <p class="pn-hint" data-i18n="pnHint">Illustrative figures only — no price, commission or lead time on this screen is a quote or an offer.</p>
+          </div>
+          <div class="pn-thread">
+            <div class="pn-thread-head">
+              <span data-i18n="pnThreadH">Pre-negotiation log</span>
+              <span class="pn-live"><i aria-hidden="true"></i><span data-i18n="pnThreadLive">AI to AI · no human thread</span></span>
+            </div>
+            <ol class="pn-log" id="pnLog" aria-live="polite"></ol>
+          </div>
+        </div>
+
+        <div class="pn-doc" id="pnDoc"></div>
+
+        <div class="pn-foot">
+          <p data-i18n="pnFootNote">What you see is a demonstration. In a real file the AIs work from the terms each principal registered, every line is written to the TRACE log, and nothing is priced, promised or signed without a person.</p>
+          <div class="pn-foot-cta">
+            <a class="btn btn-primary btn-sm" href="#inquiry" data-i18n="pnFootCta">Start with an agreement like this</a>
+            <a class="btn btn-outline btn-sm" href="https://panc.krsys.net/c/cmxgltk5t01c15t7gf46t05lr" target="_blank" rel="noopener" data-i18n="pnFootCard">Open the PANC card ↗</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -502,6 +570,7 @@
       </div>
 
       <p class="trace-note" data-i18n="traceP"><b>TRACE.</b> Every inquiry, quote and reply is logged with counterparty, market, SKU, quantity and timestamp. The 30-minute commitment is audited against that log rather than asserted in a brochure.</p>
+      <p class="pn-govlink"><a href="#pre-negotiation" data-i18n="pnGovLink">Run the three steps yourself in the AI pre-negotiation simulator →</a></p>
     </div>
   </section>
 
@@ -872,6 +941,26 @@
     cv6P: "공급사 점검과 <b>GCC ECAS·Montaji, 할랄 서류, 아랍어 라벨</b> 경로 확인. 현지 등록 명의자가 필요한 시장에서는 그 명의자를 바이어나 수입사가 지정하며, 이 데스크가 대신하지 않습니다.",
     cv6S: "문의 접수",
     covMark: "읽는 법",
+    pnEyebrow: "AI 사전 조율 · PANC × 피클",
+    pnH2: "사람이 만나기 전, 양쪽 AI(PANC × 피클)가 먼저 조건을 맞춥니다.",
+    pnLead: "단가 하나, MOQ 하나, 납기 하나, 서류 네 장 — 서명 전에 주고받는 카카오톡 열 통과 메일 스무 통입니다. <b>이 데스크는 그 구간을 양쪽 AI가 먼저 처리합니다.</b> 바이어와 공급사가 각자 조건과 '넘지 않을 선'(PPR)을 등록하면, 두 AI가 단가·MOQ·납기·인증 서류·독점·여신 항목을 하나씩 맞추고, 양쪽 대표에게는 합의안 1장만 올립니다. 대화는 AI가, 결정은 사람이 합니다.",
+    pnS1H: "양측 조건·거절선(PPR) 등록",
+    pnS1P: "바이어와 공급사가 각자 수량·희망 단가·시점·필수 서류와 '넘지 않을 선'을 자기 PANC에 등록합니다. 사람, 권한, 기록.",
+    pnS2H: "AI 간 사전 조율 — 항목별 대조",
+    pnS2P: "단가·MOQ·납기·인증 서류·독점·여신을 한 항목씩 대조합니다. 맞출 수 있는 것은 맞추고, 선을 넘는 것은 이유를 붙여 보류합니다. 거래를 살리려고 없는 숫자를 만들지 않습니다.",
+    pnS3H: "합의안 1장만 상정",
+    pnS3P: "양쪽 대표가 여는 것은 대화 기록이 아니라 한 장입니다 — 합의 항목, 보류·거절 항목, TRACE 해시. 계약과 PI, 서명은 사람이 합니다.",
+    pnLabKicker: "직접 돌려 보기 · 시나리오 3개",
+    pnLabH: "거래를 고르고 조건을 바꾸면, 두 AI의 조율과 합의안이 바로 생성됩니다.",
+    pnReplay: "다시 조율",
+    pnHint: "화면의 숫자는 설명용 예시입니다. 여기 나온 단가·수수료·납기는 견적도 청약도 아닙니다.",
+    pnThreadH: "AI 사전 조율 로그",
+    pnThreadLive: "AI ↔ AI · 사람 대화 없음",
+    pnFootNote: "이 화면은 시연입니다. 실제 건에서는 양쪽 대표가 등록한 조건으로 AI가 조율하고, 모든 줄이 TRACE 기록에 남으며, 사람 없이 가격·약속·서명이 확정되지 않습니다.",
+    pnFootCta: "이 합의안으로 문의 시작",
+    pnFootCard: "판크 명함 열기 ↗",
+    pnGovLink: "세 단계를 AI 사전 조율 시뮬레이터에서 직접 돌려 보기 →",
+    heroCta4: "AI끼리 조율하는 과정 보기",
     covNote: "<b>가동</b>은 데스크가 직접 파일을 다루고 있고 파트너와 연락이 닿아 있다는 뜻입니다. <b>문의 접수</b>는 지금 접수·검증·견적이 가능하고, 해당 건에 쓸 파트너가 검증된 뒤에만 이름을 밝힌다는 뜻입니다. 가동 전인 것을 가동으로 적지 않으며, 공급사·시험소·포워더 실명은 이 사이트에 싣지 않습니다.",
     b1t: "1차 회신",
     b1v: "30분<small>한국 영업시간 기준</small>",
@@ -1185,6 +1274,8 @@
       b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false");
     });
     try { localStorage.setItem("aidodo-b2b-lang", lang); } catch (e) {}
+    // Let the AI pre-negotiation panel redraw itself in the chosen language.
+    try { document.dispatchEvent(new CustomEvent("b2b:lang", { detail: { lang: lang } })); } catch (e) {}
     // Re-render the prepared summary in the selected language.
     if (result && !result.hidden && lastData) renderSummary(lastData);
   }
@@ -1350,5 +1441,6 @@
   if (location.hash === "#ko") apply("ko");
 })();
 </script>
+<script src="assets/pre-negotiation.js?v=20261212a"></script>
 </body>
 </html>
