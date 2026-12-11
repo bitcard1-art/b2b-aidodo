@@ -662,7 +662,7 @@ def inquiry(v, KO):
               </div>
               <div class="field">
                 <label for="f_qty" data-i18n="lblQty">{pair(KO, "lblQty", COMMON["lblQty"])}</label>
-                <input id="f_qty" name="quantity" type="text" inputmode="numeric" data-i18n-ph="phQty" placeholder="{esc(COMMON["phQty"][0])}">
+                <input id="f_qty" name="quantity" type="text" inputmode="numeric" data-i18n-ph="phQty" placeholder="{esc(q.get("phQty", COMMON["phQty"])[0])}">
               </div>
             </div>
 
@@ -701,7 +701,7 @@ def inquiry(v, KO):
     KO["phName"] = COMMON["phName"][1]
     KO["phEmail"] = COMMON["phEmail"][1]
     KO["phMarket"] = COMMON["phMarket"][1]
-    KO["phQty"] = COMMON["phQty"][1]
+    KO["phQty"] = q.get("phQty", COMMON["phQty"])[1]
     KO["phMsg"] = COMMON["phMsg"][1]
     return "".join(out)
 

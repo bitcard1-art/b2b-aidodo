@@ -1123,6 +1123,7 @@ VERTICALS = [
                      "number is quoted.",
                      "화물 준비일, 출발지·도착지, 모드, 중량·CBM, 인코텀즈, 그리고 이미 있는 서류입니다. 빠진 서류가 "
                      "있으면 숫자를 말하기 전에 그것부터 알려 드립니다."),
+            "phQty": ("e.g. 3 CBM / 120 kg / 12 cartons", "예: 3 CBM / 120 kg / 12카톤"),
             "cats": [("Cosmetics export", "Cosmetics export", "화장품 수출"),
                      ("Semiconductor / parts export", "Semiconductor / parts export", "반도체·부품 수출"),
                      ("Ingredients export", "Ingredients export", "원료 수출"),
