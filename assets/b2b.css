@@ -723,8 +723,9 @@
     transition:background .18s ease,color .18s ease,border-color .18s ease;
   }
   .foot-cloud .fc-cta:hover{background:rgba(176,131,68,.22);color:#fff;border-color:var(--gold);}
+  .op .btn{white-space:normal;text-align:center;line-height:1.45;}
   @media (max-width:620px){
     .foot-cloud{padding:15px 16px;}
-    .foot-cloud .fc-cta{width:100%;justify-content:center;}
+    .foot-cloud .fc-cta{width:100%;justify-content:center;white-space:normal;}
     .partner-cloud a{white-space:normal;}
   }
