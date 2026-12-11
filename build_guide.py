@@ -15,7 +15,7 @@ from pathlib import Path
 from build_pages import COMMON, CARD, MAIL, ROOT, SITE, esc, footer, header, pair
 from guide_content import GUIDE
 
-CSS_VER = "20261211c"
+CSS_VER = "20261211d"
 JS_VER = "20261211d"
 
 
