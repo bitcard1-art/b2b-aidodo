@@ -139,6 +139,13 @@ COMMON = {
                   "또는 통관·등록·승인 보장이 아닙니다. 가격·수량·납기는 제조사가 서면으로 확정하고 프로포마 인보이스로 "
                   "발급하기 전까지 가견적입니다."),
     "footLoc": ("Seoul, Korea", "서울, 대한민국"),
+    # footer cross-link to the cloud AX SaaS product (cloud.aidodo.kr)
+    "footCloudLead": ("<b>Running this desk is one thing; installing the same engine in your own company is another.</b> "
+                      "A company adopting cloud AX SaaS — the same three layers, its own tenant and permissions — gets it as "
+                      "<b>KR AX Cloud</b>, on the same KRSYS infrastructure.",
+                      "<b>이 데스크를 쓰는 일과, 같은 엔진을 자기 회사에 설치하는 일은 다릅니다.</b> 같은 3계층을 자기 테넌트와 "
+                      "권한으로 들이는 클라우드 AX SaaS가 <b>KR AX Cloud</b>이며, 케이알시스의 같은 인프라 위에서 제공됩니다."),
+    "footCloudCta": ("KR AX Cloud · cloud.aidodo.kr ↗", "KR AX Cloud · cloud.aidodo.kr ↗"),
 }
 
 # Korean-manufacturer band (hub + all four verticals). Same promise, same words.
@@ -184,6 +191,14 @@ PARTNER = {
                 "모든 소개는 1장짜리 NCNDA로 시작해 24개월간 유지되고, 대금은 바이어와 귀사가 직접 주고받습니다. "
                 "귀사의 글로벌 판로를 끝까지 함께 여는 <b>가장 든든하고 투명한 해외 영업 파트너</b>가 되겠습니다."),
     "mkCta": ("Write to the desk as a manufacturer", "제조사로 문의하기"),
+    # cross-link: the same engine installed inside the customer's own company
+    "mkCloud": ("And if you would rather run the same engine inside your own company — inquiries, quotes and settlements "
+                "working on your own rules, in your own tenant — that product is "
+                "<a href=\"https://cloud.aidodo.kr/\" target=\"_blank\" rel=\"noopener\">KR AX Cloud · cloud.aidodo.kr ↗</a>. "
+                "This desk handles the overseas side; the cloud SaaS installs the same three layers behind your own walls.",
+                "같은 엔진을 자기 회사 안에서 돌리고 싶다면 — 문의·견적·정산이 자기 규정대로, 자기 테넌트에서 — 그 상품이 "
+                "<a href=\"https://cloud.aidodo.kr/\" target=\"_blank\" rel=\"noopener\">KR AX Cloud · cloud.aidodo.kr ↗</a>입니다. "
+                "해외 영업은 이 데스크가, 같은 3계층의 사내 설치는 클라우드 SaaS가 맞습니다."),
 }
 
 SHORT = {
@@ -255,7 +270,7 @@ def head(v, KO):
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230F172A'/%3E%3Cpath d='M20 44 32 20l12 24' stroke='%23fff' stroke-width='4' fill='none' stroke-linecap='square'/%3E%3Crect x='41' y='43' width='7' height='7' fill='%23B08344'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="../assets/b2b.css?v=20261211j">
+<link rel="stylesheet" href="../assets/b2b.css?v=20261211k">
 <script type="application/ld+json">
 {ld}
 </script>
@@ -571,6 +586,7 @@ def partner(v, KO):
         <p data-i18n="mkClose">{pair(KO, "mkClose", PARTNER["mkClose"])}</p>
         <a class="btn btn-light" href="#inquiry" data-i18n="mkCta">{pair(KO, "mkCta", PARTNER["mkCta"])}</a>
       </div>
+      <p class="partner-cloud" data-i18n="mkCloud">{pair(KO, "mkCloud", PARTNER["mkCloud"])}</p>
     </div>
   </section>
 """
@@ -798,6 +814,11 @@ def footer(KO, guide_page=False, card=None):
       </div>
     </div>
 
+    <div class="foot-cloud">
+      <p data-i18n="footCloudLead">{pair(KO, "footCloudLead", COMMON["footCloudLead"])}</p>
+      <a class="fc-cta" href="https://cloud.aidodo.kr/" target="_blank" rel="noopener" data-i18n="footCloudCta">{pair(KO, "footCloudCta", COMMON["footCloudCta"])}</a>
+    </div>
+
     <p class="foot-legal" data-i18n="footLegal">{pair(KO, "footLegal", COMMON["footLegal"])}</p>
 
     <div class="foot-bottom">
@@ -847,7 +868,7 @@ def build_stub(v):
 <link rel="canonical" href="{SITE}/{slug}/">
 <meta http-equiv="refresh" content="0; url=../{slug}/">
 <link rel="alternate" hreflang="en" href="{SITE}/{slug}/">
-<link rel="stylesheet" href="../assets/b2b.css?v=20261211j">
+<link rel="stylesheet" href="../assets/b2b.css?v=20261211k">
 <style>
   body{{display:flex;align-items:center;justify-content:center;min-height:100vh;background:#0F172A;color:#fff;text-align:center;padding:24px;}}
   .stub{{max-width:520px;}}
