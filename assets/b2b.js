@@ -127,8 +127,8 @@
     }
     lines.push("");
     lines.push("------------------------------------------");
-    lines.push(ko ? "출처: aidodo.kr/b2b · 가견적 안내: 제조사 확정 단가표 전에는 가격을 확정하지 않습니다."
-                  : "Source: aidodo.kr/b2b · Note: no price is confirmed before the manufacturer's price snapshot.");
+    lines.push(ko ? "출처: b2b.aidodo.kr · 가견적 안내: 제조사 확정 단가표 전에는 가격을 확정하지 않습니다."
+                  : "Source: b2b.aidodo.kr · Note: no price is confirmed before the manufacturer's price snapshot.");
     summaryEl.textContent = lines.join("\n");
 
     var subject = "[B2B Inquiry] " + d.company + (d.market ? " · " + d.market : "") + " · " + vertical;
