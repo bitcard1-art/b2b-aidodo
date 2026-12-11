@@ -237,8 +237,8 @@ VERTICALS = [
                  "메탈 PCB와 전자부품·커넥터·하네스의 한국 소싱. 도면·거버 기반 견적, 재질 증명서, FAI, IPC-A-600 Class 2/3·"
                  "UL, 청정도, RoHS·REACH 서류, 2차 소스·EOL 점검."),
         "eyebrow": ("Vertical 02 · Semiconductor & Parts", "업종 02 · 반도체 · 부품"),
-        "h1": ("A part number is not a specification. Send the drawing.",
-               "품번은 사양이 아닙니다. 도면을 보내 주십시오."),
+        "h1": ("A part number is not a specification. Send the drawing — or the Gerber.",
+               "품번은 사양이 아닙니다. 도면을, 또는 거버를 보내 주십시오."),
         "sub": ("This vertical covers the unglamorous half of the supply chain: packaging and test consumables, equipment spare "
                 "parts, precision-machined components and the materials that wear out — and the board itself, rigid multilayer, "
                 "flex or metal core, with the components, connectors and harnesses that sit on it. A quote is made from a drawing "
@@ -514,11 +514,11 @@ VERTICALS = [
         },
         "inquiry": {
             "eyebrow": ("Semiconductor inquiry", "반도체 부품 문의"),
-            "h2": ("Send the drawing revision and the quantity band.", "도면 리비전과 수량 구간을 보내 주십시오."),
-            "lead": ("A part number alone is answered with a question. With a drawing revision, a material and a target date, the "
-                     "first reply can say which documents exist and where the gaps are.",
-                     "품번만 보내시면 질문으로 답하게 됩니다. 도면 리비전, 재질, 목표일이 있으면 첫 회신에서 어떤 서류가 있고 "
-                     "어디가 비어 있는지 말씀드릴 수 있습니다."),
+            "h2": ("Send the drawing revision, the Gerber set or the BOM.", "도면 리비전, 거버 세트, 또는 BOM을 보내 주십시오."),
+            "lead": ("A part number alone is answered with a question. With a drawing revision, a material and a target date — or "
+                     "a Gerber set, a stackup and a BOM — the first reply can say which documents exist and where the gaps are.",
+                     "품번만 보내시면 질문으로 답하게 됩니다. 도면 리비전·재질·목표일이 있거나, 거버 세트·적층 사양·BOM이 "
+                     "있으면 첫 회신에서 어떤 서류가 있고 어디가 비어 있는지 말씀드릴 수 있습니다."),
             "cats": [                     ("Packaging / test consumable", "Packaging / test consumable", "패키징·테스트 소모품"),
                      ("Equipment spare part", "Equipment spare part", "장비 예비품"),
                      ("Precision machined part", "Precision machined part", "정밀 가공품"),
