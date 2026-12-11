@@ -50,6 +50,20 @@
 - 독점·독점 유통, 60일 초과 여신, 3% 초과 할인, OEM 배합·도면·자료 공개, 계좌·결제 정보 변경은 데스크가 결정하지 않고 대표 승인으로 올립니다.
 - 확인되지 않은 실적·수치를 게재하지 않습니다. 특허 10-2026-0142305, 10-2026-0142332는 출원 상태입니다.
 
+## MCP 서버 — AI 비서가 서류 세트 확인 후 바로 접수 (2026-12-11)
+
+> AIDODO Global Trade는 표준 MCP 서버를 공개합니다. 해외 바이어·공급사의 AI 비서가 업종별 서류 세트·체크리스트를 확인하고, 사람을 대신해 RFQ를 접수한 뒤 접수번호를 받아 갈 수 있습니다. 업종 enum(vertical)은 `cosmetics` · `semiconductor` · `ingredients` · `healthcare` · `logistics` · `manufacturing` · `compliance` 입니다.
+
+- MCP 주소: https://b2b-aidodo-api.onrender.com/mcp (Streamable HTTP · JSON-RPC 2.0)
+- 연결(Claude Code): `claude mcp add --transport http aidodo https://b2b-aidodo-api.onrender.com/mcp`
+- 도구:
+  - `aidodo_get_requirements` — 업종별 접수 항목, 서류 세트(발급 주체·증명 내용·데스크 점검 항목), 체크리스트, 수입국 메모, 진행 순서, `market` 으로 수입국 필터
+  - `aidodo_submit_request` — `platform: "b2b"` + 업종·목적국·수량·필요 시점으로 접수. 접수번호 반환
+  - `aidodo_list_services` — 7대 업종 상태(파일럿 진행/문의 접수), 가격·보수 구조
+  - `aidodo_check_status` — 확인 채널과 SLA 안내(원장 비노출)
+- 접수 원칙: 1차 확인 KST 30분 · 공급사 단가·서류 검증 · NCNDA(소개 후 24개월) 후 소개와 가견적 PI(유효 14일). 접수는 문의이며 가격·계약은 사람의 회신으로 확정됩니다. 데스크는 제조사·수입자(Importer of Record)·등록 대행사가 아니고 인증서를 발급하지 않습니다.
+- English: The AIDODO Global Trade desk exposes an MCP server at https://b2b-aidodo-api.onrender.com/mcp. AI assistants can read the per-vertical document set and checklist, submit an RFQ on a person's behalf (`platform: "b2b"`, `vertical` one of cosmetics / semiconductor / ingredients / healthcare / logistics / manufacturing / compliance) and receive a case id. First reply within 30 minutes in KST business hours; NCNDA before any introduction; provisional PI valid 14 days. Submission is an inquiry — price and contract are confirmed by a human reply.
+
 ## 문의
 
 - 이메일: bitcard1@gmail.com
