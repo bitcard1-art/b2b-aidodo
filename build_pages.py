@@ -283,7 +283,7 @@ def head(v, KO):
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230F172A'/%3E%3Cpath d='M20 44 32 20l12 24' stroke='%23fff' stroke-width='4' fill='none' stroke-linecap='square'/%3E%3Crect x='41' y='43' width='7' height='7' fill='%23B08344'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="../assets/b2b.css?v=20261211n">
+<link rel="stylesheet" href="../assets/b2b.css?v=20261211o">
 <script type="application/ld+json">
 {ld}
 </script>
@@ -782,8 +782,8 @@ def related(v, KO):
 
 
 ECO_HEAD = ("Related Sites · AIDODO Ecosystem", "관련 사이트 · AIDODO 생태계")
-ECO_LEAD = ("Four sites run by the same team and the same engine.",
-            "같은 사람과 같은 엔진이 운영하는 네 개의 사이트입니다.")
+ECO_LEAD = ("Five sites run by the same team and the same engine.",
+            "같은 사람과 같은 엔진이 운영하는 다섯 개의 사이트입니다.")
 ECO_BADGE = ("Current site", "현재 사이트")
 ECO_SITES = [
     ("aidodo", "ecoLino", "https://aidodo.kr/", "aidodo.kr",
@@ -802,6 +802,10 @@ ECO_SITES = [
      ("AIDODO AI Outsourcing", "AIDODO AI 아웃소싱"),
      ("Call centre, CS, trade documents and settlement — AI BPO",
       "콜센터·CS·수출입 서류·정산을 통째로 — AI BPO 위탁")),
+    ("pay", "ecoPay", "https://pay.aidodo.kr/", "pay.aidodo.kr",
+     ("AIDODO Pay · Non-Custodial Global Settlement", "AIDODO Pay · 비수탁 글로벌 결제·정산"),
+     ("Non-custodial payment orchestration — Korea and Hong Kong settlement entities",
+      "비수탁 결제 오케스트레이션 — 한국·홍콩 두 정산 엔티티")),
 ]
 
 
@@ -934,7 +938,7 @@ def build_stub(v):
 <link rel="canonical" href="{SITE}/{slug}/">
 <meta http-equiv="refresh" content="0; url=../{slug}/">
 <link rel="alternate" hreflang="en" href="{SITE}/{slug}/">
-<link rel="stylesheet" href="../assets/b2b.css?v=20261211n">
+<link rel="stylesheet" href="../assets/b2b.css?v=20261211o">
 <style>
   body{{display:flex;align-items:center;justify-content:center;min-height:100vh;background:#0F172A;color:#fff;text-align:center;padding:24px;}}
   .stub{{max-width:520px;}}
