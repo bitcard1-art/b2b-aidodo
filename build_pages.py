@@ -6,7 +6,8 @@ Run from work/b2b-aidodo:
 
 Outputs:
     cosmetics/index.html  semiconductor/index.html  ingredients/index.html  healthcare/index.html
-    화장품/index.html      반도체/index.html         원료/index.html          헬스케어/index.html   (redirect stubs)
+    logistics/index.html  manufacturing/index.html
+    화장품/ · 반도체/ · 원료/ · 헬스케어/ · 물류/ · 제조/  (redirect stubs)
     sitemap.xml
 """
 import re
@@ -25,6 +26,8 @@ CARDS = {
     "healthcare": "https://panc.krsys.net/c/cmxgltk5t01c15t7gf46t05lr",
     "semiconductor": "https://panc.krsys.net/c/cmxikjyhl001q7bppvawvxohd",
     "ingredients": "https://panc.krsys.net/c/cmxikqxxl002m7bpph264jhzh",
+    # manufacturing (06): 계정 명함 한도(5/5)를 이미 쓰고 있어 새 명함 없이 일반 B2B 소싱 파트너 명함을 쓴다.
+    # card_of()가 CARD로 떨어지고, panc_card()의 CARD_ROLE도 "B2B 소싱 파트너"로 떨어진다.
 }
 
 
@@ -194,6 +197,8 @@ SHORT = {
                    "별도의 식품 트랙. GMP·등록·표방 규정이 따로 있습니다. 화장품 첫 선적 이후 개시."),
     "logistics": ("Korean export cargo cleared of document errors before the forwarder quotes — then one comparable rate table.",
                   "포워더가 견적하기 전에 서류 오류를 걷어낸 한국 수출 화물. 그다음 하나의 비교 가능한 운임표."),
+    "manufacturing": ("Drawings made quotable before a machine shop sees them — then several verified shops RFQ'd at once, one table back.",
+                      "가공공장이 보기 전에 견적 가능한 도면으로 정리하고, 검증된 공장 여러 곳에 동시 RFQ, 돌아오는 것은 표 하나."),
 }
 
 
@@ -745,7 +750,7 @@ def related(v, KO):
 
 FOOT_V = [("fv1", "화장품 · K-뷰티"), ("fv2", "반도체 · 부품"),
           ("fv3", "원료 · 소재"), ("fv4", "건강기능식품 · 헬스케어"),
-          ("fv5", "수출입 물류 · 통관")]
+          ("fv5", "수출입 물류 · 통관"), ("fv6", "제조 · 임가공")]
 
 
 def footer(KO, guide_page=False, card=None):
@@ -775,6 +780,7 @@ def footer(KO, guide_page=False, card=None):
           <li><a href="../ingredients/" data-i18n="fv3">Raw Materials &amp; Ingredients</a></li>
           <li><a href="../healthcare/" data-i18n="fv4">Health Supplements &amp; Healthcare</a></li>
           <li><a href="../logistics/" data-i18n="fv5">Export Logistics &amp; Customs</a></li>
+          <li><a href="../manufacturing/" data-i18n="fv6">Custom Manufacturing &amp; Machining</a></li>
         </ul>
       </div>
       <div class="foot-col">

@@ -253,6 +253,14 @@ GUIDE = {
                  "being claimed, and a dangerous-goods classification if the cargo flies.",
                  "포워더가 견적하기 전에 서류가 세트로 일관되는지. 인보이스·수출신고·원산지증명의 HS코드 일치, 부킹과 "
                  "맞는 CBM, 적용 협정에 맞는 FTA 서식, 항공 운송이면 위험물 분류."),
+                ("Custom Manufacturing & Machining", "제조 · 임가공",
+                 "Revision-controlled drawing · 3D model · CTQ / GD&amp;T · material certificate 3.1 · surface treatment spec",
+                 "리비전 관리 도면·3D 모델·CTQ·GD&amp;T·재질 증명서 3.1·표면처리 사양",
+                 "Whether the package is quotable before it is sent: the same revision on the 2D and the 3D, CTQ dimensions "
+                 "with a measurement method, the material grade with its mill certificate, the quantity band, and whether "
+                 "the finish is specified before or after the final cut.",
+                 "보내기 전에 견적 가능한 묶음인지. 2D와 3D의 리비전 일치, 측정 방법이 붙은 CTQ 치수, 밀 시트가 있는 "
+                 "재질 등급, 수량 구간, 그리고 후처리가 최종 가공 전인지 후인지."),
             ],
         },
     },
@@ -324,10 +332,12 @@ GUIDE = {
              "가견적 PI에 함께 적습니다. 샘플 수량은 그 서면 확인 전까지 목표치입니다."),
             ("Which verticals are open right now?",
              "지금 어느 업종이 열려 있습니까?",
-             "Cosmetics is the pilot line and is open. Semiconductor &amp; parts, raw materials &amp; ingredients and "
-             "export logistics &amp; customs are open for inquiry. Health supplements &amp; healthcare is prepared as the "
+             "Cosmetics is the pilot line and is open. Semiconductor &amp; parts, raw materials &amp; ingredients, "
+             "export logistics &amp; customs and custom manufacturing &amp; machining are open for inquiry. Health "
+             "supplements &amp; healthcare is prepared as the "
              "next vertical and not open yet — each page says which one it is instead of implying a supplier list.",
-             "화장품이 파일럿 라인으로 열려 있습니다. 반도체·부품, 원료·소재, 수출입 물류·통관은 문의를 받고 있습니다. "
+             "화장품이 파일럿 라인으로 열려 있습니다. 반도체·부품, 원료·소재, 수출입 물류·통관, 제조·임가공은 문의를 받고 "
+             "있습니다. "
              "건강기능식품·헬스케어는 다음 업종으로 준비 중이며 아직 열지 않았습니다. 각 페이지는 공급사 목록이 있는 것처럼 "
              "보이게 하지 않고 상태를 그대로 적습니다."),
         ],

@@ -1131,4 +1131,324 @@ VERTICALS = [
                      ("Other / general cargo", "Other / general cargo", "기타·일반 화물")],
         },
     },
+
+    # ------------------------------------------------------------------ 06
+    {
+        "slug": "manufacturing",
+        "ko_slug": "제조",
+        "num": "06",
+        "name_en": "Custom Manufacturing & Machining",
+        "name_ko": "제조 · 임가공",
+        "status": ("Inquiry open", "문의 접수"),
+        "status_cls": "",
+        "title": ("Custom Manufacturing & Machining B2B Sourcing · AIDODO Global Trade",
+                  "주문 가공·임가공 B2B 소싱 · AIDODO Global Trade"),
+        "desc": ("Korean contract manufacturing for drawings that are not finished yet: drawing revision, CTQ, tolerance, "
+                 "material, finish and quantity checked before a machine shop quotes; one normalised RFQ to several "
+                 "verified Korean CNC, sheet-metal and precision shops, returned as one unit-price and lead-time table, "
+                 "under a 24-month NCNDA.",
+                 "아직 끝나지 않은 도면을 위한 한국 임가공 소싱. 도면 리비전·CTQ·공차·재질·표면처리·수량을 공장이 견적하기 "
+                 "전에 점검하고, 같은 기준의 RFQ 하나를 검증된 국내 CNC·판금·정밀가공 공장 여러 곳에 보내 단가·납기 비교표 "
+                 "하나로 돌려드립니다. 도면은 NCNDA 24개월로 보호합니다."),
+        "eyebrow": ("Vertical 06 · Custom Manufacturing & Machining", "업종 06 · 제조 · 임가공"),
+        "h1": ("Half the quotes never arrive because the drawing was never finished.",
+               "견적이 오지 않는 절반은, 도면이 끝나지 않았기 때문입니다."),
+        "sub": ("A machine shop quotes exactly what the drawing says. When the revision, the tolerance, the material grade or "
+                "the finish is missing, the shop either guesses — and the guess is wrong — or it sends a question and the week "
+                "goes by. This desk finishes the package before it travels: 2D revision, 3D model, CTQ and GD&amp;T, material "
+                "and mill certificate, surface treatment, quantity band and target date. Then <b>one normalised RFQ</b> goes "
+                "to several verified Korean CNC, sheet-metal and precision shops on the same day and comes back as one table: "
+                "unit price at the same quantity bands, set-up and tooling as separate lines, lead time, and what each shop "
+                "excluded. <b>No shop is named on this page</b> — drawings travel only under a 24-month NCNDA.",
+                "가공공장은 도면에 적힌 그대로 견적합니다. 리비전·공차·재질 등급·표면처리 가운데 하나가 빠지면, 공장은 추측하거나"
+                "(그리고 그 추측은 틀립니다) 질문을 보내고 일주일이 지나갑니다. 이 데스크는 도면이 오가기 전에 서류 묶음을 먼저 "
+                "완성합니다. 2D 리비전, 3D 모델, CTQ와 GD&amp;T, 재질과 밀 시트, 표면처리, 수량 구간, 목표일입니다. 그다음 "
+                "<b>같은 기준으로 정리한 RFQ 하나</b>를 검증된 국내 CNC·판금·정밀가공 공장 여러 곳에 같은 날 보내고, 하나의 "
+                "표로 돌려받습니다. 같은 수량 구간의 개당 단가, 셋업·금형을 별도 항목으로, 리드타임, 그리고 각 공장이 제외한 "
+                "항목까지 적습니다. <b>이 페이지에는 공장 실명을 싣지 않습니다.</b> 도면은 24개월 NCNDA 아래에서만 오갑니다."),
+        "note": ("No shop name, unit price or MOQ figure is published on this page. A price exists only against a fixed "
+                 "drawing revision, a named material and a quantity band, and it is quoted per shop, never averaged.",
+                 "이 페이지에는 공장 실명, 개당 단가, MOQ 수치를 싣지 않습니다. 가격은 도면 리비전과 재질, 수량 구간이 고정된 "
+                 "뒤에만 존재하고, 공장별로 견적하며 평균을 내지 않습니다."),
+        "cta1": ("Send a drawing for a check", "도면 점검 요청"),
+        "cta2": ("How quotes are compared", "견적 비교 방식"),
+        "cta2_href": "#compare",
+        "board": [
+            ("Quote basis", "견적 근거", "Drawing revision", "도면 리비전",
+             "2D + 3D, same rev.", "2D·3D 같은 리비전"),
+            ("Package", "서류 묶음", "CTQ · tolerance · finish", "CTQ·공차·표면처리",
+             "settled before the RFQ", "RFQ 이전에 확정"),
+            ("Shops", "가공 공장", "Several, simultaneous", "복수 동시 RFQ",
+             "CNC · sheet metal · finishing", "CNC·판금·후처리"),
+            ("Guardrail", "보호", "NCNDA 24 months", "NCNDA 24개월",
+             "no advance, no stock", "선금·재고 0"),
+        ],
+        "verify": {
+            "eyebrow": ("What a machine shop needs before it can quote",
+                        "가공공장이 견적을 내려면 필요한 것"),
+            "h2": ("Six things that stop a quote — none of them is the price.",
+                   "견적을 멈추는 여섯 가지. 그중에 가격은 없습니다."),
+            "lead": ("A shop that cannot answer in one pass answers in three, and each round costs a working day. These are the "
+                     "things checked here before the RFQ leaves, so that the first quote is the one that can be compared.",
+                     "한 번에 답하지 못하는 공장은 세 번에 나눠 답하고, 그때마다 하루가 사라집니다. RFQ가 나가기 전에 여기서 "
+                     "확인하는 항목이며, 그래야 첫 견적이 비교 가능한 견적이 됩니다."),
+            "specs": [
+                ("Drawing", "도면",
+                 "A revision, a model and a drawing that agree", "리비전과 모델과 도면이 서로 맞는가",
+                 "A 2D drawing with a revision block, a 3D model (STEP, IGES or Parasolid), unit and scale stated, no open "
+                 "shells. If the 2D says rev.C and the model is rev.B, two shops quote two different parts — and the buyer "
+                 "finds that out at incoming inspection, after the tooling is already cut.",
+                 "리비전 블록이 있는 2D 도면, 3D 모델(STEP·IGES·Parasolid), 단위와 축척 표기, 열린 솔리드가 없는지. 2D는 "
+                 "rev.C인데 모델이 rev.B이면 두 공장이 서로 다른 부품을 견적하고, 바이어는 금형을 깎은 뒤 수입 검사에서야 "
+                 "그 사실을 알게 됩니다.",
+                 ["Rev. block", "STEP / IGES", "Unit", "Closed solid"]),
+                ("Critical features", "핵심 치수",
+                 "What is measured, and how", "무엇을 어떻게 측정하는가",
+                 "CTQ dimensions marked, GD&amp;T callouts, the general tolerance standard (KS B ISO 2768 or the drawing's "
+                 "own), and the measurement method for each critical feature — CMM, pin gauge, profilometer. A ±0.01 mm "
+                 "callout with no stated method is a disagreement with a date on it.",
+                 "CTQ 치수 표시, GD&amp;T 기호, 일반공차 기준(KS B ISO 2768 또는 도면 자체 기준), 그리고 핵심 치수별 측정 "
+                 "방법(CMM·핀게이지·조도계). 측정 방법 없이 적힌 ±0.01mm는 날짜가 박힌 분쟁입니다.",
+                 ["CTQ", "GD&amp;T", "ISO 2768", "CMM"]),
+                ("Material", "재질",
+                 "Grade, form and certificate", "등급, 형상, 증명서",
+                 "Grade and standard (SUS304, S45C, AL6061-T6, POM, PEEK), form (plate, bar, forging, casting), and whether "
+                 "a mill certificate to EN 10204 3.1 is required. A substitute grade offered because the requested one had "
+                 "a four-week lead time is a design change, not a purchasing decision: it is approved in writing, or it is "
+                 "not used.",
+                 "등급과 규격(SUS304, S45C, AL6061-T6, POM, PEEK), 형상(판재·봉재·단조·주조), EN 10204 3.1 밀 시트 필요 "
+                 "여부. 요청한 재질의 리드타임이 4주라서 대체 등급을 제안하는 것은 구매 결정이 아니라 설계 변경입니다. "
+                 "서면 승인을 받거나, 쓰지 않습니다.",
+                 ["SUS304", "S45C", "AL6061", "EN 10204 3.1"]),
+                ("Finishing", "후처리",
+                 "The step that changes the dimension", "치수를 바꾸는 공정",
+                 "Anodising, zinc plating, electroless nickel, powder coating, heat treatment, passivation: the standard "
+                 "(ASTM, ISO, JIS), the thickness, the colour and the masking. Plating adds thickness to every surface, so "
+                 "a shop that quoted the part before plating quoted a different part. Heat treatment after machining moves "
+                 "the part, so the drawing has to say whether the finish comes before or after the final cut.",
+                 "아노다이징, 아연 도금, 무전해 니켈, 분체 도장, 열처리, 패시베이션. 규격(ASTM·ISO·JIS), 두께, 색, 마스킹. "
+                 "도금은 모든 면에 두께를 더하므로, 도금 전 치수로 견적한 공장은 다른 부품을 견적한 것입니다. 가공 후 "
+                 "열처리는 부품을 변형시키므로, 최종 가공 전인지 후인지를 도면이 말해야 합니다.",
+                 ["Anodising", "Zn plating", "Heat treat", "ASTM / JIS"]),
+                ("Quantity", "수량",
+                 "One piece or one thousand", "한 개인가, 천 개인가",
+                 "The build quantity, the expected annual volume, and the band the quote is for. One prototype and one "
+                 "thousand production parts are two different processes: a prototype is machined from solid, a thousand may "
+                 "be cast or pressed with tooling. A quote without a quantity band cannot be compared with another quote, "
+                 "and set-up cost is where two quotes diverge most.",
+                 "제작 수량, 예상 연간 물량, 견적 대상 수량 구간. 시제품 1개와 양산 1,000개는 공정이 다릅니다. 시제품은 "
+                 "소재에서 깎고, 1,000개는 금형을 써서 주조·프레스할 수 있습니다. 수량 구간이 없는 견적은 다른 견적과 비교할 "
+                 "수 없고, 차이가 가장 크게 벌어지는 곳이 셋업비입니다.",
+                 ["1 pc", "100 pcs", "1,000+", "Set-up"]),
+                ("Lead time", "납기",
+                 "Two dates, not one", "날짜는 하나가 아니라 둘",
+                 "When the first article can be inspected, and when the production lot ships. The second depends on material "
+                 "arrival and on the finishing line, which is usually the bottleneck rather than the machining. When a shop "
+                 "gives one date, the next question is which of the two it meant.",
+                 "초도품을 검사할 수 있는 날짜와 양산 로트가 나가는 날짜입니다. 뒤의 날짜는 소재 입고와 후처리 라인에 달려 "
+                 "있고, 병목은 대개 가공이 아니라 후처리입니다. 공장이 날짜를 하나만 주면, 둘 중 어느 쪽인지 되묻는 것이 다음 "
+                 "질문입니다.",
+                 ["FAI date", "Lot date", "Material", "Finishing"]),
+            ],
+        },
+        "docs": {
+            "eyebrow": ("Package", "서류 묶음"),
+            "h2": ("The eight items that travel with a part", "부품 하나와 함께 가는 여덟 가지"),
+            "lead": ("Each one is written by a different side, and each one can be right while the set is wrong. The desk checks "
+                     "them as a set, before the RFQ and again before the PO.",
+                     "각 항목은 쓰는 주체가 다르고, 각각 맞아도 묶음으로는 틀릴 수 있습니다. 데스크는 RFQ 전에, 그리고 PO 전에 "
+                     "한 번 더 세트로 점검합니다."),
+            "rows": [
+                ("2D drawing (revision controlled)", "2D 도면(리비전 관리)", "Buyer / design", "바이어·설계",
+                 "The only specification that counts", "유일하게 유효한 사양",
+                 "The revision on the RFQ, on the PO and on the inspection report is the same",
+                 "RFQ·PO·검사성적서에 적힌 리비전이 같은지"),
+                ("3D model", "3D 모델", "Buyer / design", "바이어·설계",
+                 "The geometry CAM and inspection actually use", "CAM과 검사가 실제로 쓰는 형상",
+                 "Same revision as the 2D, closed solid, unit in mm, features that can be cut",
+                 "2D와 같은 리비전인지, 닫힌 솔리드인지, 단위가 mm인지, 실제로 깎을 수 있는 형상인지"),
+                ("Specification and CTQ list", "사양서·CTQ 목록", "Buyer", "바이어",
+                 "Which dimensions decide acceptance", "어느 치수가 합격을 가르는가",
+                 "CTQ marked, tolerance class stated, measurement method named",
+                 "CTQ 표시, 공차 등급 명시, 측정 방법 기재"),
+                ("Material certificate (3.1)", "재질 증명서(3.1)", "Mill / material maker", "밀·소재 제조사",
+                 "Heat number, chemistry, mechanicals", "히트 번호, 화학 성분, 기계적 성질",
+                 "The heat number on the certificate matches the parts and the CoC",
+                 "증명서의 히트 번호가 부품·CoC와 일치하는지"),
+                ("Surface treatment specification", "표면처리 사양", "Buyer / finisher", "바이어·후처리업체",
+                 "Thickness, standard and colour", "두께·규격·색",
+                 "Thickness and standard say whether the dimension is measured before or after treatment",
+                 "두께와 규격이 처리 전·후 어느 치수인지 구분해 적고 있는지"),
+                ("FAI / dimensional report", "FAI·치수 성적서", "Machine shop", "가공공장",
+                 "The measured values", "실제 측정값",
+                 "Every CTQ present, gauge calibration current, balloon numbers match the drawing",
+                 "CTQ 전부 포함, 측정기 교정 유효, 도면 번호와 대응"),
+                ("CoC / lot traceability", "CoC·로트 추적", "Machine shop", "가공공장",
+                 "This lot conforms, and where its material came from", "이 로트의 적합성과 소재 출처",
+                 "Lot and date code; the material lot traces back to the certificate",
+                 "로트·데이트 코드, 소재 로트가 증명서까지 추적되는지"),
+                ("NCNDA (24 months)", "NCNDA(24개월)", "Both sides", "양측",
+                 "The drawing stays confidential and the route is not bypassed", "도면 비밀유지와 경로 우회 금지",
+                 "Signed before the first drawing travels; the parts in scope are named",
+                 "첫 도면이 오가기 전 서명, 대상 부품이 범위에 적혀 있는지"),
+            ],
+            "callout": ("Provisional", "가견적",
+                        "No shop name, no unit price and no MOQ figure is published here. A price is quoted per shop against a "
+                        "fixed drawing revision, a named material, a stated finish and a quantity band, and issued as a "
+                        "provisional PI valid 14 days. Tooling, set-up, first article and finishing are separate lines, never "
+                        "folded into the unit price.",
+                        "이 페이지에는 공장 실명, 개당 단가, MOQ 수치를 싣지 않습니다. 가격은 도면 리비전과 재질, 표면처리, "
+                        "수량 구간이 고정된 뒤에 공장별로 견적하며, 유효기간 14일의 가견적 PI로 발급합니다. 금형·셋업·초도품·"
+                        "후처리는 별도 항목이고 단가에 접어 넣지 않습니다."),
+        },
+        "rates": {
+            "eyebrow": ("Shops · how quotes are compared", "가공 공장 · 견적 비교 방식"),
+            "h2": ("Five quotes are comparable only when they contain the same lines.",
+                   "다섯 개 견적은 같은 항목을 담고 있을 때만 비교할 수 있습니다."),
+            "lead": ("Every machine shop quotes a little differently: one folds set-up into the unit price, one leaves the "
+                     "material out because the buyer supplies it, one quotes before plating while another quotes after, one "
+                     "adds a minimum charge. Before anything is compared, the scope is normalised to the lines below, each "
+                     "with its own date — so the difference that survives the normalisation is a real difference and not a "
+                     "formatting one. Two to four shops are chosen per inquiry for the process and the finish the part "
+                     "actually needs; a shop appears in a comparison only after it has answered in the standard lines.",
+                     "가공공장마다 견적을 담는 방식이 조금씩 다릅니다. 어떤 곳은 셋업비를 개당 단가에 넣고, 어떤 곳은 소재를 "
+                     "바이어가 주는 것으로 보고 빼고, 어떤 곳은 도금 전, 다른 곳은 도금 후로 견적하며, 어떤 곳은 최소 청구액을 "
+                     "붙입니다. 비교 전에 아래 항목으로 범위를 맞추고 항목마다 기준일을 붙입니다. 그래야 살아남는 차이가 서식 "
+                     "차이가 아니라 실제 차이입니다. 공장은 문의별로 그 부품에 실제로 필요한 공정과 후처리 기준으로 2~4곳을 "
+                     "고르고, 표준 항목으로 답한 공장만 비교표에 올립니다."),
+            "cols": (("What is compared", "비교 항목"), ("CNC milling · turning", "CNC 밀링·선삭"),
+                     ("Sheet metal · press", "판금·프레스"), ("Prototype · small lot", "시제품·소량")),
+            "rows": [
+                (("Quote unit", "견적 단위"),
+                 ("unit price per quantity band (1–10 / 11–100 / 101–1,000+)", "수량 구간별 개당 단가(1~10 / 11~100 / 101~1,000+)"),
+                 ("unit price, plus tooling and program as separate lines", "개당 단가, 금형·프로그램은 별도 항목"),
+                 ("unit price, or a minimum charge per order", "개당 단가 또는 주문당 최소 청구")),
+                (("Set-up and program", "셋업·프로그램"),
+                 ("CAM, fixture and set-up quoted separately", "CAM·치공구·셋업비 별도 표기"),
+                 ("tooling, laser program and bending tools quoted separately", "금형·레이저 프로그램·벤딩 공구 별도"),
+                 ("modelling and print set-up quoted separately", "모델링·출력 셋업 별도")),
+                (("Material", "재질"),
+                 ("grade stated; material included or supplied by the buyer", "등급 명시, 소재비 포함인지 바이어 지급인지"),
+                 ("sheet thickness and grade; minimum sheet or shear quantity", "판재 두께·재질, 최소 판재·전단 수량"),
+                 ("material chosen by the shop unless specified", "지정이 없으면 공장 선택")),
+                (("Tolerance and inspection", "공차·검사"),
+                 ("drawing tolerance; CMM or FAI included or extra", "도면 공차, CMM·FAI 포함 여부"),
+                 ("outside dimensions, weld and inspection standard", "외형 치수, 용접·검사 기준"),
+                 ("achievable accuracy and post-processing", "구현 가능 정밀도와 후가공")),
+                (("Finishing", "후처리"),
+                 ("plating or heat treatment included; dimension before or after", "도금·열처리 포함 여부, 처리 전·후 치수 기준"),
+                 ("painting, zinc or powder coating included or extra", "도장·아연·분체 포함 여부"),
+                 ("paint or polish included or extra", "도색·연마 포함 여부")),
+                (("Lead time", "납기"),
+                 ("sample date and production date, separately", "샘플·양산 리드타임 구분"),
+                 ("tooling lead time shown on its own line", "금형 제작 기간 별도 표기"),
+                 ("working days from order", "발주 후 영업일")),
+                (("Minimum charge", "최소 청구"),
+                 ("minimum quantity and minimum amount", "최소 수량·최소 금액"),
+                 ("minimum sheet, shear or lot quantity", "최소 판재·전단·로트 수량"),
+                 ("minimum order amount", "최소 주문 금액")),
+                (("Validity", "유효기간"),
+                 ("quote date and validity; re-confirmed if material moves", "견적일·유효기간, 소재가 변동하면 재확인"),
+                 ("quote date and validity", "견적일·유효기간"),
+                 ("quote date and validity", "견적일·유효기간")),
+            ],
+            "note": ("Same lines, one date", "같은 항목, 한 기준일",
+                     "What comes back is one table with the same lines in the same order, the differences named instead of "
+                     "buried in a total, and a quote date on every column. The buyer contracts with the shop directly. The "
+                     "desk is paid an introduction fee only on an order that closes, at a rate agreed in writing, and that "
+                     "is disclosed to both sides before the RFQ is sent; no margin is added to the part price. Nothing is "
+                     "bought into stock and no deposit is advanced on the buyer's behalf.",
+                     "돌려받는 것은 같은 항목이 같은 순서로 놓인 하나의 표, 총액에 묻지 않고 이름을 붙인 차이, 그리고 열마다 "
+                     "붙은 견적일입니다. 계약은 바이어와 공장이 직접 합니다. 데스크는 성사된 주문에 대해서만, 서면으로 합의한 "
+                     "요율의 소개 수수료를 받고, 그 사실은 RFQ 발송 전에 양측에 밝히며, 부품 단가에 마진을 얹지 않습니다. "
+                     "재고로 사들이는 물건도, 바이어를 대신해 선금을 넣는 일도 없습니다."),
+        },
+        "flow": {
+            "eyebrow": ("How an order moves", "주문이 움직이는 순서"),
+            "h2": ("From an unfinished drawing to an approved first article",
+                   "덜 끝난 도면에서 승인된 초도품까지"),
+            "lead": ("", ""),
+            "steps": [
+                ("Drawing and brief", "도면·과제 접수",
+                 "The 2D and 3D you have, the quantity band, the material if it is already fixed, the finish if it is "
+                 "decided, and the date the parts are needed. If no drawing exists yet, a photo and a sketch is enough to "
+                 "start.",
+                 "가지고 있는 2D·3D, 수량 구간, 이미 정해졌다면 재질, 결정되었다면 표면처리, 부품이 필요한 날짜. 도면이 "
+                 "아직 없다면 사진과 스케치로도 시작할 수 있습니다."),
+                ("Package check", "서류 묶음 점검",
+                 "What is missing is returned in writing — the revision, a CTQ dimension, the tolerance class, the finish "
+                 "standard, the material form — and settled before a shop sees the file. This is the step that saves the "
+                 "week.",
+                 "빠진 것을 서면으로 돌려드립니다. 리비전, CTQ 치수, 공차 등급, 표면처리 규격, 소재 형상입니다. 공장이 파일을 "
+                 "보기 전에 정리합니다. 일주일을 아끼는 단계가 여기입니다."),
+                ("NCNDA, then shops", "NCNDA·공장 선정",
+                 "A one-page NCNDA is signed first, then two to four shops are chosen for the process and the finish the "
+                 "part actually needs — not the biggest name, the one that runs that machine and that finishing line.",
+                 "1장짜리 NCNDA를 먼저 체결하고, 그다음 부품에 실제로 필요한 공정과 후처리를 하는 공장 2~4곳을 고릅니다. "
+                 "이름이 가장 큰 곳이 아니라, 그 장비와 그 후처리 라인을 가진 곳입니다."),
+                ("One RFQ, one table", "RFQ 하나, 비교표 하나",
+                 "The same package and the same quantity bands go to all of them on the same day, and the answers come back "
+                 "as one table: unit price, set-up, tooling, lead time, and what each shop excluded.",
+                 "같은 서류 묶음과 같은 수량 구간을 같은 날 모두에게 보내고, 답을 하나의 표로 받습니다. 개당 단가, 셋업, "
+                 "금형, 리드타임, 그리고 각 공장이 제외한 항목입니다."),
+                ("Sample, FAI, then production", "샘플·FAI·양산",
+                 "A sample and a first-article inspection against the drawing; production starts only after the FAI is "
+                 "approved in writing. The buyer pays the shop directly — the desk holds no part, no tooling and no money.",
+                 "도면 대비 샘플과 초도품 검사. FAI가 서면 승인된 뒤에만 양산을 시작합니다. 대금은 바이어가 공장에 직접 "
+                 "지급하고, 데스크는 부품도 금형도 대금도 보관하지 않습니다."),
+            ],
+        },
+        "scope": {
+            "eyebrow": ("Scope", "취급 범위"),
+            "h2": ("Five kinds of work, each with its own way of going wrong.",
+                   "다섯 가지 가공, 각각 다른 방식으로 틀어집니다."),
+            "lead": ("Anything outside these five is answered honestly rather than stretched to fit.",
+                     "이 다섯 밖의 품목은 억지로 끼워 맞추지 않고 사실대로 답합니다."),
+            "rows": [
+                ("CNC machining", "CNC 정밀가공", "milling · turning · 5-axis", "밀링·선삭·5축",
+                 "Small and medium metal and polymer parts that can be cut from a drawing: aluminium, stainless, brass, tool "
+                 "steel, POM, PEEK. The quote turns on the tolerance, the number of set-ups and whether the part needs a "
+                 "fixture — not on the material alone.",
+                 "도면대로 깎을 수 있는 중소형 금속·폴리머 부품입니다. 알루미늄, 스테인리스, 황동, 공구강, POM, PEEK. "
+                 "견적을 가르는 것은 공차, 셋업 횟수, 치공구 필요 여부이며 재질만이 아닙니다."),
+                ("Sheet metal and press", "판금·프레스", "laser · bending · welding", "레이저·벤딩·용접",
+                 "Brackets, enclosures, chassis and covers: laser cut, bent, welded, tapped and finished. Here the drawing needs "
+                 "the flat pattern, the bend allowance and the weld symbol, or two shops will quote two different enclosures.",
+                 "브래킷, 인클로저, 섀시, 커버. 레이저 절단·벤딩·용접·탭·후처리입니다. 이 경우 도면에 전개도와 벤드 "
+                 "허용치, 용접 기호가 있어야 합니다. 없으면 두 공장이 서로 다른 인클로저를 견적합니다."),
+                ("Prototype and small lot", "시제품·소량", "1–100 pcs", "1~100개",
+                 "When the design is not frozen, the first round is a few parts to test, not a thousand to stock. Machined "
+                 "from solid or printed, with the understanding that the second round is quoted again rather than carried "
+                 "over at the same price.",
+                 "설계가 아직 고정되지 않았을 때, 첫 라운드는 재고를 위한 1,000개가 아니라 시험할 몇 개입니다. 소재에서 "
+                 "깎거나 프린팅하며, 두 번째 라운드는 같은 단가로 이월하지 않고 다시 견적합니다."),
+                ("Surface and heat treatment", "표면처리·열처리", "anodising · plating · hardening", "아노다이징·도금·경화",
+                 "A finishing-only inquiry is welcome: the part is made and only the finish is missing. The specification "
+                 "decides the line — ASTM or JIS, thickness, colour, masking — and the finish decides the final dimension.",
+                 "후처리만 필요한 문의도 받습니다. 부품은 이미 있고 표면처리만 남은 경우입니다. 규격(ASTM·JIS), 두께, 색, "
+                 "마스킹이 라인을 정하고, 후처리가 최종 치수를 정합니다."),
+                ("Assembly and inspection", "조립·검사", "sub-assembly · jig · packing", "부분조립·지그·포장",
+                 "More than one part means somebody has to assemble and check them together. A sub-assembly, a simple jig and "
+                 "export packing are quoted as their own lines, so the buyer can see what the assembly step actually costs.",
+                 "부품이 둘 이상이면 누군가는 조립해서 함께 검사해야 합니다. 부분조립, 간단한 지그, 수출 포장을 각각 별도 "
+                 "항목으로 견적해, 조립 단계에 실제로 얼마가 드는지 보이게 합니다."),
+            ],
+        },
+        "inquiry": {
+            "eyebrow": ("Manufacturing inquiry", "제조·임가공 문의"),
+            "h2": ("Send the drawing you have, even if it is not finished yet.",
+                   "아직 덜 끝난 도면이라도 보내 주십시오."),
+            "lead": ("A fixed revision, a material, a quantity band and a date get the fastest answer. Without them the first "
+                     "reply is the list of what is missing — which is still faster than waiting a week for a shop to ask the "
+                     "same question.",
+                     "리비전이 고정된 도면, 재질, 수량 구간, 날짜가 있으면 답이 가장 빠릅니다. 없으면 첫 회신이 빠진 항목 "
+                     "목록이 됩니다. 그래도 공장이 같은 질문을 할 때까지 일주일을 기다리는 것보다는 빠릅니다."),
+            "phQty": ("e.g. 20 pcs / 3 parts / 1,000 pcs", "예: 20개 / 3종 / 1,000개"),
+            "cats": [("CNC milled / turned part", "CNC milled / turned part", "CNC 밀링·선삭 부품"),
+                     ("Sheet metal / press part", "Sheet metal / press part", "판금·프레스 부품"),
+                     ("Prototype / small lot", "Prototype / small lot", "시제품·소량"),
+                     ("Surface or heat treatment", "Surface or heat treatment", "표면·열처리"),
+                     ("Assembly / other", "Assembly / other", "조립·기타")],
+        },
+    },
 ]
