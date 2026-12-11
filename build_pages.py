@@ -125,6 +125,51 @@ COMMON = {
     "footLoc": ("Seoul, Korea", "서울, 대한민국"),
 }
 
+# Korean-manufacturer band (hub + all four verticals). Same promise, same words.
+PARTNER = {
+    "mkEyebrow": ("For Korean manufacturers · our side of the promise",
+                  "한국 제조사를 위한 약속"),
+    "mkH2": ("A partner that stays after the first shipment.",
+             "첫 선적 뒤에도 남는 파트너."),
+    "mkLead": ("We are not a middleman who moves one consignment and disappears. With no upfront cost and no listing fee, "
+               "this desk works as your overseas sales office: inquiries that arrive in any time zone are answered in "
+               "English, sample hunters and price collectors are filtered out before they reach your team, and each "
+               "destination's regulations and export documents are checked before a buyer files them.",
+               "단발성 물건만 중개하고 빠지는 중개인이 아닙니다. 초기 비용도, 입점비도 0원입니다. 이 데스크가 귀사의 해외 영업 "
+               "창구가 되어, 시차와 상관없이 들어오는 해외 문의를 영문으로 응대하고, 샘플·단가만 모으는 문의는 귀사 영업팀에 "
+               "닿기 전에 걸러 내며, 수출국별 규제와 서류는 바이어가 제출하기 전에 미리 검증합니다."),
+    "mk1k": ("Cost", "비용"),
+    "mk1h": ("Zero upfront, zero listing fee", "초기 비용 0원, 입점비 0원"),
+    "mk1p": ("Nothing is charged to start, and there is no listing fee. The desk is paid only on the FOB value of a "
+             "shipment that actually closed — if no order closes, nothing is owed.",
+             "시작하는 데 드는 비용도, 입점비도 없습니다. 데스크는 실제로 성사된 거래의 FOB 금액으로만 보수받고, 주문이 "
+             "성사되지 않으면 청구도 없습니다."),
+    "mk2k": ("Response", "응대"),
+    "mk2h": ("An English desk, open around the clock", "24시간 열린 영문 창구"),
+    "mk2p": ("Inquiries land from every time zone and are answered in English by the desk itself. In Korean business "
+             "hours the first reply goes out within 30 minutes, and that timestamp is kept in the TRACE log.",
+             "시차와 상관없이 들어온 문의를 데스크가 직접 영문으로 응대합니다. 한국 영업시간에는 30분 안에 첫 회신을 드리고, "
+             "그 시각은 TRACE 기록에 남습니다."),
+    "mk3k": ("Filter", "차단"),
+    "mk3h": ("Unqualified leads stopped at the door", "가짜 바이어는 문 앞에서"),
+    "mk3p": ("Sample hunters and price collectors, and any inquiry outside your real MOQ, are screened out before they "
+             "take your sales team's morning. We never invent a smaller MOQ to keep a lead alive.",
+             "샘플과 단가만 모으는 문의(체리피커)와 귀사의 실제 MOQ를 벗어난 문의는 영업팀의 아침을 잡아먹기 전에 걸러 "
+             "냅니다. 문의를 잡으려고 더 작은 MOQ를 만들어 말하지 않습니다."),
+    "mk4k": ("Documents", "서류"),
+    "mk4h": ("Export rules and dossiers pre-verified", "수출국 규제·서류 사전 검증"),
+    "mk4p": ("The destination's registration route, the document set and whatever is still missing are checked before "
+             "your file is sent — so the importer's first filing is the one that passes.",
+             "수입국의 등록 경로, 필요한 서류, 아직 빠진 항목을 파일을 넘기기 전에 대조합니다. 수입사의 첫 등록이 한 번에 "
+             "통과하도록 미리 맞추는 일입니다."),
+    "mkClose": ("Every introduction runs under a one-page NCNDA for 24 months, and payment stays between you and the "
+                "buyer, direct. That is the part that matters: <b>a global sales partner that opens the channel with you "
+                "and stays to the end.</b>",
+                "모든 소개는 1장짜리 NCNDA로 시작해 24개월간 유지되고, 대금은 바이어와 귀사가 직접 주고받습니다. "
+                "귀사의 글로벌 판로를 끝까지 함께 여는 <b>가장 든든하고 투명한 해외 영업 파트너</b>가 되겠습니다."),
+    "mkCta": ("Write to the desk as a manufacturer", "제조사로 문의하기"),
+}
+
 SHORT = {
     "cosmetics": ("Cosmetics that pass the first filing: one product track, one document set, no claim that has to be defended.",
                   "첫 신고에 통과하는 화장품. 제품 트랙 하나, 서류 한 세트, 방어할 표방 없음."),
@@ -188,7 +233,7 @@ def head(v, KO):
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230F172A'/%3E%3Cpath d='M20 44 32 20l12 24' stroke='%23fff' stroke-width='4' fill='none' stroke-linecap='square'/%3E%3Crect x='41' y='43' width='7' height='7' fill='%23B08344'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="../assets/b2b.css?v=20261211e">
+<link rel="stylesheet" href="../assets/b2b.css?v=20261211f">
 <script type="application/ld+json">
 {ld}
 </script>
@@ -415,6 +460,47 @@ def scope(v, KO):
   </section>
 """)
     return "".join(out)
+
+
+def partner(v, KO):
+    """Korean-manufacturer band — same copy on all four verticals."""
+    return f"""
+  <section class="section section--navy" id="manufacturers">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow" data-i18n="mkEyebrow">{pair(KO, "mkEyebrow", PARTNER["mkEyebrow"])}</p>
+        <h2 data-i18n="mkH2">{pair(KO, "mkH2", PARTNER["mkH2"])}</h2>
+        <p class="lead" data-i18n="mkLead">{pair(KO, "mkLead", PARTNER["mkLead"])}</p>
+      </div>
+      <div class="partner-grid">
+        <article class="partner-item">
+          <span class="k" data-i18n="mk1k">{pair(KO, "mk1k", PARTNER["mk1k"])}</span>
+          <h3 data-i18n="mk1h">{pair(KO, "mk1h", PARTNER["mk1h"])}</h3>
+          <p data-i18n="mk1p">{pair(KO, "mk1p", PARTNER["mk1p"])}</p>
+        </article>
+        <article class="partner-item">
+          <span class="k" data-i18n="mk2k">{pair(KO, "mk2k", PARTNER["mk2k"])}</span>
+          <h3 data-i18n="mk2h">{pair(KO, "mk2h", PARTNER["mk2h"])}</h3>
+          <p data-i18n="mk2p">{pair(KO, "mk2p", PARTNER["mk2p"])}</p>
+        </article>
+        <article class="partner-item">
+          <span class="k" data-i18n="mk3k">{pair(KO, "mk3k", PARTNER["mk3k"])}</span>
+          <h3 data-i18n="mk3h">{pair(KO, "mk3h", PARTNER["mk3h"])}</h3>
+          <p data-i18n="mk3p">{pair(KO, "mk3p", PARTNER["mk3p"])}</p>
+        </article>
+        <article class="partner-item">
+          <span class="k" data-i18n="mk4k">{pair(KO, "mk4k", PARTNER["mk4k"])}</span>
+          <h3 data-i18n="mk4h">{pair(KO, "mk4h", PARTNER["mk4h"])}</h3>
+          <p data-i18n="mk4p">{pair(KO, "mk4p", PARTNER["mk4p"])}</p>
+        </article>
+      </div>
+      <div class="partner-close">
+        <p data-i18n="mkClose">{pair(KO, "mkClose", PARTNER["mkClose"])}</p>
+        <a class="btn btn-light" href="#inquiry" data-i18n="mkCta">{pair(KO, "mkCta", PARTNER["mkCta"])}</a>
+      </div>
+    </div>
+  </section>
+"""
 
 
 def inquiry(v, KO):
@@ -644,7 +730,7 @@ window.B2B_META = {meta};
 def build_page(v):
     KO = {}
     parts = [head(v, KO), header(KO), hero(v, KO), verify(v, KO), docs(v, KO), flow(v, KO),
-             scope(v, KO), inquiry(v, KO), related(v, KO), footer(KO, card=card_of(v)),
+             scope(v, KO), partner(v, KO), inquiry(v, KO), related(v, KO), footer(KO, card=card_of(v)),
              js_block(v, KO)]
     return "".join(parts)
 
@@ -662,7 +748,7 @@ def build_stub(v):
 <link rel="canonical" href="{SITE}/{slug}/">
 <meta http-equiv="refresh" content="0; url=../{slug}/">
 <link rel="alternate" hreflang="en" href="{SITE}/{slug}/">
-<link rel="stylesheet" href="../assets/b2b.css?v=20261211e">
+<link rel="stylesheet" href="../assets/b2b.css?v=20261211f">
 <style>
   body{{display:flex;align-items:center;justify-content:center;min-height:100vh;background:#0F172A;color:#fff;text-align:center;padding:24px;}}
   .stub{{max-width:520px;}}
