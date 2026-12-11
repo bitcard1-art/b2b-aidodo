@@ -559,7 +559,7 @@
   .chk li small{display:block;margin-top:2px;font-size:12.2px;line-height:1.55;color:var(--muted-2);}
 
   /* faq */
-  .faq{margin-top:6px;border-top:1px solid var(--line);}
+  .faq{margin-top:6px;border-top:1px solid var(--line);max-width:64em;}
   .faq details{border-bottom:1px solid var(--line);}
   .faq summary{
     list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr 20px;gap:16px;align-items:start;

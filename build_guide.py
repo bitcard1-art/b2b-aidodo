@@ -350,7 +350,6 @@ def start():
           <div class="hero-cta" style="margin-top:22px">
             <a class="btn btn-light" href="../#inquiry" data-i18n="stB1">{pair(KO_G, "stB1", s["btn1"])}</a>
             <a class="btn btn-ghost-light" href="../#verticals" data-i18n="stB2">{pair(KO_G, "stB2", s["btn2"])}</a>
-            <a class="btn btn-ghost-light" href="#checklist" data-i18n="stB3">{pair(KO_G, "stB3", s["btn3"])}</a>
           </div>
         </div>
         <div class="exec-b">

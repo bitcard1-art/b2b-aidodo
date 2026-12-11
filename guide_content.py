@@ -339,6 +339,5 @@ GUIDE = {
         ],
         "btn1": ("Send an inquiry", "문의하기"),
         "btn2": ("See the verticals", "업종별 전용관"),
-        "btn3": ("Checklist before you write", "문의 전 준비물"),
     },
 }
