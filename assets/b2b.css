@@ -772,3 +772,8 @@
     .foot-cloud .fc-cta{width:100%;justify-content:center;white-space:normal;}
     .partner-cloud a{white-space:normal;}
   }
+
+/* data network block (2026-12-12) */
+.board--second{margin-top:14px;border-radius:0 0 12px 12px;}
+.fine--onnavy{color:#93A1B8;}
+.fine--onnavy b{color:#fff;}

@@ -41,7 +41,7 @@
   "identifier": "https://panc.krsys.net/c/cmxgltk5t01c15t7gf46t05lr"
 }
 </script>
-<link rel="stylesheet" href="assets/b2b.css?v=20261212b">
+<link rel="stylesheet" href="assets/b2b.css?v=20261212c">
 <link rel="stylesheet" href="assets/pn-section.css?v=20261212d">
 </head>
 <body>
@@ -57,6 +57,7 @@
     </a>
     <nav class="nav-links" aria-label="Main">
       <a href="#industries" data-i18n="navInd">By industry</a>
+      <a href="#data" data-i18n="navData">Data</a>
       <a href="#pilot" data-i18n="navPilot">Pilot line</a>
       <a href="#verticals" data-i18n="navVert">Verticals</a>
       <a href="#governance" data-i18n="navGov">Governance</a>
@@ -196,6 +197,91 @@
       <div class="callout">
         <span class="mark" data-i18n="covMark">How to read it</span>
         <p data-i18n="covNote"><b>Live</b> means the desk is working the file itself and is in contact with the partner. <b>Inquiry open</b> means the inquiry is received, screened and priced now, and a partner is named only when one has been verified for that file. Nothing is listed as operating before it is, and no supplier, laboratory or forwarder is named on this site.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DATA NETWORK ================= -->
+  <section class="section section--navy" id="data">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow" data-i18n="dtEyebrow">Data network · the pool the desk works from</p>
+        <h2 data-i18n="dtH2">A buyer pool we cleaned ourselves: 32,379 overseas buyers in 190 countries.</h2>
+        <p class="lead" data-i18n="dtLead">Matching starts from data that is already held and normalised — not from a search box opened after an inquiry arrives. KOTRA's public buyer and import-inquiry datasets were deduplicated and sector-tagged into one pool; Korean company registries were collected into a second. Personal contacts and raw e-mail addresses stay out of this site: what is published here is scale, sector and country distribution. The pool is used to shortlist a counterpart, never resold.</p>
+      </div>
+
+      <dl class="board">
+        <div>
+          <dt data-i18n="dt1t">Overseas buyers</dt>
+          <dd data-i18n="dt1v">32,379<small>deduplicated from 47,073 KOTRA rows</small></dd>
+        </div>
+        <div>
+          <dt data-i18n="dt2t">Countries</dt>
+          <dd data-i18n="dt2v">190<small>plus 23 buyers with no country code</small></dd>
+        </div>
+        <div>
+          <dt data-i18n="dt3t">Import inquiries</dt>
+          <dd data-i18n="dt3v">40,230<small>KOTRA, 121 countries</small></dd>
+        </div>
+        <div>
+          <dt data-i18n="dt4t">K-beauty · health · wellness</dt>
+          <dd data-i18n="dt4v">11,756<small>cosmetics 9,531 · medical-wellness 1,851 · supplements 374</small></dd>
+        </div>
+      </dl>
+
+      <dl class="board board--second">
+        <div>
+          <dt data-i18n="dt5t">Korean companies</dt>
+          <dd data-i18n="dt5v">69,787<small>G2B 39,002 · venture 25,964 · Innobiz 4,718 · hand-verified 103</small></dd>
+        </div>
+        <div>
+          <dt data-i18n="dt6t">Stores · KAMF</dt>
+          <dd data-i18n="dt6v">2,753,776<small>17 provinces being loaded, 247 categories</small></dd>
+        </div>
+        <div>
+          <dt data-i18n="dt7t">Buyer sectors</dt>
+          <dd data-i18n="dt7v">6<small>cosmetics · food · supplements · medical · semiconductor · industrial</small></dd>
+        </div>
+        <div>
+          <dt data-i18n="dt8t">Snapshot</dt>
+          <dd data-i18n="dt8v">2025-11-26<small>KOTRA data date · refreshed internally</small></dd>
+        </div>
+      </dl>
+
+      <p class="fine fine--onnavy" data-i18n="dtFine">Sources: KOTRA buyer information (15155497) and import inquiries (15155499), G2B user information, the Ministry of SMEs venture-confirmation disclosure, Innobiz product registry, and the KOSME commercial-district dataset (15083033) — all via data.go.kr. Deduplication, sector tagging and country normalisation are our own. Counts are as of 2026-12-12 and grow as collection continues.</p>
+    </div>
+  </section>
+
+  <!-- ================= DATA DETAIL ================= -->
+  <section class="section" id="data-detail">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow" data-i18n="ddEyebrow">Inside the pool</p>
+        <h2 data-i18n="ddH2">Where the buyers are, what they buy, and who supplies.</h2>
+        <p class="lead" data-i18n="ddLead">The same numbers, opened up. A country or sector is listed only with the count actually in the database; nothing is rounded up to make a market look served.</p>
+      </div>
+
+      <div class="rows">
+        <div class="row">
+          <div class="row-k" data-i18n="dd1k">Top buyer countries<small>buyers per country</small></div>
+          <p data-i18n="dd1p"><b>India 6,797</b> · United States 3,195 · Pakistan 1,866 · Philippines 1,784 · Indonesia 1,177 · Nigeria 1,107 · Vietnam 1,081 · China 900 · Argentina 729 · Ghana 681</p>
+        </div>
+        <div class="row">
+          <div class="row-k" data-i18n="dd2k">Buyer sectors<small>32,379 buyers</small></div>
+          <p data-i18n="dd2p">Cosmetics <b>9,531</b> · industrial &amp; other 11,181 · semiconductor &amp; electronics 5,281 · food 4,161 · medical &amp; wellness 1,851 · supplements 374</p>
+        </div>
+        <div class="row">
+          <div class="row-k" data-i18n="dd3k">Import inquiries<small>40,230 records</small></div>
+          <p data-i18n="dd3p">Cosmetics 3,120 · food 2,089 · semiconductor &amp; electronics 1,487 · supplements 1,093 · medical &amp; wellness 752. The remaining 31,689 records carry no product sector yet and are not counted as demand for any vertical.</p>
+        </div>
+        <div class="row">
+          <div class="row-k" data-i18n="dd4k">Korean company base<small>69,787 companies</small></div>
+          <p data-i18n="dd4p">Public procurement registry 39,002 · venture-confirmed SMEs 25,964 · Innobiz product companies 4,718 · hand-verified partners 103. Contact addresses collected from official pages are held for outreach and are not published here.</p>
+        </div>
+        <div class="row">
+          <div class="row-k" data-i18n="dd5k">What is never published<small>privacy line</small></div>
+          <p data-i18n="dd5p">No personal name, phone number or raw e-mail address from any dataset appears on this site. Buyer and supplier identities are shared only inside a live inquiry, after the NCNDA, and to the counterpart that inquiry concerns.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -932,6 +1018,40 @@
     heroCta3: "판크 AI 24시간 문의 ↗",
     heroNote: "케이알시스(KRSYS Inc.) 운영 · 재고 미보유 · 한국 파트너망 우선 가동 · 공급사 확정 단가표 전까지 견적은 가견적입니다.",
     covLine: "한국 파트너망을 1차로 가동 중입니다. 어느 나라에서 오는 문의든 24시간 영문·국문으로 접수·검증·매칭합니다.",
+    navData: "데이터",
+    dtEyebrow: "데이터 네트워크 · 데스크가 일하는 데이터 풀",
+    dtH2: "직접 정제해 보유한 바이어 풀 — 190개국 32,379개사.",
+    dtLead: "매칭은 문의가 들어온 뒤 검색창을 여는 방식이 아니라, 이미 보유·정규화한 데이터에서 시작합니다. KOTRA 공개 바이어·수입 인콰이어리 데이터를 중복 제거하고 업종을 붙여 한 풀로 만들었고, 국내 기업 등록정보를 별도 풀로 모았습니다. 개인 연락처와 원본 이메일은 이 사이트에 싣지 않습니다 — 여기 공개하는 것은 규모와 업종·국가 분포뿐입니다. 이 풀은 상대를 추릴 때 쓰고, 판매하지 않습니다.",
+    dt1t: "해외 바이어",
+    dt1v: "32,379<small>KOTRA 원본 47,073행에서 중복 제거</small>",
+    dt2t: "국가",
+    dt2v: "190<small>국가코드 미상 23개사 별도</small>",
+    dt3t: "수입 인콰이어리",
+    dt3v: "40,230<small>KOTRA · 121개국</small>",
+    dt4t: "K-뷰티·건기식·의료",
+    dt4v: "11,756<small>화장품 9,531 · 의료·웰니스 1,851 · 건기식 374</small>",
+    dt5t: "국내 기업",
+    dt5v: "69,787<small>나라장터 39,002 · 벤처확인 25,964 · 이노비즈 4,718 · 직접 검증 103</small>",
+    dt6t: "소상공인 · KAMF",
+    dt6v: "2,753,776<small>17개 시·도 순차 적재 중 · 247개 업종</small>",
+    dt7t: "바이어 업종",
+    dt7v: "6<small>화장품 · 식품 · 건기식 · 의료 · 반도체 · 산업기타</small>",
+    dt8t: "데이터 기준일",
+    dt8v: "2025-11-26<small>KOTRA 기준 · 내부 정제 갱신</small>",
+    dtFine: "출처: KOTRA 바이어정보(15155497)·수입 인콰이어리(15155499), 나라장터 조달업체 정보, 중소벤처기업부 벤처확인기업 공시, 이노비즈 제품 정보, 소상공인시장진흥공단 상가(상권)정보(15083033) — 모두 공공데이터포털. 중복 제거·업종 분류·국가 정규화는 자체 처리입니다. 수치는 2026-12-12 기준이며 수집이 진행되면 늘어납니다.",
+    ddEyebrow: "풀 안을 들여다보면",
+    ddH2: "바이어는 어디에 있고, 무엇을 사며, 누가 공급합니까.",
+    ddLead: "같은 수치를 항목으로 열었습니다. 실제로 DB에 있는 건수만 적었고, 시장이 이미 열린 것처럼 보이게 올림하지 않았습니다.",
+    dd1k: "상위 바이어 국가<small>국가별 바이어 수</small>",
+    dd1p: "<b>인도 6,797</b> · 미국 3,195 · 파키스탄 1,866 · 필리핀 1,784 · 인도네시아 1,177 · 나이지리아 1,107 · 베트남 1,081 · 중국 900 · 아르헨티나 729 · 가나 681",
+    dd2k: "바이어 업종<small>32,379개사</small>",
+    dd2p: "화장품 <b>9,531</b> · 산업기타 11,181 · 반도체·전자 5,281 · 식품 4,161 · 의료·웰니스 1,851 · 건기식 374",
+    dd3k: "수입 인콰이어리<small>40,230건</small>",
+    dd3p: "화장품 3,120 · 식품 2,089 · 반도체·전자 1,487 · 건기식 1,093 · 의료·웰니스 752. 나머지 31,689건은 아직 제품 업종이 붙지 않아 어느 전용관의 수요로도 세지 않았습니다.",
+    dd4k: "국내 기업 기반<small>69,787곳</small>",
+    dd4p: "공공조달 등록 39,002 · 벤처확인 중소기업 25,964 · 이노비즈 제품기업 4,718 · 직접 검증 파트너 103. 공식 페이지에서 확인한 연락 주소는 영업에 쓰고 이 사이트에는 공개하지 않습니다.",
+    dd5k: "공개하지 않는 것<small>개인정보 선</small>",
+    dd5p: "어떤 데이터셋의 개인 이름·전화번호·원본 이메일도 이 사이트에 나오지 않습니다. 바이어·공급사 신원은 진행 중인 문의 안에서, NCNDA 이후에, 그 문의의 상대에게만 공유합니다.",
     covEyebrow: "커버리지 · 지금 돌아가는 것과 열려 있는 것",
     covH2: "가동 중인 첫 파트너망은 한국입니다. 나머지 시장은 모두 문의를 받습니다.",
     covLead: "국경 양방향을 한 데스크가 맡습니다. 서울·자카르타·바르샤바·두바이의 중소기업이 소싱하고, 다른 나라 공급사가 답합니다. 아래 시장마다 지금 어느 상태인지 적었습니다 — 데스크가 이미 일하고 있는 파트너망인지, 문의를 받아 건별로 매칭하는 시장인지. 아직 없는 공급사 목록이 있는 것처럼 보이게 하지 않습니다.",
