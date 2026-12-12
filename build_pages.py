@@ -685,18 +685,18 @@ def inquiry(v, KO):
             <div class="form-row">
               <div class="field">
                 <label for="f_company" data-i18n="lblCompany">{pair(KO, "lblCompany", COMMON["lblCompany"])}</label>
-                <input id="f_company" name="company" type="text" autocomplete="organization" data-i18n-ph="phCompany" placeholder="{esc(COMMON["phCompany"][0])}">
+                <input data-aidodo-prefill="company" id="f_company" name="company" type="text" autocomplete="organization" data-i18n-ph="phCompany" placeholder="{esc(COMMON["phCompany"][0])}">
               </div>
               <div class="field">
                 <label for="f_name" data-i18n="lblName">{pair(KO, "lblName", COMMON["lblName"])}</label>
-                <input id="f_name" name="name" type="text" autocomplete="name" data-i18n-ph="phName" placeholder="{esc(COMMON["phName"][0])}">
+                <input data-aidodo-prefill="name" id="f_name" name="name" type="text" autocomplete="name" data-i18n-ph="phName" placeholder="{esc(COMMON["phName"][0])}">
               </div>
             </div>
 
             <div class="form-row">
               <div class="field">
                 <label for="f_email" data-i18n="lblEmail">{pair(KO, "lblEmail", COMMON["lblEmail"])}</label>
-                <input id="f_email" name="email" type="email" autocomplete="email" inputmode="email" data-i18n-ph="phEmail" placeholder="{esc(COMMON["phEmail"][0])}">
+                <input data-aidodo-prefill="email" id="f_email" name="email" type="email" autocomplete="email" inputmode="email" data-i18n-ph="phEmail" placeholder="{esc(COMMON["phEmail"][0])}">
               </div>
               <div class="field">
                 <label for="f_market" data-i18n="lblMarket">{pair(KO, "lblMarket", COMMON["lblMarket"])}</label>
