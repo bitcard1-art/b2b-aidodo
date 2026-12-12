@@ -62,6 +62,11 @@
   }
   .nav-links a:hover{background:var(--soft-2);color:var(--navy);}
   .nav-cta{margin-left:6px;flex:0 0 auto;}
+  /* 계정 위젯(회원 상태: 이름·역할배지)이 들어와도 1440px 에서 가로 넘침이 없도록 간격을 조금 줄인다 */
+  @media (max-width:1520px){
+    .nav-inner{gap:12px;}
+    .nav-links a{padding:8px 8px;}
+  }
   /* header account button · AIDODO unified account (cloud.aidodo.kr/account/) */
   .nav-account{
     display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;white-space:nowrap;
