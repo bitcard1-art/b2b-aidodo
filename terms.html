@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-lang="ko">
+<html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -73,8 +73,8 @@ html[data-lang="ko"] [data-la="ko"],html[data-lang="en"] [data-la="en"]{display:
       <a href="/privacy.html"><span data-la="ko">개인정보처리방침</span><span data-la="en">Privacy Policy</span></a>
     </nav>
     <div class="langsw" role="group" aria-label="Language / 언어">
-      <button type="button" data-l="ko" aria-pressed="true">한국어</button>
-      <button type="button" data-l="en" aria-pressed="false">English</button>
+      <button type="button" data-l="ko" aria-pressed="false">한국어</button>
+      <button type="button" data-l="en" aria-pressed="true">English</button>
     </div>
   </div>
 </header>
@@ -169,7 +169,7 @@ html[data-lang="ko"] [data-la="ko"],html[data-lang="en"] [data-la="en"]{display:
 (function(){
   var q=new URLSearchParams(location.search).get('lang');
   var saved=null;try{saved=localStorage.getItem('aidodo-legal-lang');}catch(e){}
-  var start=(q==='en'||q==='ko')?q:((saved==='en'||saved==='ko')?saved:'ko');
+  var start=(q==='en'||q==='ko')?q:((saved==='en'||saved==='ko')?saved:'en');
   function apply(l){
     document.documentElement.setAttribute('data-lang',l);
     document.documentElement.setAttribute('lang',l);
