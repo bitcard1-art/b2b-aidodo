@@ -75,6 +75,16 @@
 - 체험 시뮬레이터: https://b2b.aidodo.kr/#pre-negotiation — K-뷰티·건기식 수출 소싱, 현지 매장·에이전시 제휴, 반도체 부품 견적 3개 시나리오. 화면의 숫자는 예시이며 견적이 아닙니다.
 - English: AI-to-AI pre-negotiation. Each side registers its terms and its refusal lines (PPR) into its own PANC; the two AIs reconcile unit price, MOQ, lead time, certificates, exclusivity and credit item by item, and each principal is shown one page — agreed items, held or refused items with reasons, and a TRACE hash. Exclusivity, credit beyond 60 days, discounts above 3%, formula or drawing disclosure and bank-detail changes are never decided by the AIs; they are held for the principal. Figures in the on-page simulator are illustrative, not a quote. Section: https://b2b.aidodo.kr/#pre-negotiation
 
+## AIDODO 생태계 사이트 (같은 팀, 같은 엔진)
+
+- https://aidodo.kr/ — AIDODO · 작가 리노, 무인 AX 경영진단(4쪽 진단서, $149)
+- https://pro.aidodo.kr/ — AIDODO PRO · 전문가 분신 마켓, 검증된 전문가 PANC 분신이 24시간 먼저 상담·사전 조율(5개국어·PWA)
+- https://showcase.aidodo.kr/ — AIDODO Showcase · 생애·판단 기록, 메모 한 줄을 정리해 시장조사·채용 매칭으로 잇는 쇼케이스(5개국어·PWA)
+- https://cloud.aidodo.kr/ — KR AX Cloud, 기업용 AI SaaS 업무 인프라
+- https://bpo.aidodo.kr/ — AIDODO AI 아웃소싱, 콜센터·CS·수출입 서류·정산 AI BPO
+- https://pay.aidodo.kr/ — AIDODO Pay, 비수탁 결제·정산 오케스트레이션
+- https://kamf.aidodo.kr/ — KAMF · 매장 AI 매니저(손님 ↔ 매장, Verified by KAMF)
+
 ## 문의
 
 - 이메일: bitcard1@gmail.com
