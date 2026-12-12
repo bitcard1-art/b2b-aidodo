@@ -29,7 +29,7 @@
   var current = "en";
   /* 접수 API: 기본값은 Render 에 배포된 b2b-aidodo-api. 페이지에서 window.B2B_ENDPOINT 를
      먼저 선언하면 그 값이 우선한다(스테이징 등). */
-  var ENDPOINT = window.B2B_ENDPOINT || "https://b2b-aidodo-api.onrender.com/api/rfq";
+  var ENDPOINT = window.B2B_ENDPOINT || "https://api.aidodo.kr/api/rfq";
   var result = document.getElementById("result");
   var summaryEl = document.getElementById("summary");
   var mailBtn = document.getElementById("mailBtn");
@@ -173,8 +173,9 @@
         try {
           fetch(ENDPOINT, {
             method: "POST",
+            credentials: "include", /* .aidodo.kr SSO 쿠키 → 로그인 회원이면 member_id 로 귀속 */
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(d)
+            body: JSON.stringify(Object.assign({ site: "b2b" }, d))
           }).catch(function () {});
         } catch (err) {}
       }
