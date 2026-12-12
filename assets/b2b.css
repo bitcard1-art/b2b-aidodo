@@ -442,6 +442,19 @@
     *{transition:none !important;animation:none !important;}
   }
 
+  /* 390px급 좁은 화면: 로고·언어·계정·CTA를 줄여 'Send an inquiry'가 화면 밖으로 나가지 않게 한다(P1: 가로 스크롤 방지) */
+  @media (max-width:430px){
+    .nav-inner{padding:0 12px;gap:6px;height:58px;}
+    .brand{gap:7px;}
+    .brand-mark{width:22px;height:22px;}
+    .brand-name{font-size:12px;letter-spacing:.06em;}
+    .lang-switch{padding:2px;}
+    .lang-btn{font-size:10px;padding:5px 6px;letter-spacing:.04em;}
+    .nav-account{padding:7px 8px;}
+    .nav-account .nav-acc-ico{width:13px;height:13px;}
+    .nav-cta .btn{padding:8px 10px;font-size:12px;border-radius:8px;}
+  }
+
   /* ============================================================
      Vertical hub cards + vertical page components
      ============================================================ */
