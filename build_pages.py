@@ -55,6 +55,18 @@ COMMON = {
     "navGov": ("Governance", "거래 통제"),
     "navGuide": ("Guide", "이용안내"),
     "footGuide": ("Visitor guide", "이용안내"),
+    # 사업자 정보 · 약관 링크 (kpn.mysoma.space 기준, AIDODO 8대 플랫폼 공통)
+    "bizName": ("KRSYS Inc. · CEO Youngdo Lee",
+                "주식회사 케이알시스 (KRSYS Inc.) · 대표이사 이영도"),
+    "bizReg": ("Business registration no. 214-87-82859 · E-commerce registration 제2014-경기광명-0064호",
+               "사업자등록번호 214-87-82859 · 통신판매업신고 제2014-경기광명-0064호"),
+    "bizAddr": ("B-1008, 60 Haan-ro, Gwangmyeong-si, Gyeonggi-do, Korea (Soha-dong, Gwangmyeong Technopark)",
+                "경기도 광명시 하안로 60, B동 1008호 (소하동, 광명테크노파크)"),
+    "bizContact": ("Tel +82-2-1544-7668 · ydlee@krsys.net",
+                   "대표전화 02-1544-7668 · 이메일 ydlee@krsys.net"),
+    "bizTerms": ("Terms of Service", "이용약관"),
+    "bizPrivacy": ("Privacy Policy", "개인정보처리방침"),
+    "bizInfo": ("Business information", "사업자 정보"),
     "navPrin": ("Trade principles", "거래 원칙"),
     "navCta": ("Send an inquiry", "문의하기"),
     "navAccount": ("Account", "내 계정"),
@@ -285,6 +297,7 @@ def head(v, KO):
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="../assets/b2b.css?v=20261211p">
+<link rel="stylesheet" href="/assets/legal.css?v=20261212a">
 <script type="application/ld+json">
 {ld}
 </script>
@@ -900,6 +913,15 @@ def footer(KO, guide_page=False, card=None, eco=""):
       <span data-i18n="footLoc">{pair(KO, "footLoc", COMMON["footLoc"])}</span>
       <a href="{card}" target="_blank" rel="noopener">panc.krsys.net</a>
     </div>
+
+    <!-- 사업자 정보 · 이용약관 · 개인정보처리방침 (AIDODO 공통) -->
+    <div class="biz" id="biz-info" aria-label="Business information">
+      <p class="biz-name" data-i18n="bizName">{pair(KO, "bizName", COMMON["bizName"])}</p>
+      <p class="biz-line" data-i18n="bizReg">{pair(KO, "bizReg", COMMON["bizReg"])}</p>
+      <p class="biz-line" data-i18n="bizAddr">{pair(KO, "bizAddr", COMMON["bizAddr"])}</p>
+      <p class="biz-line"><span data-i18n="bizContact">{pair(KO, "bizContact", COMMON["bizContact"])}</span> · <a href="https://www.krsys.net" target="_blank" rel="noopener">www.krsys.net</a></p>
+      <p class="biz-links"><a href="/terms.html" data-i18n="bizTerms">{pair(KO, "bizTerms", COMMON["bizTerms"])}</a><span class="sep" aria-hidden="true">·</span><a href="/privacy.html" data-i18n="bizPrivacy">{pair(KO, "bizPrivacy", COMMON["bizPrivacy"])}</a><span class="sep" aria-hidden="true">·</span><a href="#biz-info" data-i18n="bizInfo">{pair(KO, "bizInfo", COMMON["bizInfo"])}</a></p>
+    </div>
   </div>
 </footer>
 """
@@ -975,6 +997,13 @@ def build_sitemap():
     <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>{pri}</priority>
+  </url>""")
+    for doc in ("terms.html", "privacy.html"):
+        items.append(f"""  <url>
+    <loc>{SITE}/{doc}</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
   </url>""")
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
