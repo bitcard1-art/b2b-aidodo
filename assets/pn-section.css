@@ -69,8 +69,8 @@
   .pn-vs{font-size:10.5px;font-weight:740;letter-spacing:.02em;color:var(--gold);white-space:nowrap;}
 
   .pn-controls{margin-top:12px;display:grid;gap:9px;}
-  .pn-ctl{display:grid;gap:5px;}
-  .pn-ctl label{
+  .pn-ctl{display:grid;gap:5px;min-width:0;}
+  .pn-ctl > label, .pn-ctl .pn-ctl-lab{
     font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted-2);
   }
   .pn-ctl select{
@@ -81,6 +81,30 @@
     transition:border-color .15s,box-shadow .15s;
   }
   .pn-ctl select:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(15,23,42,.08);}
+
+  /* PPR switch — split shipment vs full delivery (two-way, KO/EN) */
+  .pn-seg{
+    display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;
+    background:var(--soft);border:1px solid var(--line);border-radius:10px;
+  }
+  .pn-seg input{
+    position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;
+    clip:rect(0 0 0 0);clip-path:inset(50%);overflow:hidden;white-space:nowrap;
+  }
+  .pn-seg label{
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    min-width:0;padding:7px 5px;border-radius:7px;cursor:pointer;
+    font-size:11.2px;font-weight:660;line-height:1.26;letter-spacing:-0.008em;
+    color:var(--muted);text-transform:none;overflow-wrap:anywhere;
+    transition:background .15s,color .15s,box-shadow .15s;
+  }
+  .pn-seg label:hover{color:var(--navy);}
+  .pn-seg input:checked + label{
+    background:#fff;color:var(--navy);font-weight:720;
+    box-shadow:0 1px 3px rgba(15,23,42,.13),inset 0 0 0 1px rgba(15,23,42,.06);
+  }
+  .pn-seg input:focus-visible + label{outline:2px solid var(--navy);outline-offset:1px;}
+  .pn-ctl-hint{margin:1px 0 0;font-size:10.6px;line-height:1.5;color:var(--muted-2);}
   .pn-hint{margin-top:11px;font-size:11px;line-height:1.55;color:var(--muted-2);}
   .pn-note{margin-top:16px;display:grid;gap:12px;}
   .pn-note > div{padding-left:11px;border-left:2px solid var(--line);}
@@ -207,6 +231,7 @@
     .pn-replay{align-self:flex-start;}
     .pn-party b{font-size:12px;}
     .pn-vs{font-size:9.5px;}
+    .pn-seg{grid-template-columns:1fr;}
     .pn-thread-head{padding:12px 13px 10px;}
     .pn-log{padding:11px 13px 14px;gap:10px;}
     .pn-line{font-size:12.2px;}

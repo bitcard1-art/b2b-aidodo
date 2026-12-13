@@ -51,11 +51,16 @@
      ============================================================ */
   function runKB(s) {
     var qty = +s.qty, price = +s.price, lead = +s.lead;
+    var fullReq = s.ship === "full";
     var tier = qty >= 20000 ? "vol" : (qty >= 5000 ? "std" : "trial");
     var list = { trial: 319, std: 295, vol: 272 }[tier];
+    /* PPR internal minimum. Used for the decision only — never printed to the
+       buyer-supplier log or the agreed page (Defect 1). */
     var floor = { trial: 305, std: 288, vol: 268 }[tier];
-    var q = commas(qty), p = usd(price), fl = usd(floor), li = usd(list);
-    var gap = Math.round((1 - price / floor) * 100);
+    var nextList = { trial: 295, std: 272, vol: 0 }[tier];
+    var nextQty = { trial: "5,000", std: "20,000", vol: "" }[tier];
+    var q = commas(qty), p = usd(price), li = usd(list);
+    var gapList = Math.round((1 - price / list) * 100);
     var log = [], agreed = [], held = [];
 
     log.push({
@@ -66,27 +71,27 @@
 
     log.push({
       who: "b", text: bi(
-        "Terms registered: " + q + " pcs per SKU, target FOB " + p + ", " + lead + " weeks, destination EU. Refusal line: deposit above 30%, and any MOQ above the quantity asked.",
-        "조건 등록: SKU당 " + q + "개, 희망 FOB " + p + ", " + lead + "주, 목적지 EU. 거절선: 선금 30% 초과, 요청 수량을 넘는 MOQ.")
+        "Terms registered: " + q + " pcs per SKU, target FOB " + p + ", " + lead + " weeks, destination EU, " + (fullReq ? "full delivery by the deadline (no split)" : "split shipment allowed") + ". Refusal line: deposit above 30%, and any MOQ above the quantity asked.",
+        "조건 등록: SKU당 " + q + "개, 희망 FOB " + p + ", " + lead + "주, 목적지 EU, " + (fullReq ? "전량 납기 필수(분할 불가)" : "분할 선적 허용") + ". 거절선: 선금 30% 초과, 요청 수량을 넘는 MOQ.")
     });
 
     log.push({
       who: "s", text: {
-        trial: bi("3,000 pcs sits under our 5,000 MOQ — a one-off trial line only: list " + li + ", floor " + fl + ", 8% over the standard price.",
-                  "3,000개는 MOQ 5,000 미달 — 1회 한정 파일럿 라인만 가능합니다. 표시 단가 " + li + ", 하한 " + fl + ", 표준가 대비 +8%."),
-        std: bi("5,000 pcs meets the standard MOQ. List " + li + ", floor " + fl + ", standard lead time 45 days.",
-                "5,000개는 표준 MOQ 충족입니다. 표시 단가 " + li + ", 하한 " + fl + ", 표준 리드타임 45일."),
-        vol: bi("20,000 pcs is the container tier. List " + li + ", floor " + fl + ", 45 days from the price snapshot date.",
-                "20,000개는 컨테이너 구간입니다. 표시 단가 " + li + ", 하한 " + fl + ", 단가표 기준일로부터 45일.")
+        trial: bi("3,000 pcs sits under our 5,000 MOQ — a one-off trial line only: quote " + li + ", 8% over the standard price.",
+                  "3,000개는 MOQ 5,000 미달 — 1회 한정 파일럿 라인만 가능합니다. 제시 단가 " + li + ", 표준가 대비 +8%."),
+        std: bi("5,000 pcs meets the standard MOQ. Quote " + li + ", standard lead time 45 days.",
+                "5,000개는 표준 MOQ 충족입니다. 제시 단가 " + li + ", 표준 리드타임 45일."),
+        vol: bi("20,000 pcs is the container tier. Quote " + li + ", 45 days from the price snapshot date.",
+                "20,000개는 컨테이너 구간입니다. 제시 단가 " + li + ", 단가표 기준일로부터 45일.")
       }[tier]
     });
 
-    /* unit price */
+    /* unit price — the buyer never sees the internal minimum, only the quote */
     if (price >= floor) {
       var agreedPrice = Math.min(price, list);
       log.push({
-        who: "b", text: bi("Target " + p + " is inside your floor " + fl + ". Close the price item.",
-                           "희망 " + p + "은 하한 " + fl + " 안쪽입니다. 단가 항목을 닫습니다.")
+        who: "b", text: bi("Target " + p + " against your quote " + li + ". Accept the quote and close the price item.",
+                           "희망 " + p + " / 제시 단가 " + li + ". 제시 단가로 수락하고 단가 항목을 닫습니다.")
       });
       log.push({
         who: "s", tag: "agree", text: bi("Accepted at " + usd(agreedPrice) + " FOB per unit on " + q + " pcs.",
@@ -95,55 +100,81 @@
       agreed.push({ k: bi("Unit price", "단가"), v: bi(usd(agreedPrice) + " FOB per unit", usd(agreedPrice) + " FOB / 개") });
     } else if (price >= floor * 0.9) {
       log.push({
-        who: "b", text: bi("Target " + p + " is " + gap + "% under your floor. Does it work at another tier?",
-                           "희망 " + p + "은 하한보다 " + gap + "% 낮습니다. 다른 구간이면 가능합니까?")
+        who: "b", text: bi("Target " + p + " is " + gapList + "% under the quote " + li + ". Does another quantity tier reach it?",
+                           "희망 " + p + "은 제시 단가 " + li + "보다 " + gapList + "% 낮습니다. 다른 수량 구간이면 가능합니까?")
       });
       log.push({
-        who: "s", tag: "adjust", text: bi("Not at this quantity. At 20,000 pcs the floor is $2.68; below that, " + fl + " is the lowest we hold.",
-                                          "이 수량에서는 불가합니다. 20,000개 구간이면 하한 $2.68, 그 아래로는 " + fl + "이 최저입니다.")
+        who: "s", tag: "adjust", text: nextList
+          ? bi("Not at this quantity. At " + nextQty + " pcs the quote is " + usd(nextList) + "; at " + q + " pcs, " + p + " is under our internal minimum for this tier — a quantity change or the principal's review is needed.",
+               "이 수량에서는 불가합니다. " + nextQty + "개 구간이면 " + usd(nextList) + "까지 제시 가능합니다. " + q + "개 구간에서 " + p + "은 내부 최저 기준 미달 — 수량 구간 변경 또는 대표 검토가 필요합니다.")
+          : bi("The quote at this quantity is " + li + ". " + p + " is under our internal minimum — a quantity change or the principal's review is needed.",
+               "이 구간 제시 단가는 " + li + "입니다. " + p + "은 내부 최저 기준 미달 — 수량 변경 또는 대표 검토가 필요합니다.")
       });
       log.push({
-        who: "b", tag: "hold", text: bi("Price goes to the principal at " + fl + "; quantity stays as asked.",
-                                        "단가는 하한 " + fl + "로 대표 판단에 올리고, 수량은 그대로 둡니다.")
+        who: "b", tag: "hold", text: bi("Price goes to the principal; quantity stays as asked.",
+                                        "단가를 대표 판단으로 올리고, 수량은 그대로 둡니다.")
       });
       held.push({
-        k: bi("Unit price", "단가"), v: bi("asked " + p + " — floor " + fl + " held", "희망 " + p + " — 하한 " + fl + " 유지"),
-        why: bi("Principal decides: take the floor, or move the quantity tier.", "대표 판단: 하한 수용 또는 수량 구간 변경.")
+        k: bi("Unit price", "단가"),
+        v: bi("asked " + p + " — quote " + li + (nextList ? " / " + nextQty + " pcs " + usd(nextList) : ""),
+              "희망 " + p + " — 제시 단가 " + li + (nextList ? " / " + nextQty + "개 " + usd(nextList) : "")),
+        why: bi("Under the internal minimum for this tier. Principal: move the quantity tier, or review the price.",
+                "내부 최저 기준 미달. 대표 판단: 수량 구간 변경 또는 단가 검토.")
       });
     } else {
       log.push({
-        who: "b", text: bi("Target " + p + " is " + gap + "% under the floor.", "희망 " + p + "은 하한보다 " + gap + "% 낮습니다.")
+        who: "b", text: bi("Target " + p + " is " + gapList + "% under the quote " + li + ".", "희망 " + p + "은 제시 단가 " + li + "보다 " + gapList + "% 낮습니다.")
       });
       log.push({
-        who: "s", tag: "refuse", text: bi("Refused. No tier reaches " + p + "; the lowest we quote is $2.68 at 20,000 pcs. We do not invent a price to keep the file open.",
-                                          "거절합니다. 어느 구간에서도 " + p + "은 불가하며, 최저는 20,000개 구간 $2.68입니다. 건을 살리려고 없는 단가를 만들지 않습니다.")
+        who: "s", tag: "refuse", text: bi("Refused. No tier reaches " + p + "; the lowest quote is $2.72 at 20,000 pcs. We do not invent a price to keep the file open.",
+                                          "거절합니다. 어느 구간에서도 " + p + "은 불가하며, 최저 제시 단가는 20,000개 구간 $2.72입니다. 건을 살리려고 없는 단가를 만들지 않습니다.")
       });
       held.push({
         k: bi("Unit price", "단가"), v: bi("asked " + p + " — refused", "희망 " + p + " — 거절"),
-        why: bi("Below every tier floor. Only a different quantity or specification reopens it.", "모든 구간 하한 미달. 수량이나 사양이 달라져야 다시 열립니다.")
+        why: bi("Under every tier's quote. Only a different quantity or specification reopens it.", "모든 구간 제시 단가 미달. 수량이나 사양이 달라져야 다시 열립니다.")
       });
     }
 
-    /* lead time */
+    /* lead time — the buyer's PPR decides whether a split is acceptable (Defect 2) */
     if (lead <= 4) {
-      log.push({ who: "b", text: bi("Required date: 4 weeks.", "희망 납기: 4주.") });
+      log.push({ who: "b", text: bi("Required date: 4 weeks, " + (fullReq ? "the full " + q + " pcs in one delivery." : "a split is acceptable."),
+                                     "희망 납기: 4주, " + (fullReq ? q + "개 전량 일괄." : "분할 가능.")) });
       log.push({
-        who: "s", tag: "hold", text: bi("Not on the standard line — material and filling take 45 days. 4 weeks exists only as an air split of 3,000 pcs at +$0.18 per unit.",
-                                         "표준 라인에서는 불가합니다 — 소재·충전 45일. 4주는 3,000개 한정 항공 분할, 개당 +$0.18로만 가능합니다.")
+        who: "s", tag: "hold", text: fullReq
+          ? bi("Not on the standard line — material and filling take 45 days. 4 weeks exists only as an air split of 3,000 pcs at +$0.18 per unit, and the other 2,000 would land at week 6. Full delivery by week 4 is not a line we run.",
+               "표준 라인에서는 불가합니다 — 소재·충전 45일. 4주는 3,000개 한정 항공 분할, 개당 +$0.18로만 가능하고 나머지 2,000개는 6주차에 들어옵니다. 4주 전량 납기는 돌릴 수 있는 라인이 없습니다.")
+          : bi("Not on the standard line — material and filling take 45 days. 4 weeks works only as an air split of 3,000 pcs at +$0.18 per unit; the premium is the principal's call.",
+               "표준 라인에서는 불가합니다 — 소재·충전 45일. 4주는 3,000개 한정 항공 분할, 개당 +$0.18일 때만 가능하며 할증은 대표 판단입니다.")
       });
       held.push({
-        k: bi("Lead time", "납기"), v: bi("4 weeks — air split only", "4주 — 항공 분할만 가능"),
-        why: bi("+$0.18 per unit on 3,000 pcs; the extra freight is the principal's call.", "3,000개 한정 개당 +$0.18. 추가 운임은 대표 판단.")
+        k: bi("Lead time", "납기"),
+        v: fullReq ? bi("4 weeks — full delivery, not feasible", "4주 — 전량 필수, 불가")
+                   : bi("4 weeks — air split of 3,000 pcs only", "4주 — 3,000개 항공 분할만 가능"),
+        why: fullReq ? bi("45-day standard line; no line delivers the full quantity in 4 weeks. Principal: re-plan, or the buyer takes the split.",
+                           "표준 45일. 4주에 전량을 내보내는 라인이 없음 — 대표 판단: 납기 재조율 또는 바이어가 분할 수용.")
+                     : bi("+$0.18 per unit on 3,000 pcs; the extra freight is the principal's call.", "3,000개 한정 개당 +$0.18. 추가 운임은 대표 판단.")
       });
     } else if (lead <= 6) {
-      log.push({
-        who: "s", tag: "adjust", text: bi("45 days is standard. To land inside 6 weeks: 60% at week 4, 40% at week 8 — one PO, two shipments.",
-                                          "표준은 45일입니다. 6주 안에 넣으려면 1차 60% 4주차, 2차 40% 8주차 — PO 하나, 선적 두 번.")
-      });
-      log.push({ who: "b", tag: "agree", text: bi("Split shipment accepted.", "분할 선적 수락.") });
-      agreed.push({ k: bi("Lead time", "납기"), v: bi("6 weeks — 60% week 4, 40% week 8", "6주 — 4주차 60%, 8주차 40%") });
+      if (fullReq) {
+        log.push({ who: "b", text: bi("6 weeks, full quantity in one delivery — no split accepted.", "6주, 전량 납기 — 분할 선적 불가.") });
+        log.push({
+          who: "s", tag: "hold", text: bi("The standard line is 45 days, so 6 weeks exists only as 60% at week 4 and 40% at week 8. With full delivery required the AIs do not agree it — it goes to the principal for a lead-time re-plan.",
+                                          "표준 라인이 45일이라 6주는 4주차 60%·8주차 40% 분할로만 가능합니다. 전량 필수 조건에서는 AI가 합의하지 않고 대표 승인·납기 재조율로 올립니다.")
+        });
+        held.push({
+          k: bi("Lead time", "납기"), v: bi("6 weeks — full delivery required, not feasible", "6주 — 전량 필수, 불가"),
+          why: bi("45-day standard line. Principal: re-plan the lead time, or the buyer takes the split.", "표준 45일. 대표 판단: 납기 재조율 또는 바이어가 분할 수용.")
+        });
+      } else {
+        log.push({
+          who: "s", tag: "adjust", text: bi("45 days is standard. To land inside 6 weeks: 60% at week 4, 40% at week 8 — one PO, two shipments.",
+                                            "표준은 45일입니다. 6주 안에 넣으려면 1차 60% 4주차, 2차 40% 8주차 — PO 하나, 선적 두 번.")
+        });
+        log.push({ who: "b", tag: "agree", text: bi("Split shipment accepted — 60% at week 4, 40% at week 8.", "분할 선적 수락 — 4주차 60%, 8주차 40%.") });
+        agreed.push({ k: bi("Lead time", "납기"), v: bi("6 weeks — 60% week 4, 40% week 8", "6주 — 4주차 60%, 8주차 40%") });
+      }
     } else {
-      log.push({ who: "s", tag: "agree", text: bi("8 weeks sits inside the 45-day standard line.", "8주는 45일 표준 라인 안에 들어옵니다.") });
+      log.push({ who: "s", tag: "agree", text: bi("8 weeks sits inside the 45-day standard line; the full quantity ships together.", "8주는 45일 표준 라인 안에 들어옵니다. 전량 일괄 선적입니다.") });
       agreed.push({ k: bi("Lead time", "납기"), v: bi("8 weeks — standard 45-day line", "8주 — 표준 45일 라인") });
     }
 
@@ -308,11 +339,15 @@
      ============================================================ */
   function runSEMI(s) {
     var qty = +s.qty, price = +s.price, lead = +s.lead;
+    var fullReq = s.ship === "full";
     var tier = qty >= 10000 ? "vol" : (qty >= 2000 ? "std" : "low");
     var list = { low: 8900, std: 7600, vol: 7100 }[tier];
+    /* PPR internal minimum — decision input only, never printed (Defect 1). */
     var floor = { low: 8900, std: 7400, vol: 6950 }[tier];
-    var q = commas(qty), p = krw(price), fl = krw(floor), li = krw(list);
-    var gap = Math.round((1 - price / floor) * 100);
+    var nextList = { low: 7600, std: 7100, vol: 0 }[tier];
+    var nextQty = { low: "2,000", std: "10,000", vol: "" }[tier];
+    var q = commas(qty), p = krw(price), li = krw(list);
+    var gapList = Math.round((1 - price / list) * 100);
     var log = [], agreed = [], held = [];
 
     log.push({
@@ -323,64 +358,99 @@
 
     log.push({
       who: "b", text: bi(
-        "Terms registered: " + q + " pcs per year, target " + p + " per unit, " + lead + " weeks from PO, drawing Rev.C. Refusal line: any part shipped without a dimensional report.",
-        "조건 등록: 연 " + q + "개, 희망 " + p + " / 개, PO 후 " + lead + "주, 도면 Rev.C. 거절선: 치수 성적서 없는 출하 불가.")
+        "Terms registered: " + q + " pcs per year, target " + p + " per unit, " + lead + " weeks from PO, drawing Rev.C, " + (fullReq ? "full quantity by the deadline (no split)" : "split shipment allowed") + ". Refusal line: any part shipped without a dimensional report.",
+        "조건 등록: 연 " + q + "개, 희망 " + p + " / 개, PO 후 " + lead + "주, 도면 Rev.C, " + (fullReq ? "전량 납기 필수(분할 불가)" : "분할 선적 허용") + ". 거절선: 치수 성적서 없는 출하 불가.")
     });
 
     log.push({
       who: "s", text: {
         low: bi("500 pcs is under our 1,000 MOQ. It runs as a prototype batch: tooling and set-up " + krw(1200000) + " once, " + li + " per unit, 4 weeks.",
                 "500개는 MOQ 1,000 미달입니다. 시제품 배치로만 가능: 공구·셋업 " + krw(1200000) + " 1회, 개당 " + li + ", 4주."),
-        std: bi("2,000 pcs meets the MOQ. List " + li + ", floor " + fl + ", 6 weeks (material 4 + machining 2).",
-                "2,000개는 MOQ 충족입니다. 표시 단가 " + li + ", 하한 " + fl + ", 6주(소재 4 + 가공 2)."),
-        vol: bi("10,000 pcs is the annual tier. List " + li + ", floor " + fl + ", 10 weeks, shipped in four batches.",
-                "10,000개는 연간 구간입니다. 표시 단가 " + li + ", 하한 " + fl + ", 10주, 4회 분할 출하.")
+        std: bi("2,000 pcs meets the MOQ. Quote " + li + " per unit; material 4 weeks, machining 2.",
+                "2,000개는 MOQ 충족입니다. 제시 단가 " + li + " / 개, 소재 4주 + 가공 2주."),
+        vol: bi("10,000 pcs is the annual tier. Quote " + li + ", 10 weeks, shipped in four batches.",
+                "10,000개는 연간 구간입니다. 제시 단가 " + li + ", 10주, 4회 분할 출하.")
       }[tier]
     });
 
+    /* unit price */
     if (price >= floor) {
       var agreedPrice = Math.min(price, list);
-      log.push({ who: "b", tag: "agree", text: bi("Target " + p + " is inside your floor " + fl + ". Close the price item.", "희망 " + p + "은 하한 " + fl + " 안쪽입니다. 단가 항목을 닫습니다.") });
+      log.push({ who: "b", text: bi("Target " + p + " against your quote " + li + ". Accept the quote and close the price item.", "희망 " + p + " / 제시 단가 " + li + ". 제시 단가로 수락하고 단가 항목을 닫습니다.") });
       log.push({ who: "s", tag: "agree", text: bi("Accepted at " + krw(agreedPrice) + " per unit on " + q + " pcs.", krw(agreedPrice) + " / 개, " + q + "개로 수락합니다.") });
       agreed.push({ k: bi("Unit price", "단가"), v: bi(krw(agreedPrice) + " per unit", krw(agreedPrice) + " / 개") });
     } else if (price >= floor * 0.92) {
-      log.push({ who: "b", text: bi("Target " + p + " is " + gap + "% under the floor " + fl + ".", "희망 " + p + "은 하한 " + fl + "보다 " + gap + "% 낮습니다.") });
+      log.push({ who: "b", text: bi("Target " + p + " is " + gapList + "% under the quote " + li + ". Does another tier reach it?", "희망 " + p + "은 제시 단가 " + li + "보다 " + gapList + "% 낮습니다. 다른 구간이면 가능합니까?") });
       log.push({
-        who: "s", tag: "adjust", text: bi("Material is 61% of the price. We can hold " + fl + " if the drawing allows a 0.2 mm tolerance relaxation on two features.",
-                                          "원가의 61%가 소재입니다. 도면 두 곳의 공차를 0.2mm 완화하면 " + fl + "을 유지할 수 있습니다.")
+        who: "s", tag: "adjust", text: (nextList
+          ? bi("Not at this quantity; at " + nextQty + " pcs the quote is " + krw(nextList) + ". Material is 61% of the price — a 0.2 mm tolerance relaxation on two features would lower it, but " + p + " is under our internal minimum. That is a design decision for the principal and the drawing owner, not the desk.",
+               "이 수량에서는 불가하며, " + nextQty + "개 구간이면 " + krw(nextList) + "까지 제시 가능합니다. 원가의 61%가 소재입니다. 도면 두 곳의 공차를 0.2mm 완화하면 낮출 여지가 있지만 " + p + "은 내부 최저 기준 미달 — 설계 판단이라 대표와 도면 소유자 승인 항목입니다.")
+          : bi("The quote at this quantity is " + li + ". Material is 61% of the price — a 0.2 mm tolerance relaxation on two features would lower it, but " + p + " is under our internal minimum. That is a design decision for the principal and the drawing owner, not the desk.",
+               "이 구간 제시 단가는 " + li + "입니다. 원가의 61%가 소재입니다. 도면 두 곳의 공차를 0.2mm 완화하면 낮출 여지가 있지만 " + p + "은 내부 최저 기준 미달 — 설계 판단이라 대표와 도면 소유자 승인 항목입니다."))
       });
       held.push({
-        k: bi("Unit price", "단가"), v: bi("asked " + p + " — floor " + fl + " held", "희망 " + p + " — 하한 " + fl + " 유지"),
-        why: bi("Tolerance relaxation on two features is a design decision — principal and drawing owner sign it.", "두 곳 공차 완화는 설계 판단 — 대표와 도면 소유자가 승인.")
+        k: bi("Unit price", "단가"),
+        v: bi("asked " + p + " — quote " + li + (nextList ? " / " + nextQty + " pcs " + krw(nextList) : ""),
+              "희망 " + p + " — 제시 단가 " + li + (nextList ? " / " + nextQty + "개 " + krw(nextList) : "")),
+        why: bi("Under the internal minimum. The 0.2 mm relaxation on two features is a design decision — principal and drawing owner sign it.",
+                "내부 최저 기준 미달. 두 곳 공차 0.2mm 완화는 설계 판단 — 대표와 도면 소유자가 승인.")
       });
     } else {
-      log.push({ who: "b", text: bi("Target " + p + " is " + gap + "% under the floor.", "희망 " + p + "은 하한보다 " + gap + "% 낮습니다.") });
+      log.push({ who: "b", text: bi("Target " + p + " is " + gapList + "% under the quote " + li + ".", "희망 " + p + "은 제시 단가 " + li + "보다 " + gapList + "% 낮습니다.") });
       log.push({
-        who: "s", tag: "refuse", text: bi("Refused. At " + q + " pcs the floor is " + fl + "; below that the part is quoted under cost. No counter at " + p + ".",
-                                          "거절합니다. " + q + "개 구간 하한은 " + fl + "이며, 그 아래는 원가 이하입니다. " + p + "에 대한 역제안은 없습니다.")
+        who: "s", tag: "refuse", text: nextList
+          ? bi("Refused. At " + q + " pcs the quote is " + li + " (tooling and set-up included); " + p + " is under cost. From " + nextQty + " pcs we can quote " + krw(nextList) + ". No counter at " + p + ".",
+               "거절합니다. " + q + "개 구간 제시 단가는 " + li + "(공구·셋업 포함)이며 " + p + "은 원가 이하입니다. " + nextQty + "개부터 " + krw(nextList) + "까지 제시 가능합니다. " + p + "에 대한 역제안은 없습니다.")
+          : bi("Refused. The quote at this quantity is " + li + "; " + p + " is under cost. No counter at " + p + ".",
+               "거절합니다. 이 구간 제시 단가는 " + li + "이며 " + p + "은 원가 이하입니다. " + p + "에 대한 역제안은 없습니다.")
       });
       held.push({
         k: bi("Unit price", "단가"), v: bi("asked " + p + " — refused", "희망 " + p + " — 거절"),
-        why: bi("Under the floor at every quantity. Volume or tolerance is the only route.", "모든 수량에서 하한 미달. 수량 또는 공차가 유일한 경로.")
+        why: bi("Under every tier's quote. Volume or tolerance is the only route.", "모든 구간 제시 단가 미달. 수량 또는 공차가 유일한 경로.")
       });
     }
 
+    /* lead time — split shipment is the buyer's PPR condition (Defect 2) */
     if (lead <= 4) {
-      log.push({ who: "b", text: bi("4 weeks from PO.", "PO 후 4주.") });
+      log.push({ who: "b", text: bi("4 weeks from PO, " + (fullReq ? "the full quantity in one delivery." : "a split is acceptable."),
+                                     "PO 후 4주, " + (fullReq ? "전량 일괄." : "분할 가능.")) });
       log.push({
-        who: "s", tag: "hold", text: bi("Material alone is 4 weeks on the standard route. 4 weeks works only with expedited material, " + krw(180000) + " per batch extra.",
-                                         "표준 경로에서 소재만 4주입니다. 4주는 소재 특급일 때만 가능하며, 배치당 " + krw(180000) + " 추가입니다.")
+        who: "s", tag: "hold", text: fullReq
+          ? bi("Material alone is 4 weeks on the standard route, so 4 weeks covers only 60% with expedited material — " + krw(180000) + " per batch extra — and the balance lands at week 6. Full delivery by week 4 is not a schedule we run.",
+               "표준 경로에서 소재만 4주입니다. 4주에는 특급 소재(배치당 " + krw(180000) + " 추가)로 1차 60%까지이고 나머지는 6주차입니다. 4주 전량 납기는 돌릴 수 있는 일정이 없습니다.")
+          : bi("Material alone is 4 weeks. With expedited material — " + krw(180000) + " per batch extra — 60% lands at week 4 and 40% at week 6; the premium is the principal's call.",
+               "소재만 4주입니다. 특급 소재(배치당 " + krw(180000) + " 추가)면 1차 60% 4주차, 2차 40% 6주차가 가능하며 할증은 대표 판단입니다.")
       });
       held.push({
-        k: bi("Lead time", "납기"), v: bi("4 weeks — expedited material", "4주 — 소재 특급"),
-        why: bi(krw(180000) + " per batch extra; principal decides on the premium.", "배치당 " + krw(180000) + " 추가. 할증은 대표 판단.")
+        k: bi("Lead time", "납기"),
+        v: fullReq ? bi("4 weeks — full delivery, not feasible", "4주 — 전량 필수, 불가")
+                   : bi("4 weeks — 60% week 4, 40% week 6 with expedited material", "4주 — 특급 소재로 1차 60% 4주차, 2차 40% 6주차"),
+        why: bi(krw(180000) + " per batch extra; the premium and the line reservation are the principal's call.", "배치당 " + krw(180000) + " 추가. 할증과 라인 확보는 대표 판단.")
       });
     } else if (lead <= 6) {
-      log.push({ who: "s", tag: "agree", text: bi("6 weeks is our standard route: material 4 weeks, machining 2.", "6주는 표준 경로입니다: 소재 4주, 가공 2주.") });
-      agreed.push({ k: bi("Lead time", "납기"), v: bi("6 weeks — material 4, machining 2", "6주 — 소재 4, 가공 2") });
+      if (fullReq) {
+        log.push({ who: "b", text: bi("6 weeks, full quantity in one delivery — no split accepted.", "6주, 전량 납기 — 분할 선적 불가.") });
+        log.push({
+          who: "s", tag: "hold", text: bi("Material 4 weeks plus machining 2 means week 6 carries about 60% of the lot, with the rest at week 8. Full delivery by week 6 needs the machining line reserved ahead — that is outside the AIs' authority, so it goes to the principal.",
+                                          "소재 4주 + 가공 2주라 6주차에는 60% 정도까지이고 나머지는 8주차입니다. 6주 전량은 가공 라인을 미리 잡아야 해서 두 AI의 권한 밖 — 대표 승인·납기 재조율로 올립니다.")
+        });
+        held.push({
+          k: bi("Lead time", "납기"), v: bi("6 weeks — full delivery required, not feasible", "6주 — 전량 필수, 불가"),
+          why: bi("Week 6 carries 60%; the balance is week 8. Principal: reserve line capacity, or the buyer takes the split.", "6주차 60%, 나머지 8주차. 대표 판단: 라인 확보 또는 바이어가 분할 수용.")
+        });
+      } else {
+        log.push({ who: "s", tag: "agree", text: bi("6 weeks: 60% at week 6 after material and first machining, 40% at week 8 — one PO, two shipments.", "6주: 소재·1차 가공 후 1차 60% 6주차, 2차 40% 8주차 — PO 하나, 출하 두 번.") });
+        log.push({ who: "b", tag: "agree", text: bi("Split shipment accepted.", "분할 선적 수락.") });
+        agreed.push({ k: bi("Lead time", "납기"), v: bi("6 weeks — 60% week 6, 40% week 8", "6주 — 1차 60% 6주차, 2차 40% 8주차") });
+      }
     } else {
-      log.push({ who: "s", tag: "agree", text: bi("10 weeks allows the four-batch release pattern.", "10주면 4회 분할 출하 일정이 가능합니다.") });
-      agreed.push({ k: bi("Lead time", "납기"), v: bi("10 weeks — four batches", "10주 — 4회 분할") });
+      if (fullReq) {
+        log.push({ who: "s", tag: "agree", text: bi("10 weeks covers the full quantity in one release — the four-batch pattern is not needed.", "10주면 전량 일괄 출하가 가능합니다. 4회 분할은 필요 없습니다.") });
+        agreed.push({ k: bi("Lead time", "납기"), v: bi("10 weeks — full quantity, one release", "10주 — 전량 일괄") });
+      } else {
+        log.push({ who: "s", tag: "agree", text: bi("10 weeks allows the four-batch release pattern.", "10주면 4회 분할 출하 일정이 가능합니다.") });
+        agreed.push({ k: bi("Lead time", "납기"), v: bi("10 weeks — four batches", "10주 — 4회 분할") });
+      }
     }
 
     if (tier === "low") {
@@ -442,9 +512,19 @@
           { v: "4", label: bi("4 weeks", "4주") },
           { v: "6", label: bi("6 weeks", "6주") },
           { v: "8", label: bi("8 weeks", "8주") }
-        ] }
+        ] },
+        {
+          key: "ship", type: "seg",
+          label: bi("Buyer PPR · delivery condition", "바이어 PPR · 납기 조건"),
+          hint: bi("Decides the 6-week case: a split can be agreed; full delivery cannot and is held for the principal.",
+                   "6주 이하에서 갈립니다 — 분할이면 합의, 전량 필수면 생산이 불가해 대표 보류로 올라갑니다."),
+          options: [
+            { v: "split", label: bi("Split shipment allowed", "분할 선적 허용") },
+            { v: "full", label: bi("Full delivery by deadline", "전량 납기 필수") }
+          ]
+        }
       ],
-      initial: { qty: "5000", price: "260", lead: "6" },
+      initial: { qty: "5000", price: "260", lead: "6", ship: "split" },
       run: runKB
     },
     {
@@ -496,9 +576,19 @@
           { v: "4", label: bi("4 weeks", "4주") },
           { v: "6", label: bi("6 weeks", "6주") },
           { v: "10", label: bi("10 weeks", "10주") }
-        ] }
+        ] },
+        {
+          key: "ship", type: "seg",
+          label: bi("Buyer PPR · delivery condition", "바이어 PPR · 납기 조건"),
+          hint: bi("Decides the short deadlines: a split can be agreed; full delivery inside 6 weeks is held for the principal.",
+                   "짧은 납기에서 갈립니다 — 분할이면 합의, 6주 내 전량은 대표 보류로 올라갑니다."),
+          options: [
+            { v: "split", label: bi("Split shipment allowed", "분할 선적 허용") },
+            { v: "full", label: bi("Full delivery by deadline", "전량 납기 필수") }
+          ]
+        }
       ],
-      initial: { qty: "2000", price: "7600", lead: "6" },
+      initial: { qty: "2000", price: "7600", lead: "6", ship: "split" },
       run: runSEMI
     }
   ];
@@ -513,7 +603,11 @@
   var started = false;
 
   function selOf(c) {
-    if (!stateByCase[c.id]) stateByCase[c.id] = { qty: c.initial.qty, price: c.initial.price, lead: c.initial.lead, pax: c.initial.pax, fee: c.initial.fee, slot: c.initial.slot };
+    if (!stateByCase[c.id]) {
+      var st = {};
+      Object.keys(c.initial).forEach(function (k) { st[k] = c.initial[k]; });
+      stateByCase[c.id] = st;
+    }
     return stateByCase[c.id];
   }
 
@@ -571,8 +665,44 @@
   function renderControls(c, sel) {
     controlsEl.innerHTML = "";
     c.controls.forEach(function (ctl) {
-      var wrap = el("div", "pn-ctl");
+      var seg = ctl.type === "seg";
+      var wrap = el("div", "pn-ctl" + (seg ? " pn-ctl--seg" : ""));
       var id = "pn_" + c.id + "_" + ctl.key;
+
+      if (seg) {
+        /* two-way PPR switch: radios styled as a segmented control */
+        var cap = el("span", "pn-ctl-lab", L(ctl.label));
+        cap.id = id + "_lab";
+        var grp = el("div", "pn-seg");
+        grp.setAttribute("role", "radiogroup");
+        grp.setAttribute("aria-labelledby", cap.id);
+        ctl.options.forEach(function (o) {
+          var bid = id + "_" + o.v;
+          var input = document.createElement("input");
+          input.type = "radio";
+          input.name = id;
+          input.id = bid;
+          input.value = o.v;
+          input.checked = String(sel[ctl.key]) === String(o.v);
+          var lb = document.createElement("label");
+          lb.setAttribute("for", bid);
+          lb.textContent = L(o.label);
+          input.addEventListener("change", function () {
+            if (!input.checked) return;
+            sel[ctl.key] = o.v;
+            animateNext = !reduceMotion;
+            paint();
+          });
+          grp.appendChild(input);
+          grp.appendChild(lb);
+        });
+        wrap.appendChild(cap);
+        wrap.appendChild(grp);
+        if (ctl.hint) wrap.appendChild(el("p", "pn-ctl-hint", L(ctl.hint)));
+        controlsEl.appendChild(wrap);
+        return;
+      }
+
       var lab = el("label", null, L(ctl.label));
       lab.setAttribute("for", id);
       var s = document.createElement("select");
