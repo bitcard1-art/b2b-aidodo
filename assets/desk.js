@@ -14,7 +14,10 @@
     if (s.indexOf("en") === 0) return "en";
     return "ko";
   }
-  var lang = normLang(localStorage.getItem(LANG_KEY) || document.documentElement.getAttribute("lang"));
+  function queryLang() {
+    try { return normLang(new URLSearchParams(location.search).get("lang")); } catch (e) { return ""; }
+  }
+  var lang = queryLang() || normLang(localStorage.getItem(LANG_KEY) || document.documentElement.getAttribute("lang"));
 
   var T = {
     ko: {
@@ -232,13 +235,13 @@
     var st = data.stats || {};
     var rows = (data.offers || []).map(function (o) {
       var tiers = o.fobUsd ? Object.keys(o.fobUsd).map(function (q) { return Number(q).toLocaleString() + " → " + money(o.fobUsd[q]); }).join(" · ") : "—";
-      return "<tr><td class=\"sku\">" + esc(o.sku || "—") + (o.demo ? ' <span class="demo">DEMO</span>' : "") + "</td>" +
-        "<td>" + esc(o.title || "") + (o.titleEn ? '<div class="tier">' + esc(o.titleEn) + "</div>" : "") + "</td>" +
-        '<td class="num">' + esc(o.moq == null ? "—" : Number(o.moq).toLocaleString()) + "</td>" +
-        '<td class="tier">' + esc(tiers) + "</td>" +
-        '<td class="num"><span class="floor">' + esc(money(o.floorUsd)) + '</span> <span class="private-tag">' + esc(lang === "en" ? "PRIVATE" : "내부") + "</span></td>" +
-        '<td class="num">' + esc(o.leadTimeDays == null ? "—" : o.leadTimeDays + "d") + "</td>" +
-        '<td class="tier">' + esc(o.note || "") + "</td></tr>";
+      return '<tr><td class="sku" data-l="' + esc(t("thSku")) + '">' + esc(o.sku || "—") + (o.demo ? ' <span class="demo">DEMO</span>' : "") + "</td>" +
+        '<td data-l="' + esc(t("thItem")) + '">' + esc(o.title || "") + (o.titleEn ? '<div class="tier">' + esc(o.titleEn) + "</div>" : "") + "</td>" +
+        '<td class="num" data-l="' + esc(t("thMoq")) + '">' + esc(o.moq == null ? "—" : Number(o.moq).toLocaleString()) + "</td>" +
+        '<td class="tier" data-l="' + esc(t("thFob")) + '">' + esc(tiers) + "</td>" +
+        '<td class="num" data-l="' + esc(t("thFloor")) + '"><span class="floor">' + esc(money(o.floorUsd)) + '</span> <span class="private-tag">' + esc(lang === "en" ? "PRIVATE" : "내부") + "</span></td>" +
+        '<td class="num" data-l="' + esc(t("thLead")) + '">' + esc(o.leadTimeDays == null ? "—" : o.leadTimeDays + "d") + "</td>" +
+        '<td class="tier" data-l="' + esc(t("thNote")) + '">' + esc(o.note || "") + "</td></tr>";
     }).join("");
 
     var rfqRows = (data.rfqs || []).map(function (r) {
@@ -277,12 +280,12 @@
 
     var offers = (data.publicOffers || []).map(function (o) {
       var tiers = (o.priceTiers || []).map(function (x) { return Number(x.qty).toLocaleString() + " → " + money(x.priceUsd); }).join(" · ");
-      return "<tr><td class=\"sku\">" + esc(o.sku || "—") + (o.demo ? ' <span class="demo">DEMO</span>' : "") + "</td>" +
-        "<td>" + esc(o.title || "") + (o.titleEn ? '<div class="tier">' + esc(o.titleEn) + "</div>" : "") + "</td>" +
-        '<td class="num">' + esc(o.moq == null ? "—" : Number(o.moq).toLocaleString()) + "</td>" +
-        '<td class="num"><b>' + esc(money(o.priceFromUsd)) + "</b></td>" +
-        '<td class="tier">' + esc(tiers || "—") + "</td>" +
-        '<td class="num">' + esc(o.leadTimeDays == null ? "—" : o.leadTimeDays + "d") + "</td></tr>";
+      return '<tr><td class="sku" data-l="' + esc(t("thSku")) + '">' + esc(o.sku || "—") + (o.demo ? ' <span class="demo">DEMO</span>' : "") + "</td>" +
+        '<td data-l="' + esc(t("thItem")) + '">' + esc(o.title || "") + (o.titleEn ? '<div class="tier">' + esc(o.titleEn) + "</div>" : "") + "</td>" +
+        '<td class="num" data-l="' + esc(t("thMoq")) + '">' + esc(o.moq == null ? "—" : Number(o.moq).toLocaleString()) + "</td>" +
+        '<td class="num" data-l="' + esc(t("thFrom")) + '"><b>' + esc(money(o.priceFromUsd)) + "</b></td>" +
+        '<td class="tier" data-l="' + esc(t("thTiers")) + '">' + esc(tiers || "—") + "</td>" +
+        '<td class="num" data-l="' + esc(t("thLead")) + '">' + esc(o.leadTimeDays == null ? "—" : o.leadTimeDays + "d") + "</td></tr>";
     }).join("");
 
     return hero(data) +
