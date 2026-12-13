@@ -235,13 +235,16 @@
     var st = data.stats || {};
     var rows = (data.offers || []).map(function (o) {
       var tiers = o.fobUsd ? Object.keys(o.fobUsd).map(function (q) { return Number(q).toLocaleString() + " → " + money(o.fobUsd[q]); }).join(" · ") : "—";
-      return '<tr><td class="sku" data-l="' + esc(t("thSku")) + '">' + esc(o.sku || "—") + (o.demo ? ' <span class="demo">DEMO</span>' : "") + "</td>" +
-        '<td data-l="' + esc(t("thItem")) + '">' + esc(o.title || "") + (o.titleEn ? '<div class="tier">' + esc(o.titleEn) + "</div>" : "") + "</td>" +
-        '<td class="num" data-l="' + esc(t("thMoq")) + '">' + esc(o.moq == null ? "—" : Number(o.moq).toLocaleString()) + "</td>" +
-        '<td class="tier" data-l="' + esc(t("thFob")) + '">' + esc(tiers) + "</td>" +
-        '<td class="num" data-l="' + esc(t("thFloor")) + '"><span class="floor">' + esc(money(o.floorUsd)) + '</span> <span class="private-tag">' + esc(lang === "en" ? "PRIVATE" : "내부") + "</span></td>" +
-        '<td class="num" data-l="' + esc(t("thLead")) + '">' + esc(o.leadTimeDays == null ? "—" : o.leadTimeDays + "d") + "</td>" +
-        '<td class="tier" data-l="' + esc(t("thNote")) + '">' + esc(o.note || "") + "</td></tr>";
+      const cell = (cls, label, inner) => '<td' + (cls ? ' class="' + cls + '"' : "") + ' data-l="' + esc(label) + '"><div class="cv">' + inner + "</div></td>";
+      return "<tr>" +
+        cell("sku", t("thSku"), esc(o.sku || "—") + (o.demo ? ' <span class="demo">DEMO</span>' : "")) +
+        cell("", t("thItem"), esc(o.title || "") + (o.titleEn ? '<div class="tier">' + esc(o.titleEn) + "</div>" : "")) +
+        cell("num", t("thMoq"), esc(o.moq == null ? "—" : Number(o.moq).toLocaleString())) +
+        cell("tier", t("thFob"), esc(tiers)) +
+        cell("num", t("thFloor"), '<span class="floor">' + esc(money(o.floorUsd)) + '</span> <span class="private-tag">' + esc(lang === "en" ? "PRIVATE" : "내부") + "</span>") +
+        cell("num", t("thLead"), esc(o.leadTimeDays == null ? "—" : o.leadTimeDays + "d")) +
+        cell("tier", t("thNote"), esc(o.note || "")) +
+        "</tr>";
     }).join("");
 
     var rfqRows = (data.rfqs || []).map(function (r) {
@@ -280,12 +283,15 @@
 
     var offers = (data.publicOffers || []).map(function (o) {
       var tiers = (o.priceTiers || []).map(function (x) { return Number(x.qty).toLocaleString() + " → " + money(x.priceUsd); }).join(" · ");
-      return '<tr><td class="sku" data-l="' + esc(t("thSku")) + '">' + esc(o.sku || "—") + (o.demo ? ' <span class="demo">DEMO</span>' : "") + "</td>" +
-        '<td data-l="' + esc(t("thItem")) + '">' + esc(o.title || "") + (o.titleEn ? '<div class="tier">' + esc(o.titleEn) + "</div>" : "") + "</td>" +
-        '<td class="num" data-l="' + esc(t("thMoq")) + '">' + esc(o.moq == null ? "—" : Number(o.moq).toLocaleString()) + "</td>" +
-        '<td class="num" data-l="' + esc(t("thFrom")) + '"><b>' + esc(money(o.priceFromUsd)) + "</b></td>" +
-        '<td class="tier" data-l="' + esc(t("thTiers")) + '">' + esc(tiers || "—") + "</td>" +
-        '<td class="num" data-l="' + esc(t("thLead")) + '">' + esc(o.leadTimeDays == null ? "—" : o.leadTimeDays + "d") + "</td></tr>";
+      const cell = (cls, label, inner) => '<td' + (cls ? ' class="' + cls + '"' : "") + ' data-l="' + esc(label) + '"><div class="cv">' + inner + "</div></td>";
+      return "<tr>" +
+        cell("sku", t("thSku"), esc(o.sku || "—") + (o.demo ? ' <span class="demo">DEMO</span>' : "")) +
+        cell("", t("thItem"), esc(o.title || "") + (o.titleEn ? '<div class="tier">' + esc(o.titleEn) + "</div>" : "")) +
+        cell("num", t("thMoq"), esc(o.moq == null ? "—" : Number(o.moq).toLocaleString())) +
+        cell("num", t("thFrom"), "<b>" + esc(money(o.priceFromUsd)) + "</b>") +
+        cell("tier", t("thTiers"), esc(tiers || "—")) +
+        cell("num", t("thLead"), esc(o.leadTimeDays == null ? "—" : o.leadTimeDays + "d")) +
+        "</tr>";
     }).join("");
 
     return hero(data) +
