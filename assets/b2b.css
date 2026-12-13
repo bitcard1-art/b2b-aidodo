@@ -80,17 +80,19 @@
     .nav-account{padding:9px 10px;gap:0;}
     .nav-account .lbl{display:none;}
   }
-  .lang-switch{
-    display:inline-flex;align-items:center;gap:2px;padding:3px;flex:0 0 auto;
+  /* 언어 선택 — 지구본 + 현재 언어 코드 드롭다운 (전 화면 공통) */
+  .lang-dd{
+    position:relative;display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 7px 0 9px;
     border:1px solid var(--line);border-radius:999px;background:#fff;box-shadow:var(--shadow-sm);
+    color:var(--slate);flex:0 0 auto;cursor:pointer;
   }
-  .lang-btn{
-    appearance:none;border:0;background:transparent;cursor:pointer;font:inherit;
-    font-size:11px;font-weight:750;letter-spacing:.09em;line-height:1;color:var(--muted);
-    padding:6px 9px;border-radius:999px;transition:background .15s,color .15s;
-  }
-  .lang-btn:hover{color:var(--navy);background:var(--soft-2);}
-  .lang-btn[aria-pressed="true"]{background:var(--navy);color:#fff;}
+  .lang-dd:hover{border-color:var(--navy);color:var(--navy);}
+  .lang-dd:focus-within{outline:2px solid var(--accent,#1D4ED8);outline-offset:2px;}
+  .lang-dd-ic{width:14px;height:14px;flex:0 0 auto;}
+  .lang-dd-arrow{width:11px;height:11px;flex:0 0 auto;opacity:.55;}
+  .lang-dd-code{font-size:11px;font-weight:800;letter-spacing:.04em;line-height:1;}
+  .lang-dd-sel{position:absolute;inset:0;width:100%;height:100%;margin:0;border:0;padding:0;opacity:0;
+    -webkit-appearance:none;appearance:none;font-size:16px;cursor:pointer;background:#fff;}
 
   /* ---------- buttons ---------- */
   .btn{
@@ -453,8 +455,6 @@
     .brand{gap:7px;}
     .brand-mark{width:22px;height:22px;}
     .brand-name{font-size:12px;letter-spacing:.06em;}
-    .lang-switch{padding:2px;}
-    .lang-btn{font-size:10px;padding:5px 6px;letter-spacing:.04em;}
     .nav-account{padding:7px 8px;}
     .nav-account .nav-acc-ico{width:13px;height:13px;}
     .nav-cta .btn{padding:8px 10px;font-size:12px;border-radius:8px;}

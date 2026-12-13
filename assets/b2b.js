@@ -52,16 +52,16 @@
     document.documentElement.setAttribute("lang", lang);
     document.title = lang === "ko" && KO.metaTitle ? KO.metaTitle : enTitle;
     if (descEl) descEl.setAttribute("content", lang === "ko" && KO.metaDesc ? KO.metaDesc : enDesc);
-    Array.prototype.forEach.call(document.querySelectorAll(".lang-btn"), function (b) {
-      b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false");
-    });
+    var langSel = document.querySelector("[data-lang-select]");
+    if (langSel) langSel.value = lang;
+    var langCode = document.querySelector("[data-lang-code]");
+    if (langCode) langCode.textContent = lang.toUpperCase();
     try { localStorage.setItem("aidodo-b2b-lang", lang); } catch (e) {}
     if (result && !result.hidden && lastData) renderSummary(lastData);
   }
 
-  Array.prototype.forEach.call(document.querySelectorAll(".lang-btn"), function (b) {
-    b.addEventListener("click", function () { apply(b.getAttribute("data-lang")); });
-  });
+  var langSelect = document.querySelector("[data-lang-select]");
+  if (langSelect) langSelect.addEventListener("change", function () { apply(langSelect.value); });
 
   /* 언어 결정: ?lang= → #ko/#en → 저장된 선택 → 기본 한국어 (T08) */
   var stored = null;
