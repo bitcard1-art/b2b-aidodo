@@ -1505,6 +1505,10 @@
               : (stored === "en" ? "en" : "ko");
   if (stored === "en" && !qLang && !hashLang) initial = "en";
   apply(initial);
+  /* 같은 문서에서 #ko/#en 으로 들어오는 경우에도 언어를 맞춘다. */
+  window.addEventListener("hashchange", function () {
+    if (/^#(ko|en)$/.test(location.hash)) apply(location.hash.slice(1));
+  });
 
   /* ============================================================
      Inquiry form — prepares a structured summary for the desk.

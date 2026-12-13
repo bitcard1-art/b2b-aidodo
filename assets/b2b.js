@@ -73,6 +73,10 @@
               : hashLang ? hashLang
               : (stored === "en" ? "en" : "ko");
   apply(initial);
+  /* 같은 문서에서 #ko/#en 으로 들어오는 경우에도 언어를 맞춘다. */
+  window.addEventListener("hashchange", function () {
+    if (/^#(ko|en)$/.test(location.hash)) apply(location.hash.slice(1));
+  });
 
   /* ---------- inquiry form ---------- */
   var form = document.getElementById("rfqForm");
