@@ -141,6 +141,7 @@ footer.site .inner{max-width:1180px;margin:0 auto;display:flex;gap:12px;flex-wra
   td.num{text-align:left;white-space:normal}
   td.sku{white-space:normal}
   td.tier{font-size:11.8px}
+  td{overflow-wrap:anywhere;min-width:0}
 }
 
 /* 아주 좌은 화면 — 헤더의 계정/홈 버튼은 숨기고 역할 배지·언어만 남긴다(가로 넘침 방지) */
