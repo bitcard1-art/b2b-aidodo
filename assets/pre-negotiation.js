@@ -101,14 +101,14 @@
     } else if (price >= floor * 0.9) {
       log.push({
         who: "b", text: bi("Target " + p + " is " + gapList + "% under the quote " + li + ". Does another quantity tier reach it?",
-                           "희망 " + p + "은 제시 단가 " + li + "보다 " + gapList + "% 낮습니다. 다른 수량 구간이면 가능합니까?")
+                           "희망 " + p + "는 제시 단가 " + li + "보다 " + gapList + "% 낮습니다. 다른 수량 구간이면 가능합니까?")
       });
       log.push({
         who: "s", tag: "adjust", text: nextList
           ? bi("Not at this quantity. At " + nextQty + " pcs the quote is " + usd(nextList) + "; at " + q + " pcs, " + p + " is under our internal minimum for this tier — a quantity change or the principal's review is needed.",
-               "이 수량에서는 불가합니다. " + nextQty + "개 구간이면 " + usd(nextList) + "까지 제시 가능합니다. " + q + "개 구간에서 " + p + "은 내부 최저 기준 미달 — 수량 구간 변경 또는 대표 검토가 필요합니다.")
+               "이 수량에서는 불가합니다. " + nextQty + "개 구간이면 " + usd(nextList) + "까지 제시 가능합니다. " + q + "개 구간에서 " + p + "는 내부 최저 기준 미달 — 수량 구간 변경 또는 대표 검토가 필요합니다.")
           : bi("The quote at this quantity is " + li + ". " + p + " is under our internal minimum — a quantity change or the principal's review is needed.",
-               "이 구간 제시 단가는 " + li + "입니다. " + p + "은 내부 최저 기준 미달 — 수량 변경 또는 대표 검토가 필요합니다.")
+               "이 구간 제시 단가는 " + li + "입니다. " + p + "는 내부 최저 기준 미달 — 수량 변경 또는 대표 검토가 필요합니다.")
       });
       log.push({
         who: "b", tag: "hold", text: bi("Price goes to the principal; quantity stays as asked.",
@@ -123,11 +123,11 @@
       });
     } else {
       log.push({
-        who: "b", text: bi("Target " + p + " is " + gapList + "% under the quote " + li + ".", "희망 " + p + "은 제시 단가 " + li + "보다 " + gapList + "% 낮습니다.")
+        who: "b", text: bi("Target " + p + " is " + gapList + "% under the quote " + li + ".", "희망 " + p + "는 제시 단가 " + li + "보다 " + gapList + "% 낮습니다.")
       });
       log.push({
         who: "s", tag: "refuse", text: bi("Refused. No tier reaches " + p + "; the lowest quote is $2.72 at 20,000 pcs. We do not invent a price to keep the file open.",
-                                          "거절합니다. 어느 구간에서도 " + p + "은 불가하며, 최저 제시 단가는 20,000개 구간 $2.72입니다. 건을 살리려고 없는 단가를 만들지 않습니다.")
+                                          "거절합니다. 어느 구간에서도 " + p + "는 불가하며, 최저 제시 단가는 20,000개 구간 $2.72입니다. 건을 살리려고 없는 단가를 만들지 않습니다.")
       });
       held.push({
         k: bi("Unit price", "단가"), v: bi("asked " + p + " — refused", "희망 " + p + " — 거절"),
@@ -396,7 +396,7 @@
                 "내부 최저 기준 미달. 두 곳 공차 0.2mm 완화는 설계 판단 — 대표와 도면 소유자가 승인.")
       });
     } else {
-      log.push({ who: "b", text: bi("Target " + p + " is " + gapList + "% under the quote " + li + ".", "희망 " + p + "은 제시 단가 " + li + "보다 " + gapList + "% 낮습니다.") });
+      log.push({ who: "b", text: bi("Target " + p + " is " + gapList + "% under the quote " + li + ".", "희망 " + p + "는 제시 단가 " + li + "보다 " + gapList + "% 낮습니다.") });
       log.push({
         who: "s", tag: "refuse", text: nextList
           ? bi("Refused. At " + q + " pcs the quote is " + li + " (tooling and set-up included); " + p + " is under cost. From " + nextQty + " pcs we can quote " + krw(nextList) + ". No counter at " + p + ".",
