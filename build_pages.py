@@ -161,10 +161,10 @@ COMMON = {
     # footer cross-link to the cloud AX SaaS product (cloud.aidodo.kr)
     "footCloudLead": ("<b>Running this desk is one thing; installing the same engine in your own company is another.</b> "
                       "A company adopting cloud AX SaaS — the same three layers, its own tenant and permissions — gets it as "
-                      "<b>KR AX Cloud</b>, on the same KRSYS infrastructure.",
+                      "<b>AX Cloud</b>, on the same KRSYS infrastructure.",
                       "<b>이 데스크를 쓰는 일과, 같은 엔진을 자기 회사에 설치하는 일은 다릅니다.</b> 같은 3계층을 자기 테넌트와 "
-                      "권한으로 들이는 클라우드 AX SaaS가 <b>KR AX Cloud</b>이며, 케이알시스의 같은 인프라 위에서 제공됩니다."),
-    "footCloudCta": ("KR AX Cloud · cloud.aidodo.kr ↗", "KR AX Cloud · cloud.aidodo.kr ↗"),
+                      "권한으로 들이는 클라우드 AX SaaS가 <b>AX Cloud</b>이며, 케이알시스의 같은 인프라 위에서 제공됩니다."),
+    "footCloudCta": ("AX Cloud · cloud.aidodo.kr ↗", "AX Cloud · cloud.aidodo.kr ↗"),
     # coverage line under every hero — Korea first, every market open for inquiry
     "covLine": ("Korea is the first partner network in operation — inquiries from any country are received, screened and "
                 "matched in English and Korean, 24 hours a day.",
@@ -220,10 +220,10 @@ PARTNER = {
     # cross-link: the same engine installed inside the customer's own company
     "mkCloud": ("And if you would rather run the same engine inside your own company — inquiries, quotes and settlements "
                 "working on your own rules, in your own tenant — that product is "
-                "<a href=\"https://cloud.aidodo.kr/\" target=\"_blank\" rel=\"noopener\">KR AX Cloud · cloud.aidodo.kr ↗</a>. "
+                "<a href=\"https://cloud.aidodo.kr/\" target=\"_blank\" rel=\"noopener\">AX Cloud · cloud.aidodo.kr ↗</a>. "
                 "This desk handles the overseas side; the cloud SaaS installs the same three layers behind your own walls.",
                 "같은 엔진을 자기 회사 안에서 돌리고 싶다면 — 문의·견적·정산이 자기 규정대로, 자기 테넌트에서 — 그 상품이 "
-                "<a href=\"https://cloud.aidodo.kr/\" target=\"_blank\" rel=\"noopener\">KR AX Cloud · cloud.aidodo.kr ↗</a>입니다. "
+                "<a href=\"https://cloud.aidodo.kr/\" target=\"_blank\" rel=\"noopener\">AX Cloud · cloud.aidodo.kr ↗</a>입니다. "
                 "해외 영업은 이 데스크가, 같은 3계층의 사내 설치는 클라우드 SaaS가 맞습니다."),
 }
 
@@ -813,7 +813,7 @@ ECO_SITES = [
      ("Cross-border B2B sourcing desk across seven verticals",
       "7대 업종 크로스보더 B2B 소싱·무역 중개 데스크")),
     ("cloud", "ecoCloud", "https://cloud.aidodo.kr/", "cloud.aidodo.kr",
-     ("KR AX Cloud", "KR AX Cloud"),
+     ("AX Cloud", "AX Cloud"),
      ("The same engine inside your company — enterprise AI SaaS work infrastructure",
       "같은 엔진을 우리 회사에 — 기업용 AI SaaS 업무 인프라")),
     ("bpo", "ecoBpo", "https://bpo.aidodo.kr/", "bpo.aidodo.kr",
