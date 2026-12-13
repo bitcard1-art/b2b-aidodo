@@ -132,7 +132,8 @@ footer.site .inner{max-width:1180px;margin:0 auto;display:flex;gap:12px;flex-wra
 /* 아주 좁은 화면 — 표를 카드처럼 쌓는다(가로 스크롤 없이 SKU·MOQ·하한가를 읽게) */
 @media (max-width:640px){
   .tbl-wrap{overflow-x:visible}
-  table,tbody,tr,td{display:block;width:100%}
+  table,tbody,td{display:block;width:100%}
+  tr{display:block;width:auto}
   thead{display:none}
   tr{border:1px solid var(--line);border-radius:11px;margin:10px 12px;padding:4px 2px;background:#fff}
   tbody tr:last-child{margin-bottom:12px}
