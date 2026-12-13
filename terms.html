@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-lang="en">
+<html lang="ko" data-lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -158,7 +158,7 @@ html[data-lang="ko"] [data-la="ko"],html[data-lang="en"] [data-la="en"]{display:
 (function(){
   var q=new URLSearchParams(location.search).get('lang');
   var saved=null;try{saved=localStorage.getItem('aidodo-legal-lang');}catch(e){}
-  var start=(q==='en'||q==='ko')?q:((saved==='en'||saved==='ko')?saved:'en');
+  var start=(q==='en'||q==='ko')?q:((saved==='en'||saved==='ko')?saved:'ko');
   function apply(l){
     document.documentElement.setAttribute('data-lang',l);
     document.documentElement.setAttribute('lang',l);

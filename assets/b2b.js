@@ -7,7 +7,7 @@
   var KO = window.B2B_KO || {};
   var META = window.B2B_META || {};
   var INDUSTRY = META.industry || { en: "", ko: "" };
-  var MAIL = META.mail || "bitcard1@gmail.com";
+  var MAIL = META.mail || "ydlee@krsys.net";
 
   var EN = {};
   var ATTR = {};
@@ -22,11 +22,12 @@
     ATTR[el.getAttribute("data-i18n-ph")] = el.getAttribute("placeholder") || "";
   });
 
-  var enTitle = document.title;
+  var rootEl = document.documentElement;
+  var enTitle = rootEl.getAttribute("data-title-en") || document.title;
   var descEl = document.querySelector('meta[name="description"]');
-  var enDesc = descEl ? descEl.getAttribute("content") : "";
+  var enDesc = rootEl.getAttribute("data-desc-en") || (descEl ? descEl.getAttribute("content") : "");
 
-  var current = "en";
+  var current = "ko";
   /* 접수 API: 기본값은 Render 에 배포된 b2b-aidodo-api. 페이지에서 window.B2B_ENDPOINT 를
      먼저 선언하면 그 값이 우선한다(스테이징 등). */
   var ENDPOINT = window.B2B_ENDPOINT || "https://api.aidodo.kr/api/rfq";
@@ -62,10 +63,16 @@
     b.addEventListener("click", function () { apply(b.getAttribute("data-lang")); });
   });
 
+  /* 언어 결정: ?lang= → #ko/#en → 저장된 선택 → 기본 한국어 (T08) */
   var stored = null;
   try { stored = localStorage.getItem("aidodo-b2b-lang"); } catch (e) {}
-  if (location.hash === "#ko") apply("ko");
-  else if (stored === "ko") apply("ko");
+  var qLang = "";
+  try { qLang = String(new URLSearchParams(location.search).get("lang") || "").toLowerCase(); } catch (e) {}
+  var hashLang = /^#(ko|en)$/.test(location.hash) ? location.hash.slice(1) : "";
+  var initial = (qLang === "ko" || qLang === "en") ? qLang
+              : hashLang ? hashLang
+              : (stored === "en" ? "en" : "ko");
+  apply(initial);
 
   /* ---------- inquiry form ---------- */
   var form = document.getElementById("rfqForm");
@@ -92,7 +99,7 @@
       name: document.getElementById("f_name").value.trim(),
       email: document.getElementById("f_email").value.trim(),
       market: document.getElementById("f_market").value.trim(),
-      category: catSel ? catSel.options[catSel.selectedIndex].text : "",
+      category: catSel && catSel.value ? catSel.options[catSel.selectedIndex].text : "",
       quantity: document.getElementById("f_qty").value.trim(),
       message: document.getElementById("f_message").value.trim(),
       vertical: INDUSTRY.en || "",
@@ -144,22 +151,26 @@
       var bad = [];
       if (!d.company) bad.push("f_company");
       if (!d.email || !emailOk) bad.push("f_email");
+      var consentEl = document.getElementById("f_consent");
+      if (consentEl && !consentEl.checked) bad.push("f_consent");
 
       if (bad.length) {
         bad.forEach(function (id) {
           var el = document.getElementById(id);
           if (el) el.setAttribute("aria-invalid", "true");
         });
-        errEl.textContent = !d.email || !emailOk
-          ? t("errEmail", "Please check the email address.")
-          : t("errRequired", "Company and email are required.");
+        errEl.textContent = (consentEl && !consentEl.checked)
+          ? t("consentErr", "Please agree to the collection and use of your personal information.")
+          : (!d.email || !emailOk
+              ? t("errEmail", "Please check the email address.")
+              : t("errRequired", "Company and email are required."));
         result.hidden = true;
         lastData = null;
         var first = document.getElementById(bad[0]);
         if (first) first.focus();
         return;
       }
-      ["f_company", "f_email"].forEach(function (id) {
+      ["f_company", "f_email", "f_consent"].forEach(function (id) {
         var el = document.getElementById(id);
         if (el) el.removeAttribute("aria-invalid");
       });
