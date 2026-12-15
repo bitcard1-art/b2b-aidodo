@@ -17,23 +17,26 @@ from vertical_content import VERTICALS, DOC_COLS
 
 ROOT = Path(__file__).resolve().parent
 SITE = "https://b2b.aidodo.kr"
-MAIL = "bitcard1@gmail.com"
-# 대표(허브·가이드) 명함: 코스메틱·헬스케어 겸용 판크 명함
-CARD = "https://panc.krsys.net/c/cmxgltk5t01c15t7gf46t05lr"
-# 업종 전용관별 판크 명함 (2026-12-11: 반도체·원료 전용 명함 신설)
-CARDS = {
+MAIL = "godori@aidodo.kr"
+# 2026-12-15: 운영 창구(모든 업종 전용관·허브·가이드) = 유진서 본부장(B2B 글로벌 소싱·무역 본부) 판크 명함.
+CARD = "https://panc.krsys.net/c/cmxof3c51009uds6z7w5ejdz4"
+# 업종 전용관별 '분야 전문 소싱 파트너' 명함 — 총괄 창구가 아니라 푸터 한 줄 링크로만 남긴다.
+SPECIAL_CARDS = {
     "cosmetics": "https://panc.krsys.net/c/cmxgltk5t01c15t7gf46t05lr",
-    "healthcare": "https://panc.krsys.net/c/cmxgltk5t01c15t7gf46t05lr",
     "semiconductor": "https://panc.krsys.net/c/cmxikjyhl001q7bppvawvxohd",
     "ingredients": "https://panc.krsys.net/c/cmxikqxxl002m7bpph264jhzh",
-    # manufacturing (06): 계정 명함 한도(5/5)를 이미 쓰고 있어 새 명함 없이 일반 B2B 소싱 파트너 명함을 쓴다.
-    # card_of()가 CARD로 떨어지고, panc_card()의 CARD_ROLE도 "B2B 소싱 파트너"로 떨어진다.
 }
+CARDS = {}
 
 
 def card_of(v):
-    """업종 전용관이 문의 창구로 쓰는 판크 명함 URL."""
-    return CARDS.get(v["slug"], CARD)
+    """업종 전용관이 문의 창구로 쓰는 판크 명함 URL — 모든 업종이 총괄 창구(유진서 본부장)로 간다."""
+    return CARD
+
+
+def special_card_of(v):
+    """그 업종의 '분야 전문 소싱 파트너' 명함 (없으면 총괄 창구)."""
+    return SPECIAL_CARDS.get(v["slug"], CARD)
 
 
 # 판크 명함 카드에 적는 업종별 직함 (명함 페이지의 제목과 같은 문구)
@@ -71,9 +74,9 @@ COMMON = {
     "navCta": ("Send an inquiry", "문의하기"),
     "navAccount": ("Account", "내 계정"),
     "crumbHome": ("B2B sourcing desk", "B2B 소싱 데스크"),
-    "trustOp": ("Operated by <b>Youngdo Lee</b> — Founder &amp; Chairman, KRSYS Inc.",
-                "<b>이영도</b> 운영 — 케이알시스 창업자 겸 의장"),
-    "trustArch": ("30+ years IT solution architect", "IT 솔루션 아키텍트 경력 30년 이상"),
+    "trustOp": ("Operated by <b>Jinseo Yoo</b> — Head of B2B Global Sourcing &amp; Trade (27 yrs), AIDODO",
+                "<b>유진서</b> 본부장 운영 — AIDODO B2B 글로벌 소싱·무역 본부 (27년 차)"),
+    "trustArch": ("27 years in B2B sourcing and cross-border trade", "B2B 글로벌 소싱·무역 27년 차"),
     "trustPat": ("Korean patent applications 10-2026-0142305 · 10-2026-0142332",
                  "국내 특허출원 10-2026-0142305 · 10-2026-0142332"),
     "trustKrsys": ("krsys.net ↗", "krsys.net ↗"),
@@ -81,7 +84,7 @@ COMMON = {
     "cL2": ("Email", "이메일"),
     "cL3": ("Reply", "회신"), "cL3v": ("Within 30 minutes, Korean business hours (KST)", "한국 영업시간(KST) 기준 30분 이내"),
     # PANC business-card preview (photo + name + industry title + live CTA)
-    "pcSub": ("Founder &amp; Chairman, KRSYS Inc.", "케이알시스 창업자·의장"),
+    "pcSub": ("Head of B2B Sourcing &amp; Trade, AIDODO", "AIDODO B2B 글로벌 소싱·무역 본부장 (27년 차)"),
     "pcCta": ("Live inquiry, 24 hours a day", "24시간 실시간 문의"),
     # hero third button — straight to that vertical's PANC card (24/7)
     "heroCta3": ("PANC AI 24/7 inquiry ↗", "판크 AI 24시간 문의 ↗"),
@@ -139,8 +142,8 @@ COMMON = {
     "footVert": ("Verticals", "업종별 전용관"),
     "footContact": ("Contact", "연락"),
     "footCard": ("B2B sourcing card ↗", "B2B 소싱 명함 ↗"),
-    "footLegal": ("<b>AIDODO Global Trade</b> is an independent sourcing desk operated by Youngdo Lee, Founder &amp; Chairman "
-                  "of KRSYS Inc. It is not a manufacturer, brand owner, importer of record or registration agent, and it issues "
+    "footLegal": ("<b>AIDODO Global Trade</b> is an independent sourcing desk run by the B2B Global Sourcing &amp; Trade "
+                  "division of KRSYS Inc. (AIDODO), headed by Jinseo Yoo. It is not a manufacturer, brand owner, importer of record or registration agent, and it issues "
                   "no certificate of any kind. Product safety, formula and GMP compliance remain with the manufacturer; "
                   "registration, import licensing, local labelling and customs clearance remain with the importer of record. "
                   "Korean patent applications 10-2026-0142305 and 10-2026-0142332 are filed and not yet granted. The desk operates "
@@ -149,7 +152,7 @@ COMMON = {
                   "page is an offer, a certificate, or a guarantee of registration, approval or customs clearance in any market. "
                   "Prices, quantities and lead times are provisional until a manufacturer confirms them in writing and they are "
                   "issued on a proforma invoice.",
-                  "<b>AIDODO Global Trade</b>는 케이알시스 창업자 겸 의장 이영도가 운영하는 독립 소싱 데스크입니다. 제조사, 브랜드 "
+                  "<b>AIDODO Global Trade</b>는 주식회사 케이알시스(KRSYS Inc.)의 B2B 글로벌 소싱·무역 본부가 운영하는 독립 소싱 데스크입니다. 제조사, 브랜드 "
                   "오너, 수입자(Importer of Record), 등록 대행사가 아니며 어떤 인증서도 발급하지 않습니다. 제품 안전성·배합·GMP "
                   "준수는 제조사 책임이고, 등록·수입 허가·현지 라벨·통관은 수입자 책임입니다. 국내 특허출원 "
                   "10-2026-0142305, 10-2026-0142332는 출원 상태로 아직 등록되지 않았습니다. 데스크는 한국 파트너망을 1차로 "
@@ -628,11 +631,11 @@ def panc_card(v, KO):
     """업종 전용관 문의 왼쪽에 놓는 판크 명함 카드(대표 사진 + 업종별 직함 + 실시간 문의)."""
     role_en, role_ko = CARD_ROLE.get(v["slug"], ("B2B Sourcing Partner", "B2B 소싱 파트너"))
     return f"""
-          <a class="panc-card" href="{card_of(v)}" target="_blank" rel="noopener" aria-label="이영도 Youngdo Lee — PANC B2B sourcing card">
+          <a class="panc-card" href="{card_of(v)}" target="_blank" rel="noopener" aria-label="유진서 Jinseo Yoo — PANC B2B sourcing card">
             <div class="panc-card-body">
-              <img class="panc-card-photo" src="../assets/lee-youngdo-panc.jpg" width="92" height="123" loading="lazy" decoding="async" alt="이영도 Youngdo Lee — PANC profile photo">
+              <img class="panc-card-photo" src="../assets/yujinseo-panc.jpg" width="92" height="123" loading="lazy" decoding="async" alt="유진서 Jinseo Yoo — PANC profile photo">
               <div class="panc-card-id">
-                <span class="panc-card-name">이영도<span>Youngdo Lee</span></span>
+                <span class="panc-card-name">유진서<span>Jinseo Yoo</span></span>
                 <span class="panc-card-rule" aria-hidden="true"></span>
                 <span class="panc-card-role" data-i18n="pcRole">{pair(KO, "pcRole", (role_en, role_ko))}</span>
                 <span class="panc-card-sub" data-i18n="pcSub">{pair(KO, "pcSub", COMMON["pcSub"])}</span>
@@ -859,8 +862,9 @@ FOOT_V = [("fv1", "화장품 · K-뷰티"), ("fv2", "반도체 · 부품"),
           ("fv7", "수출 인증 · 시험 · 규제")]
 
 
-def footer(KO, guide_page=False, card=None, eco=""):
+def footer(KO, guide_page=False, card=None, eco="", special=None, special_label="panc.krsys.net"):
     card = card or CARD
+    special = special or card
     guide_href = "./" if guide_page else "../guide/"
     for k, v in FOOT_V:
         KO[k] = v
@@ -911,7 +915,7 @@ def footer(KO, guide_page=False, card=None, eco=""):
     <div class="foot-bottom">
       <span>© <span id="yr">2026</span> AIDODO Global Trade · KRSYS Inc.</span>
       <span data-i18n="footLoc">{pair(KO, "footLoc", COMMON["footLoc"])}</span>
-      <a href="{card}" target="_blank" rel="noopener">panc.krsys.net</a>
+      <a href="{special}" target="_blank" rel="noopener">{special_label}</a>
     </div>
 
     <!-- 사업자 정보 · 이용약관 · 개인정보처리방침 (AIDODO 공통) -->
@@ -947,7 +951,10 @@ def build_page(v):
     KO = {}
     parts = [head(v, KO), header(KO), hero(v, KO), verify(v, KO), docs(v, KO), rates(v, KO), flow(v, KO),
              scope(v, KO), partner(v, KO), inquiry(v, KO), related(v, KO),
-             footer(KO, card=card_of(v), eco=ecosystem(KO, "b2b")),
+             footer(KO, card=card_of(v), eco=ecosystem(KO, "b2b"),
+                    special=special_card_of(v),
+                    special_label=("분야 전문 소싱 파트너 명함 · Specialist card ↗"
+                                   if v["slug"] in SPECIAL_CARDS else "panc.krsys.net")),
              js_block(v, KO)]
     return "".join(parts)
 

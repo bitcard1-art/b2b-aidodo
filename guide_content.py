@@ -48,11 +48,11 @@ GUIDE = {
             ("01 · Operator", "01 · 운영 주체",
              "An independent sourcing desk, not a trading house.",
              "무역상사가 아닌 독립 소싱 데스크.",
-             "The desk is operated by Youngdo Lee, founder and chairman of KRSYS Inc. It is not a manufacturer, a brand "
+             "The desk is run by the B2B Global Sourcing &amp; Trade division of KRSYS Inc. (AIDODO), headed by Jinseo Yoo. It is not a manufacturer, a brand "
              "owner, an importer of record or a registration agent, and it issues no certificate of any kind. Product "
              "safety, formula and GMP compliance stay with the manufacturer; registration, import licensing, local "
              "labelling and customs clearance stay with the importer of record.",
-             "이 데스크는 케이알시스 창업자 겸 의장 이영도가 운영합니다. 제조사, 브랜드 오너, 수입자(Importer of Record), "
+             "이 데스크는 케이알시스(KRSYS Inc.)의 B2B 글로벌 소싱·무역 본부가 운영하며, 유진서 본부장이 맡고 있습니다. 제조사, 브랜드 오너, 수입자(Importer of Record), "
              "등록 대행사가 아니며 어떤 인증서도 발급하지 않습니다. 제품 안전성·배합·GMP 준수는 제조사 책임이고, 등록·수입 "
              "허가·현지 라벨·통관은 수입자 책임입니다.",
              [("Not a manufacturer", "제조사 아님"), ("No certificate", "인증서 발급 안 함"),
