@@ -48,7 +48,7 @@
 
 ## 처리 순서 (바이어·공급사 공통)
 
-1. 문의 접수 — 폼·이메일(bitcard1@gmail.com)·판크 명함. 업종과 목적국, 수량, 반드시 갖춰야 하는 서류를 적습니다.
+1. 문의 접수 — 폼·이메일(godori@aidodo.kr)·판크 명함. 업종과 목적국, 수량, 반드시 갖춰야 하는 서류를 적습니다.
 2. 1차 확인 30분 — 접수 확인, 빠진 항목 역질문, 스크리닝(샘플·단가만 모으는 문의, 실제 MOQ 밖 문의 차단).
 3. 공급사 단가·서류 검증 — 기준일이 있는 단가표, 배치 CoA, 인증서 범위·유효기간, 목적국 규제 경로를 대조합니다.
 4. NCNDA 후 소개·견적 — NCNDA 체결 뒤 공급사·바이어를 소개하고, 확정 단가표에서 가견적 PI(유효 14일)를 발급합니다.
@@ -97,8 +97,8 @@
 
 ## 문의
 
-- 이메일: bitcard1@gmail.com
-- 판크 AI 명함(24시간): https://panc.krsys.net/c/cmxgltk5t01c15t7gf46t05lr
+- 이메일: godori@aidodo.kr
+- 판크 AI 명함(24시간, 유진서 본부장 — B2B 글로벌 소싱·무역 본부): https://panc.krsys.net/c/cmxof3c51009uds6z7w5ejdz4
 - 문의 폼: https://b2b.aidodo.kr/#inquiry
 - 회사: https://krsys.net · 클라우드 AX SaaS: https://cloud.aidodo.kr/
 - 결제·정산: https://pay.aidodo.kr/ (AIDODO Pay — 비수탁 결제 오케스트레이션, 한국·홍콩 두 정산 엔티티)
