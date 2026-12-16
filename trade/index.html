@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>수출 타깃 국가 수입 수요·관세 조회 · AIDODO Global Trade</title>
+<meta name="description" content="HS 코드별로 어느 나라가 그 품목을 얼마나 사들이는지(UN Comtrade 실제 통관 신고)와 그 나라의 관세율·FTA 특혜·수입 필수 인증(FDA·CPNP·PMDA·BPOM·NMPA 등)을 한 화면에서 조회합니다. 법인 실존 여부는 GLEIF 공개 원장으로 확인합니다.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://b2b.aidodo.kr/trade/">
+<meta name="theme-color" content="#0F172A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230F172A'/%3E%3Cpath d='M20 44 32 20l12 24' stroke='%23fff' stroke-width='4' fill='none' stroke-linecap='square'/%3E%3Crect x='41' y='43' width='7' height='7' fill='%23B08344'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://api.aidodo.kr" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--navy:#0F172A;--navy2:#16243C;--gold:#B08344;--ink:#111827;--muted:#5B6B82;--line:#DCE3EE;--bg:#F6F8FC;--ok:#0E7C5A;--warn:#A3561A}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-text-size-adjust:100%}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+header.top{background:var(--navy);color:#fff}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.02em;text-decoration:none;color:#fff;font-size:14.5px}
+.brand i{width:22px;height:22px;border-radius:6px;background:#fff;display:inline-flex;align-items:center;justify-content:center;font-style:normal;color:var(--navy);font-size:13px;font-weight:900}
+header.top nav{display:flex;gap:14px;font-size:12.5px;font-weight:700}
+header.top nav a{color:#B8C6DC;text-decoration:none}
+header.top nav a:hover{color:#fff}
+.hero{background:var(--navy);color:#fff;padding:30px 0 34px}
+.hero h1{margin:0 0 8px;font-size:24px;line-height:1.3;letter-spacing:-.01em}
+.hero p{margin:0;color:#B8C6DC;font-size:13.5px;max-width:760px}
+.hero .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.hero .tags span{font-size:11px;font-weight:800;color:#E7C58D;border:1px solid #3A5072;border-radius:999px;padding:3px 9px}
+main{padding:22px 0 40px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.card h2{margin:0 0 4px;font-size:15px;font-weight:800}
+.card .sub{margin:0 0 12px;font-size:12px;color:var(--muted)}
+.row{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+label.fld{display:flex;flex-direction:column;gap:4px;font-size:11.5px;font-weight:800;color:#46536A}
+select,input{font-family:inherit;font-size:13px;padding:9px 10px;border:1px solid #C7D2E2;border-radius:9px;background:#fff;color:var(--ink);min-width:0}
+select:focus,input:focus{outline:2px solid #B08344;outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{display:inline-flex;align-items:center;gap:5px;border:1px solid #C7D2E2;background:#fff;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:700;cursor:pointer;user-select:none}
+.chip input{display:none}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:10px;padding:11px 16px;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;background:var(--gold);color:#fff;text-decoration:none}
+.btn:disabled{opacity:.55;cursor:progress}
+.btn.ghost{background:#fff;color:var(--navy);border:1px solid #C7D2E2}
+.res{margin-top:14px;display:grid;gap:12px}
+.cty{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff}
+.cty h3{margin:0;font-size:14px;font-weight:800;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.cty h3 small{font-weight:700;color:var(--muted);font-size:11px}
+.kpi{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));margin-top:8px}
+.kpi div{background:var(--bg);border-radius:10px;padding:8px 10px}
+.kpi b{display:block;font-size:16px;font-variant-numeric:tabular-nums}
+.kpi span{font-size:10.5px;color:var(--muted);font-weight:800}
+.bars{display:flex;align-items:flex-end;gap:6px;height:64px;margin-top:10px}
+.bars div{flex:1;background:#DCE3EE;border-radius:5px 5px 0 0;position:relative;min-height:3px}
+.bars div.on{background:linear-gradient(180deg,#B08344,#8E6836)}
+.bars span{display:block;font-size:9.5px;color:var(--muted);text-align:center;margin-top:2px;font-weight:800}
+.partners{margin-top:10px;font-size:11.5px;color:#334155}
+.partners b{font-weight:800}
+.tbl{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:8px}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top}
+.tbl th{font-size:10.5px;color:var(--muted);font-weight:800;white-space:nowrap}
+.tbl td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.duty{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+.duty h4{margin:0 0 6px;font-size:12px;font-weight:800}
+.pill{display:inline-block;font-size:10.5px;font-weight:800;border-radius:999px;padding:2px 8px;background:#EEF2F9;color:#334155;margin:0 4px 4px 0}
+.pill.g{background:#E7F5EF;color:var(--ok)}
+.pill.w{background:#FDF1E6;color:var(--warn)}
+.certs{margin:6px 0 0;padding-left:16px;font-size:11.5px;color:#334155}
+.certs li{margin-bottom:4px}
+.certs li b{font-weight:800}
+.fine{font-size:11px;color:var(--muted)}
+.msg{font-size:12.5px;color:#334155}
+.msg.err{color:#B42318}
+.skel{height:12px;background:linear-gradient(90deg,#EEF2F9,#DCE3EE,#EEF2F9);border-radius:6px;margin:6px 0;animation:p 1.2s infinite}
+@keyframes p{0%{opacity:.5}50%{opacity:1}100%{opacity:.5}}
+footer{background:var(--navy);color:#8FA3BF;padding:22px 0;font-size:11.5px}
+footer b{color:#fff}
+@media(max-width:640px){.hero h1{font-size:20px}.card{padding:13px}.kpi b{font-size:15px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><i>A</i> AIDODO Global Trade</a>
+    <nav>
+      <a href="/">홈</a>
+      <a href="/buyer/">바이어 데스크</a>
+      <a href="/guide/">이용 가이드</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>수출 타깃 국가의 <span style="color:#E7C58D">수입 수요</span>와 <span style="color:#E7C58D">관세·인증</span>을 같이 봅니다</h1>
+    <p>HS 코드를 고르면 그 품목을 가장 많이 사들이는 나라(UN Comtrade 회원국 통관 신고 원본)와, 그 나라에 들어갈 때의 관세율·FTA 특혜·원산지증명 방식·필수 수입 인증을 함께 보여줍니다. 숫자는 원본 그대로이며, 확인되지 않은 값은 비워 둡니다.</p>
+    <div class="tags"><span>UN Comtrade · 무료 공개</span><span>관세청·TARIC·각국 규제기관 자료 정리</span><span>GLEIF 법인 검증</span></div>
+  </div>
+</section>
+
+<main class="wrap">
+  <section class="card">
+    <h2>1. 품목과 타깃 국가 고르기</h2>
+    <p class="sub">기본값은 K-뷰티 대표 품목(화장품 HS 3304)과 6개 주요 시장입니다. 국가를 바꾸거나 여러 개를 함께 볼 수 있습니다.</p>
+    <div class="row">
+      <label class="fld">품목 (HS 6자리)
+        <select id="hs"></select>
+      </label>
+      <label class="fld">연도
+        <select id="years"></select>
+      </label>
+      <label class="fld">직접 입력 HS
+        <input id="hsManual" type="text" inputmode="numeric" placeholder="예: 330499, 8542" maxlength="6">
+      </label>
+    </div>
+    <div style="margin-top:12px">
+      <div class="fine" style="font-weight:800;color:#46536A;font-size:11.5px">타깃 국가</div>
+      <div class="chips" id="countries"></div>
+    </div>
+    <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <button class="btn" id="run" type="button">수입 수요·관세 조회</button>
+      <button class="btn ghost" id="reset" type="button">초기화</button>
+      <span class="fine" id="meta"></span>
+    </div>
+    <div class="res" id="out"></div>
+  </section>
+
+  <section class="card">
+    <h2>2. 거래 상대 법인 실존 확인 (GLEIF)</h2>
+    <p class="sub">바이어·공급사가 실제 등록 법인인지 LEI(법인식별기호) 공개 원장으로 확인합니다. LEI 가 없다고 없는 회사라는 뜻은 아닙니다(등록은 법인 선택).</p>
+    <div class="row">
+      <label class="fld">법인명 (영문 권장)
+        <input id="entName" type="text" placeholder="예: L'Oreal, Samsung C&T">
+      </label>
+      <label class="fld">국가 (선택 · ISO2)
+        <input id="entCountry" type="text" placeholder="예: KR, US, DE" maxlength="2">
+      </label>
+      <label class="fld">LEI 직접 조회 (선택)
+        <input id="entLei" type="text" placeholder="20자리 LEI" maxlength="20">
+      </label>
+    </div>
+    <div style="margin-top:12px">
+      <button class="btn ghost" id="verify" type="button">법인 확인</button>
+    </div>
+    <div class="res" id="entityOut"></div>
+  </section>
+
+  <p class="fine">자료: UN Comtrade 공개 미리보기 API(수입 규모·상위 교역국) · 관세율·FTA·인증은 관세청 FTA포털, EU TARIC, 일본 세관, 중국 GACC, 각국 규제기관(FDA·CPSC·HSA·BPOM·BPJPH·MOHAP) 공개 자료를 정리한 안내입니다. GLEIF 공개 API(법인 실존). 개별 HS 10자리 세번·성분·효능 표시·원산지에 따라 세율과 요건이 달라지므로, 신고·통관 전에 관세사와 수입국 규제기관의 최종 확인을 받으세요.</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>AIDODO Global Trade</b> · 케이알시스(KRSYS Inc.) B2B 글로벌 소싱·무역 본부 운영 · <a href="mailto:b2b@aidodo.kr" style="color:#E7C58D">b2b@aidodo.kr</a><br>
+    수입 수요·관세 조회는 공개 데이터를 그대로 보여주는 참고 도구입니다. 견적·계약은 별도 검증을 거칩니다.
+  </div>
+</footer>
+
+<script>
+(function(){
+  var API = "https://api.aidodo.kr";
+  var DEFAULT_HS = "3304";
+  var DEFAULT_COUNTRIES = ["US", "CN", "JP", "VN", "ID", "DE"];
+  var state = { countries: DEFAULT_COUNTRIES.slice(), catalog: [], reporters: [] };
+
+  function $(id){ return document.getElementById(id); }
+  function fmtUsd(v){
+    if (v === null || v === undefined) return "–";
+    if (v >= 1e9) return "$" + (v / 1e9).toFixed(2) + "B";
+    if (v >= 1e6) return "$" + (v / 1e6).toFixed(1) + "M";
+    if (v >= 1e3) return "$" + (v / 1e3).toFixed(0) + "K";
+    return "$" + Math.round(v).toLocaleString();
+  }
+  function fmtPct(v){ return (v === null || v === undefined) ? "–" : (v > 0 ? "+" : "") + v + "%"; }
+  function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+  function esc(s){ return String(s === null || s === undefined ? "" : s); }
+
+  function buildCountries(){
+    var box = $("countries");
+    box.innerHTML = "";
+    state.countries.forEach(function(c){
+      var lab = el("label", "chip on");
+      var cb = document.createElement("input");
+      cb.type = "checkbox"; cb.value = c.code; cb.checked = true;
+      lab.appendChild(cb);
+      lab.appendChild(document.createTextNode(c.name_ko + " " + c.code));
+      cb.addEventListener("change", function(){
+        lab.classList.toggle("on", cb.checked);
+        var on = [].slice.call(box.querySelectorAll("input:checked")).map(function(x){ return x.value; });
+        if (!on.length) { cb.checked = true; lab.classList.add("on"); return; }
+      });
+      box.appendChild(lab);
+    });
+  }
+  function selectedCountries(){
+    var on = [].slice.call($("countries").querySelectorAll("input:checked")).map(function(x){ return x.value; });
+    return on.length ? on : DEFAULT_COUNTRIES.slice();
+  }
+
+  function loadCountries(){
+    return fetch(API + "/v1/trade/countries").then(function(r){ return r.json(); }).then(function(d){
+      var reps = (d.reporters || []);
+      // 주요 시장 우선 정렬 — 기본 6개국 + 아시아/유럽/중동/미주 주요국
+      var pref = ["US","CN","JP","VN","ID","DE","TH","SG","MY","PH","IN","AE","SA","GB","FR","NL","IT","ES","PL","MX","BR","CA","AU","TW","HK"];
+      var picked = [];
+      pref.forEach(function(iso){ var r = reps.find(function(x){ return x.iso2 === iso; }); if (r) picked.push(r); });
+      reps.forEach(function(r){ if (!picked.some(function(p){ return p.code === r.code; })) picked.push(r); });
+      state.countries = picked.slice(0, 40);
+      buildCountries();
+    }).catch(function(){ /* 선택지는 정적 기본값 유지 */ });
+  }
+
+  function loadCatalog(){
+    return fetch(API + "/v1/trade/hs").then(function(r){ return r.json(); }).then(function(d){
+      state.catalog = d.hs || [];
+      var sel = $("hs");
+      sel.innerHTML = "";
+      state.catalog.forEach(function(h){
+        var o = document.createElement("option");
+        o.value = h.hs; o.textContent = h.hs + " · " + h.name_ko;
+        if (h.hs === DEFAULT_HS) o.selected = true;
+        sel.appendChild(o);
+      });
+    }).catch(function(){
+      $("hs").innerHTML = '<option value="3304">3304 · 화장품(스킨케어)</option><option value="8542">8542 · 반도체</option>';
+    });
+  }
+
+  function loadYears(){
+    var sel = $("years");
+    sel.innerHTML = "";
+    var y = new Date().getFullYear() - 1;
+    [[y, y-1], [y-1, y-2], [y-2, y-3]].forEach(function(pair){
+      var o = document.createElement("option");
+      o.value = pair.join(","); o.textContent = pair[0] + "·" + pair[1] + "년";
+      sel.appendChild(o);
+    });
+  }
+
+  function renderLoading(box, n){
+    box.innerHTML = "";
+    for (var i = 0; i < n; i++) {
+      var c = el("div", "cty");
+      c.appendChild(el("div", "skel"));
+      c.appendChild(el("div", "skel"));
+      box.appendChild(c);
+    }
+  }
+
+  function renderCountry(box, rep, comp){
+    var c = el("div", "cty");
+    var h = el("h3");
+    h.appendChild(document.createTextNode(rep.country_ko + " (" + rep.iso2 + ")"));
+    if (rep.latest) {
+      h.appendChild(el("small", null, rep.latest.period + "년 " + (rep.flow_label || "수입")));
+    }
+    c.appendChild(h);
+
+    if (!rep.has_data) {
+      c.appendChild(el("p", "msg", "이 국가·연도의 신고 자료가 아직 없습니다(신고 지연·미신고). 연도를 바꿔 보세요."));
+    } else {
+      var kpi = el("div", "kpi");
+      var k1 = el("div"); k1.appendChild(el("b", null, fmtUsd(rep.latest.value_usd))); k1.appendChild(el("span", null, "수입액(USD)")); kpi.appendChild(k1);
+      var k2 = el("div"); k2.appendChild(el("b", null, fmtPct(rep.yoy_pct))); k2.appendChild(el("span", null, "전년 대비")); kpi.appendChild(k2);
+      var k3 = el("div"); k3.appendChild(el("b", null, fmtPct(rep.cagr_pct))); k3.appendChild(el("span", null, "연평균(CAGR)")); kpi.appendChild(k3);
+      if (rep.latest.net_weight_kg) {
+        var k4 = el("div"); k4.appendChild(el("b", null, (rep.latest.net_weight_kg / 1e3).toFixed(0) + " t")); k4.appendChild(el("span", null, "중량(순중량)")); kpi.appendChild(k4);
+      }
+      c.appendChild(kpi);
+
+      var max = Math.max.apply(null, rep.years.map(function(y){ return y.value_usd; }).concat([1]));
+      var bars = el("div", "bars");
+      rep.years.forEach(function(y){
+        var d = el("div", y.period === rep.latest.period ? "on" : "");
+        d.style.height = Math.max(3, Math.round((y.value_usd / max) * 52)) + "px";
+        d.title = y.period + " " + fmtUsd(y.value_usd);
+        bars.appendChild(d);
+      });
+      c.appendChild(bars);
+      var labels = el("div", "bars");
+      labels.style.height = "auto"; labels.style.marginTop = "0";
+      rep.years.forEach(function(y){ labels.appendChild(el("span", null, y.period.slice(2))); });
+      c.appendChild(labels);
+
+      if (rep.top_partners && rep.top_partners.length) {
+        var p = el("div", "partners");
+        p.appendChild(el("b", null, "상위 교역국: "));
+        p.appendChild(document.createTextNode(rep.top_partners.slice(0, 5).map(function(x){
+          return (x.partner_name || x.partner_iso || x.partner_code) + " " + (x.share_pct === null ? "" : x.share_pct + "%");
+        }).join(" · ")));
+        c.appendChild(p);
+      }
+    }
+
+    if (comp) {
+      var duty = el("div", "duty");
+      duty.appendChild(el("h4", null, "관세 · FTA · 필수 인증"));
+      if (!comp.found) {
+        duty.appendChild(el("p", "fine", "이 품목군은 아직 검증된 매트릭스가 없습니다. 세율·인증은 관세사에게 확인하세요."));
+      } else {
+        var pills = el("div");
+        pills.appendChild(el("span", comp.duty.mfn_pct === null ? "pill w" : "pill", "일반세율 " + (comp.duty.mfn_pct === null ? "확인 필요" : comp.duty.mfn_pct + "%")));
+        (comp.duty.fta || []).forEach(function(f){
+          pills.appendChild(el("span", f.rate_pct === null ? "pill w" : "pill g", f.name + " " + (f.rate_pct === null ? "세번별 확인" : f.rate_pct + "%") + (f.co_required ? " · 원산지증명" : "")));
+        });
+        (comp.duty.extra || []).forEach(function(x){
+          pills.appendChild(el("span", "pill w", x.name + (x.rate_pct === null ? "" : " " + x.rate_pct + "%")));
+        });
+        if (comp.tax && comp.tax.pct !== null) pills.appendChild(el("span", "pill", comp.tax.label + " " + comp.tax.pct + "%"));
+        duty.appendChild(pills);
+        if (comp.duty.mfn_note) duty.appendChild(el("p", "fine", comp.duty.mfn_note));
+        (comp.duty.fta || []).forEach(function(f){ if (f.note) duty.appendChild(el("p", "fine", f.name + ": " + f.note)); });
+        if (comp.certs && comp.certs.length) {
+          duty.appendChild(el("h4", null, "필수·조건부 인증"));
+          var ul = el("ul", "certs");
+          comp.certs.forEach(function(cert){
+            var li = document.createElement("li");
+            var b = el("b", null, cert.name + (cert.required === true ? " (필수)" : cert.required === "conditional" ? " (조건부)" : ""));
+            li.appendChild(b);
+            li.appendChild(document.createTextNode(" — " + cert.authority + ". " + (cert.note || "")));
+            if (cert.url) {
+              var a = document.createElement("a");
+              a.href = cert.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = " ↗근거";
+              a.style.color = "#8E6836"; a.style.fontWeight = "800";
+              li.appendChild(a);
+            }
+            ul.appendChild(li);
+          });
+          duty.appendChild(ul);
+        }
+        if (comp.cautions && comp.cautions.length) {
+          comp.cautions.forEach(function(x){ duty.appendChild(el("p", "fine", "⚠ " + x)); });
+        }
+        duty.appendChild(el("p", "fine", "확인일 " + comp.checked_at + " · " + (comp.confidence === "none" ? "안내" : comp.confidence === "official_link" ? "공식자료 근거" : "공식자료 정리")));
+      }
+      c.appendChild(duty);
+    } else {
+      c.appendChild(el("p", "fine", "관세·인증 정보를 불러오지 못했습니다."));
+    }
+    box.appendChild(c);
+  }
+
+  function run(){
+    var hs = $("hsManual").value.replace(/[^0-9]/g, "") || $("hs").value;
+    if (!hs) { hs = DEFAULT_HS; }
+    var yearList = $("years").value.split(",").join(",");
+    var countries = selectedCountries();
+    var box = $("out");
+    renderLoading(box, countries.length);
+    $("run").disabled = true;
+    $("meta").textContent = "조회 중…";
+
+    var demandUrl = API + "/v1/trade/demand?hs=" + encodeURIComponent(hs) + "&reporter=" + encodeURIComponent(countries.join(",")) + "&years=" + encodeURIComponent(yearList);
+    fetch(demandUrl).then(function(r){ return r.json(); }).then(function(d){
+      if (!d.ok) throw new Error(d.error || "조회 실패");
+      var byIso = {};
+      (d.reporters || []).forEach(function(r){ byIso[r.iso2] = r; });
+      var comps = countries.map(function(iso){
+        return fetch(API + "/v1/trade/compliance?hs=" + encodeURIComponent(hs) + "&country=" + encodeURIComponent(iso))
+          .then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; });
+      });
+      return Promise.all(comps).then(function(list){
+        box.innerHTML = "";
+        countries.forEach(function(iso, i){
+          var rep = byIso[iso] || { iso2: iso, country_ko: iso, has_data: false, latest: null, years: [], top_partners: [] };
+          rep.flow_label = d.flow_label;
+          renderCountry(box, rep, list[i]);
+        });
+        var w = d.warnings && d.warnings.length ? " · 일부 조회 실패: " + d.warnings.slice(0, 2).join(", ") : "";
+        $("meta").textContent = (d.hs_name || ("HS " + d.hs)) + " · " + d.years.join("·") + "년 · 출처 " + d.source + w;
+      });
+    }).catch(function(err){
+      box.innerHTML = "";
+      box.appendChild(el("p", "msg err", "조회하지 못했습니다: " + err.message + " · 잠시 후 다시 시도해 주세요."));
+      $("meta").textContent = "";
+    }).then(function(){
+      $("run").disabled = false;
+    });
+  }
+
+  function verifyEntity(){
+    var name = $("entName").value.trim();
+    var lei = $("entLei").value.trim();
+    var country = $("entCountry").value.trim().toUpperCase();
+    var box = $("entityOut");
+    box.innerHTML = "";
+    if (!name && !lei) { box.appendChild(el("p", "msg err", "법인명 또는 LEI 를 입력하세요.")); return; }
+    var url = API + "/v1/trade/verify-entity?" + (lei ? "lei=" + encodeURIComponent(lei) : "name=" + encodeURIComponent(name) + (country ? "&country=" + encodeURIComponent(country) : ""));
+    $("verify").disabled = true;
+    fetch(url).then(function(r){ return r.json().then(function(b){ return { status: r.status, body: b }; }); }).then(function(x){
+      var b = x.body || {};
+      if (b.status === "unavailable") {
+        box.appendChild(el("p", "msg err", "GLEIF 응답을 받지 못했습니다(잠시 후 재시도)."));
+      } else if (b.status === "not_found") {
+        box.appendChild(el("p", "msg", b.note || "일치하는 LEI 기록이 없습니다."));
+        if (b.hint) box.appendChild(el("p", "fine", b.hint));
+        (b.suggestions || []).forEach(function(s){
+          var d = el("div", "cty");
+          d.appendChild(el("h3", null, s.legal_name));
+          d.appendChild(el("p", "fine", s.lei + " · " + (s.country || "-") + " · " + (s.status || "-") + " / " + (s.registration_status || "-")));
+          box.appendChild(d);
+        });
+      } else if (b.ok && b.matches && b.matches.length) {
+        box.appendChild(el("p", "fine", "일치 " + b.total + "건 중 " + b.matches.length + "건 표시 · 출처 " + b.source));
+        b.matches.forEach(function(m){
+          var d = el("div", "cty");
+          d.appendChild(el("h3", null, m.legal_name));
+          var kp = el("div", "kpi");
+          var a = el("div"); a.appendChild(el("b", null, m.status || "–")); a.appendChild(el("span", null, "법인 상태")); kp.appendChild(a);
+          var c2 = el("div"); c2.appendChild(el("b", null, m.registration_status || "–")); c2.appendChild(el("span", null, "등록 상태")); kp.appendChild(c2);
+          var c3 = el("div"); c3.appendChild(el("b", null, (m.legal_address && m.legal_address.country) || "–")); c3.appendChild(el("span", null, "국가")); kp.appendChild(c3);
+          d.appendChild(kp);
+          d.appendChild(el("p", "fine", "LEI " + (m.lei || "-") + " · " + (m.jurisdiction || "-") + " · 등록 " + (m.registered_at || "-")));
+          if (m.headquarters_address) d.appendChild(el("p", "fine", "본사: " + [m.headquarters_address.address_lines, m.headquarters_address.city, m.headquarters_address.country].filter(Boolean).join(", ")));
+          if (m.source_url) {
+            var link = el("a", "fine", "GLEIF 원장에서 보기 ↗");
+            link.href = m.source_url; link.target = "_blank"; link.rel = "noopener"; link.style.color = "#8E6836"; link.style.fontWeight = "800";
+            d.appendChild(link);
+          }
+          box.appendChild(d);
+        });
+      } else {
+        box.appendChild(el("p", "msg err", b.note || "조회 결과를 해석하지 못했습니다."));
+      }
+    }).catch(function(){
+      box.appendChild(el("p", "msg err", "법인 조회에 실패했습니다."));
+    }).then(function(){ $("verify").disabled = false; });
+  }
+
+  $("run").addEventListener("click", run);
+  $("reset").addEventListener("click", function(){
+    $("hsManual").value = "";
+    loadYears();
+    $("out").innerHTML = "";
+    $("meta").textContent = "";
+    if (state.catalog.length) { $("hs").value = DEFAULT_HS; }
+    buildCountries();
+  });
+  $("verify").addEventListener("click", verifyEntity);
+  $("hs").addEventListener("change", function(){ $("hsManual").value = ""; });
+
+  loadYears();
+  loadCatalog();
+  loadCountries().then(function(){ if (state.catalog.length) run(); });
+})();
+</script>
+<script src="/assets/pre-negotiation.js?v=20261216a" defer></script>
+</body>
+</html>
