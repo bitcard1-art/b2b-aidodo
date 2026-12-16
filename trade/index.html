@@ -182,9 +182,11 @@ footer b{color:#fff}
     var box = $("countries");
     box.innerHTML = "";
     state.countries.forEach(function(c){
-      var lab = el("label", "chip on");
+      // 기본은 6개 주요 시장만 선택 — 나머지는 눌러서 더한다(많이 고르면 조회가 느려진다).
+      var on = DEFAULT_COUNTRIES.indexOf(c.iso2) >= 0;
+      var lab = el("label", on ? "chip on" : "chip");
       var cb = document.createElement("input");
-      cb.type = "checkbox"; cb.value = c.iso2; cb.checked = true;   // 수입국은 ISO2 로 넘긴다(API 가 코드·ISO 둘 다 받는다)
+      cb.type = "checkbox"; cb.value = c.iso2; cb.checked = on;   // 수입국은 ISO2 로 넘긴다(API 가 코드·ISO 둘 다 받는다)
       lab.appendChild(cb);
       lab.appendChild(document.createTextNode(c.name_ko + " (" + c.iso2 + ")"));
       cb.addEventListener("change", function(){
@@ -370,7 +372,9 @@ footer b{color:#fff}
           rep.flow_label = d.flow_label;
           renderCountry(box, rep, list[i]);
         });
-        var w = d.warnings && d.warnings.length ? " · 일부 조회 실패: " + d.warnings.slice(0, 2).join(", ") : "";
+        // 미신고(no_report_*)는 카드에서 '자료 없음'으로 안내하고, 여기에는 실제 조회 실패만 적는다.
+        var fails = (d.warnings || []).filter(function(w){ return w.indexOf("no_report_") < 0; });
+        var w = fails.length ? " · 일부 조회 실패: " + fails.slice(0, 2).join(", ") : "";
         $("meta").textContent = (d.hs_name || ("HS " + d.hs)) + " · " + d.years.join("·") + "년 · 출처 " + d.source + w;
       });
     }).catch(function(err){
