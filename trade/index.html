@@ -184,9 +184,9 @@ footer b{color:#fff}
     state.countries.forEach(function(c){
       var lab = el("label", "chip on");
       var cb = document.createElement("input");
-      cb.type = "checkbox"; cb.value = c.code; cb.checked = true;
+      cb.type = "checkbox"; cb.value = c.iso2; cb.checked = true;   // 수입국은 ISO2 로 넘긴다(API 가 코드·ISO 둘 다 받는다)
       lab.appendChild(cb);
-      lab.appendChild(document.createTextNode(c.name_ko + " " + c.code));
+      lab.appendChild(document.createTextNode(c.name_ko + " (" + c.iso2 + ")"));
       cb.addEventListener("change", function(){
         lab.classList.toggle("on", cb.checked);
         var on = [].slice.call(box.querySelectorAll("input:checked")).map(function(x){ return x.value; });
@@ -232,7 +232,8 @@ footer b{color:#fff}
   function loadYears(){
     var sel = $("years");
     sel.innerHTML = "";
-    var y = new Date().getFullYear() - 1;
+    // 통계 확정이 늦어 최근 1~2년은 비어 있는 경우가 많다 — 기본을 '재작년·작년'으로 둔다.
+    var y = new Date().getFullYear() - 2;
     [[y, y-1], [y-1, y-2], [y-2, y-3]].forEach(function(pair){
       var o = document.createElement("option");
       o.value = pair.join(","); o.textContent = pair[0] + "·" + pair[1] + "년";
@@ -443,8 +444,7 @@ footer b{color:#fff}
   $("hs").addEventListener("change", function(){ $("hsManual").value = ""; });
 
   loadYears();
-  loadCatalog();
-  loadCountries().then(function(){ if (state.catalog.length) run(); });
+  Promise.all([loadCatalog(), loadCountries()]).then(function(){ run(); }).catch(function(){ /* 화면은 그대로, 사용자가 조회 버튼으로 재시도 */ });
 })();
 </script>
 <script src="/assets/pre-negotiation.js?v=20261216a" defer></script>
