@@ -66,6 +66,10 @@
   @media (max-width:1520px){
     .nav-inner{gap:12px;}
     .nav-links a{padding:8px 8px;}
+    /* English nav labels run longer — tighten only in EN so the header stays inside the viewport at 1440px */
+    html[lang="en"] .nav-inner{gap:8px;}
+    html[lang="en"] .nav-links a{padding:8px 6px;font-size:13px;}
+    html[lang="en"] .nav-cta .btn{padding:8px 11px;}
   }
   /* header account button · AIDODO unified account (cloud.aidodo.kr/account/) */
   .nav-account{

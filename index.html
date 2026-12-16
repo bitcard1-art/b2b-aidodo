@@ -41,8 +41,9 @@
   "identifier": "https://panc.krsys.net/c/cmxof3c51009uds6z7w5ejdz4"
 }
 </script>
-<link rel="stylesheet" href="assets/b2b.css?v=20261216safety">
+<link rel="stylesheet" href="assets/b2b.css?v=20261216workflow">
 <link rel="stylesheet" href="assets/pn-section.css?v=20261213b">
+<link rel="stylesheet" href="assets/workflow.css?v=20261216a">
 <link rel="stylesheet" href="/assets/legal.css?v=20261212a">
 </head>
 <body>
@@ -64,6 +65,7 @@
       <a href="#verticals" data-i18n="navVert">Verticals</a>
       <a href="#governance" data-i18n="navGov">Governance</a>
       <a href="#safety" data-i18n="navSafety">Safe trade</a>
+      <a href="#workflow" data-i18n="navWorkflow">Workflow</a>
       <a href="#operator" data-i18n="navOp">Operator</a>
       <a href="./guide/" data-i18n="navGuide">Guide</a>
     </nav>
@@ -220,9 +222,54 @@
       <div class="safe-cta">
         <a class="btn btn-primary" href="./safety/" data-i18n="sfCta1">Read the full safe-trade standard</a>
         <a class="btn btn-outline" href="./trade/" data-i18n="sfCta2">Import demand, tariff &amp; legal entity</a>
+        <a class="btn btn-outline" href="#workflow" data-i18n="sfCta4">After intake — the 5-step workflow →</a>
         <a class="btn btn-outline" href="#inquiry" data-i18n="sfCta3">Open an inquiry under these terms</a>
       </div>
       <p class="safe-fine" data-i18n="sfFine">These four steps are a recommended standard for small and mid-sized companies — not legal advice, and not a guarantee of any transaction. The binding terms are the ones written in the contract and the PI both parties signed. Percentages, inspection scope and who pays for the inspection are agreed per deal.</p>
+    </div>
+  </section>
+
+  <!-- ================= WORKFLOW (after intake · both sides) ================= -->
+  <section class="section wf-section" id="workflow">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow" data-i18n="wfEyebrow">After the inquiry · what actually happens, step by step</p>
+        <h2 data-i18n="wfH2">After you press send — five steps on each side of the border.</h2>
+        <p class="lead" data-i18n="wfLead">An inquiry does not jump straight to a price. It goes through the same five checkpoints on either side of the border: what is being asked, what the destination requires, who the counterparty really is, what the pilot PI says, and who confirms it. Pick your side and click a step to see the example screen, the checklist, how long it takes and who has to approve it.</p>
+      </div>
+
+      <div class="wf-roles" id="wfRoles" role="tablist" aria-label="Choose which side's flow to view" data-i18n-aria="wfRolesAria">
+        <button type="button" class="wf-role" id="wfTabBuyer" role="tab" aria-selected="true" aria-controls="wfPanelBuyer" data-wf-role="buyer" tabindex="0">
+          <span class="wf-role-ic" aria-hidden="true">🛒</span>
+          <span class="wf-role-txt">
+            <span class="wf-role-t" data-i18n="wfRoleBuyerT">Importer — overseas buyer</span>
+            <span class="wf-role-s" data-i18n="wfRoleBuyerS">From RFQ to receipt and TRACE</span>
+          </span>
+        </button>
+        <button type="button" class="wf-role" id="wfTabSeller" role="tab" aria-selected="false" aria-controls="wfPanelSeller" data-wf-role="seller" tabindex="-1">
+          <span class="wf-role-ic" aria-hidden="true">🏭</span>
+          <span class="wf-role-txt">
+            <span class="wf-role-t" data-i18n="wfRoleSellerT">Exporter — Korean manufacturer</span>
+            <span class="wf-role-s" data-i18n="wfRoleSellerS">From buyer inquiry to shipment and payment</span>
+          </span>
+        </button>
+      </div>
+
+      <div class="wf-panel" id="wfPanelBuyer" role="tabpanel" aria-labelledby="wfTabBuyer">
+        <ol class="wf-steps" id="wfStepsBuyer" role="tablist" aria-label="Importer flow — 5 steps"></ol>
+        <div class="wf-detail" id="wfDetailBuyer" role="tabpanel" aria-live="polite"></div>
+      </div>
+
+      <div class="wf-panel" id="wfPanelSeller" role="tabpanel" aria-labelledby="wfTabSeller" hidden>
+        <ol class="wf-steps" id="wfStepsSeller" role="tablist" aria-label="Exporter flow — 5 steps"></ol>
+        <div class="wf-detail" id="wfDetailSeller" role="tabpanel" aria-live="polite"></div>
+      </div>
+
+      <div class="wf-foot">
+        <a class="btn btn-primary btn-sm" href="#inquiry" data-i18n="wfCtaInquiry">Start an inquiry with this flow</a>
+        <a class="btn btn-outline btn-sm" href="./safety/" data-i18n="wfCtaSafety">See the four-step safe-trade standard</a>
+      </div>
+      <p class="wf-fine" data-i18n="wfFine">Screen examples are illustrative — timeframes, certificates and outcomes differ by item and destination, and no step or price is confirmed until the signed PI and TRACE record say so. This flow describes the AIDODO desk process; it is not a guarantee of customs clearance, certification or payment.</p>
     </div>
   </section>
 
@@ -1039,6 +1086,7 @@
               <h3 data-i18n="resH">Inquiry summary ready</h3>
               <p data-i18n="resP">Copy it, or open it in your mail app addressed to our desk. The first reply within Korean business hours includes which documents we can already confirm and what we still need from the manufacturer.</p>
               <pre id="summary"></pre>
+              <div class="wf-track" id="wfTrack" hidden></div>
               <div class="result-actions">
                 <button class="btn btn-outline btn-sm" type="button" id="copyBtn" data-i18n="resCopy">Copy summary</button>
                 <a class="btn btn-primary btn-sm" id="mailBtn" href="mailto:godori@aidodo.kr" data-i18n="resMail">Open in email</a>
@@ -1574,7 +1622,21 @@
     sfCta1: "안전거래 표준 전체 보기",
     sfCta2: "수입 수요·관세·법인 확인",
     sfCta3: "이 원칙으로 문의하기",
+    sfCta4: "접수 후 업무 흐름 — 5단계 보기 →",
     sfFine: "이 4단계는 중소기업을 위한 권장 기준이며 법률 자문도, 어떤 거래의 보증도 아닙니다. 구속력 있는 조건은 양 당사자가 서명한 계약서와 PI에 적힌 내용입니다. 비율·검품 범위·검품비 부담은 건별로 합의합니다.",
+
+    navWorkflow: "업무 흐름",
+    wfEyebrow: "접수 후 업무 흐름 · 문의 뒤에 실제로 일어나는 일",
+    wfH2: "문의를 보낸 뒤에는 이렇게 진행됩니다 — 국경 양쪽, 각 5단계.",
+    wfLead: "문의는 곧바로 가격으로 가지 않습니다. 국경 양쪽에서 같은 다섯 관문을 지납니다 — 무엇을 원하는지, 목적국이 요구하는 것이 무엇인지, 상대가 실제로 누구인지, 파일럿 PI에 무엇이 적히는지, 그리고 누가 승인하는지. 자기 쪽을 고르고 단계를 누르면 실제 화면 예시·체크 항목·소요 시간·승인 주체가 바뀝니다.",
+    wfRolesAria: "어느 쪽 흐름을 볼지 선택",
+    wfRoleBuyerT: "수입업체 (해외 바이어) 흐름",
+    wfRoleBuyerS: "RFQ 접수부터 수령·TRACE 완료까지",
+    wfRoleSellerT: "수출업체 (한국 제조사) 흐름",
+    wfRoleSellerS: "바이어 인콰이어리 수신부터 선적·대금 수령까지",
+    wfCtaInquiry: "이 흐름으로 문의 시작하기",
+    wfCtaSafety: "4단계 안전거래 표준 보기",
+    wfFine: "화면 예시는 이해를 돕기 위한 예시입니다. 소요 시간·인증·결과는 품목과 목적국에 따라 달라지며, 서명된 PI와 TRACE 기록 전에는 어떤 단계나 가격도 확정되지 않습니다. 이 흐름은 AIDODO 데스크의 업무 과정을 설명한 것이지 통관·인증·결제를 보증하는 것이 아닙니다.",
 
     metaTitle: "AIDODO Global Trade · 전 세계 중소기업 글로벌 크로스보더 B2B 소싱 데스크",
     metaDesc: "전 세계 중소기업을 위한 독립 크로스보더 B2B 소싱 데스크. 화장품, 반도체 부품·소재, 원료, 건강기능식품, 수출입 물류·통관, 제조·임가공, 수출 인증·시험·규제. 한국 파트너망을 1차로 가동 중이며 어느 나라 문의든 24시간 영문·국문으로 접수·검증·매칭합니다. 서류 점검, 인코텀즈, 규제 사전 검토, 가견적 PI. 거래는 4단계 안전거래 원칙(거래 전 KYB 실사 · 단계별 대금 보호 · 선적 전 제3자 검품 · TRACE 기록)으로 안내하며, 소액 샘플·파일럿 오더로 작게 시작합니다. 케이알시스(KRSYS Inc.) B2B 글로벌 소싱·무역 본부 운영.",
@@ -1790,6 +1852,9 @@
     lastData = d;
     renderSummary(d);
     result.hidden = false;
+    try {
+      if (window.AIDODO_WF && window.AIDODO_WF.renderTracker) window.AIDODO_WF.renderTracker(d.role);
+    } catch (err) {}
 
     if (ENDPOINT) {
       try {
@@ -1837,6 +1902,7 @@
 })();
 </script>
 <script src="assets/pre-negotiation.js?v=20261213b"></script>
+<script src="assets/workflow.js?v=20261216a"></script>
 <script src="https://cloud.aidodo.kr/assets/account-widget.js?v=20261213role" defer></script>
 
 <script>
