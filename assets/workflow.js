@@ -43,8 +43,8 @@
       en: "Within 30 minutes in Korean business hours — a first reply confirming the inquiry and naming anything still missing."
     },
     {
-      ko: "영업일 기준 24시간 이내 — 목적국 규제 검토와 가견적 PI 초안을 보냅니다.",
-      en: "Within one business day (24h) — the destination regulatory review and a draft provisional PI."
+      ko: "영업일 기준 24시간 이내 — 규제·실사 확인과 NCNDA 체결을 거쳐 가견적 PI 초안을 보냅니다.",
+      en: "Within one business day (24h) — after the regulatory and due-diligence checks and NCNDA signing, a draft provisional PI."
     },
     {
       ko: "단가·출고 확정은 담당 본부장과 제조사 대표의 승인(PPR) 후에만 — 그 전까지 가격은 가견적입니다.",
@@ -81,12 +81,12 @@
     ],
     seller: [
       {
-        t: { ko: "Step 1 · 인콰이어리 접수 완료", en: "Step 1 · Buyer inquiry received" },
-        d: { ko: "해외 바이어 문의가 AI 요약과 함께 담당자에게 전달되었습니다.", en: "The overseas buyer's inquiry reached the desk with an AI summary." }
+        t: { ko: "Step 1 · 인콰이어리 수신 & GLEIF 실존 확인", en: "Step 1 · Inquiry received & GLEIF check" },
+        d: { ko: "해외 바이어 문의가 AI 요약과 함께 접수되고 법인 상태·사업장·도메인을 확인합니다. (30분~2시간)", en: "The overseas buyer's inquiry is in with an AI summary; legal status, site and domain are checked. (30 min–2 h)" }
       },
       {
-        t: { ko: "Step 2 · 바이어 실존(GLEIF)·주의 점검 중", en: "Step 2 · Buyer GLEIF & caution check in progress" },
-        d: { ko: "법인 상태·사업장·도메인을 확인하고 주의 항목을 필터합니다.", en: "Checking legal status, site and domain, and filtering caution flags." }
+        t: { ko: "Step 2 · 공급 서류·생산 준비 확인 & NCNDA 체결", en: "Step 2 · Supply documents & production readiness — NCNDA" },
+        d: { ko: "사업자등록증·공장·MOQ·리드타임을 확인하고 NCNDA(우회거래 금지·기밀유지)를 체결합니다. (1~2 영업일)", en: "Registration, factory, MOQ and lead time checked, and the NCNDA (non-circumvention, confidentiality) is signed. (1–2 business days)" }
       },
       {
         t: { ko: "Step 3 · AI 가견적(PI) 초안", en: "Step 3 · AI draft PI" },
@@ -149,25 +149,27 @@
           link: { href: "./trade/", text: { ko: "수입 수요·관세 직접 조회 →", en: "Check import demand and tariffs →" } }
         },
         {
-          t: { ko: "공급사 실사(KYB) 리포트", en: "Supplier KYB report" },
-          s: { ko: "사업자·공장 위치/규모·도메인/SNS 확인서 전달", en: "Legal entity, factory site and size, domain and social checks delivered" },
+          t: { ko: "NCNDA 체결 & 공급사 실사(KYB) 리포트", en: "NCNDA signed & supplier KYB report" },
+          s: { ko: "우회거래 금지·기밀유지 서명 후 사업자·공장·도메인 확인서 전달", en: "Non-circumvention and confidentiality signed, then legal entity, factory and domain checks delivered" },
           time: { ko: "1~2 영업일", en: "1–2 business days" },
-          screenHead: { ko: "KYB 리포트 · SUPPLIER CHECK", en: "SUPPLIER CHECK · KYB report" },
+          screenHead: { ko: "NCNDA · KYB 리포트 · SUPPLIER CHECK", en: "NCNDA · SUPPLIER CHECK · KYB report" },
           rows: [
+            { l: { ko: "NCNDA", en: "NCNDA" }, v: { ko: "체결 — 우회거래 금지 24개월 · 기밀유지", en: "Signed — no circumvention 24 months · confidentiality" }, ok: true },
             { l: { ko: "GLEIF 법인", en: "GLEIF entity" }, v: { ko: "LEI … · 상태 ACTIVE", en: "LEI … · status ACTIVE" }, ok: true },
             { l: { ko: "공장", en: "Factory" }, v: { ko: "경기 오산 · 건물 면적 2,840㎡ (Overture)", en: "Osan, Korea · 2,840 m² building (Overture)" } },
             { l: { ko: "도메인 · SNS", en: "Domain · social" }, v: { ko: "2019 등록 · 공식 SNS 활성", en: "Registered 2019 · official social active" } },
             { l: { ko: "사업자등록증", en: "Registration" }, v: { ko: "법인 정보와 항목별 대조 일치", en: "Matched line by line with the entity record" } }
           ],
           checks: [
+            { ko: "NCNDA(우회거래 금지·기밀유지) — 상대 소개 전에 체결", en: "NCNDA (non-circumvention and confidentiality) signed before introduction" },
             { ko: "GLEIF 공개 원장 — 법인명·LEI·등록상태", en: "GLEIF public register — name, LEI, registration status" },
             { ko: "공장 위치와 건물 규모 (Overture Maps)", en: "Factory location and building size (Overture Maps)" },
             { ko: "도메인 등록·웹사이트·SNS 일치", en: "Domain registration, website and social accounts match" },
             { ko: "사업자등록증·현지 법인 서류 대조", en: "Business registration or local company extract checked" },
             { ko: "확인 불가 항목은 '미확인' — 확인 범위만 표시", en: "Unchecked items stay 'not confirmed' — only the checked scope is shown" }
           ],
-          duration: { ko: "1~2 영업일 (서류 수령 즉시 착수)", en: "1–2 business days (started as soon as documents arrive)" },
-          who: { ko: "없음 — 보고서 전달. 후보 선택과 거래 결정은 바이어", en: "None — the report is delivered; choosing a candidate is the buyer's call" },
+          duration: { ko: "1~2 영업일 (NCNDA 서명·서류 수령 즉시 착수)", en: "1–2 business days (started on NCNDA signature and receipt of documents)" },
+          who: { ko: "양측 서명 — NCNDA 체결 후 보고서 전달. 후보 선택과 거래 결정은 바이어", en: "Both sides sign the NCNDA, then the report is delivered; choosing a candidate is the buyer's call" },
           link: { href: "./trade/", text: { ko: "법인 실존 조회 →", en: "Check a legal entity →" } }
         },
         {
@@ -216,48 +218,52 @@
     seller: {
       steps: [
         {
-          t: { ko: "검증된 바이어 인콰이어리 수신", en: "Verified buyer inquiry received" },
-          s: { ko: "AI가 해외 바이어 수요·국가·목표 수량을 정리해 전달", en: "AI summarises the buyer's demand, country and target quantity" },
-          time: { ko: "30분 이내", en: "≤ 30 min" },
-          screenHead: { ko: "바이어 인콰이어리 · BUYER INQUIRY", en: "BUYER INQUIRY · summary" },
+          t: { ko: "인콰이어리 수신 & GLEIF 실존 확인", en: "Inquiry received & GLEIF existence check" },
+          s: { ko: "AI가 바이어 수요를 정리하고 법인 상태·사업장·사기 위험을 조회", en: "AI summarises the buyer's demand and checks legal status, site and fraud risk" },
+          time: { ko: "30분 이내 ~ 2시간", en: "≤ 30 min – 2 h" },
+          screenHead: { ko: "바이어 인콰이어리 · GLEIF CHECK", en: "BUYER INQUIRY · GLEIF CHECK" },
           rows: [
             { l: { ko: "바이어", en: "Buyer" }, v: { ko: "인도네시아 · K-뷰티 세럼 3,000 pcs", en: "Indonesia · K-beauty serum 3,000 pcs" } },
-            { l: { ko: "희망 인증", en: "Certificates" }, v: { ko: "BPOM · 할랄(BPJPH)", en: "BPOM · halal (BPJPH)" } },
-            { l: { ko: "희망 납기", en: "Target date" }, v: { ko: "8주 · 목표 단가 제시", en: "8 weeks · target price given" } },
-            { l: { ko: "AI 요약", en: "AI summary" }, v: { ko: "수요·국가·수량·인증 한 장 정리", en: "Demand, country, quantity and certificates on one page" }, ok: true }
-          ],
-          checks: [
-            { ko: "품목·수량·목적국", en: "Item, quantity and destination" },
-            { ko: "희망 인증·납기·목표 단가", en: "Wanted certificates, lead time and target price" },
-            { ko: "바이어 요구사항 AI 요약", en: "The buyer's requirements, summarised by AI" },
-            { ko: "수락 / 보류 응답 — 한국 영업시간 30분 내 알림", en: "Accept or hold — alerted within 30 minutes in Korean business hours" }
-          ],
-          duration: { ko: "접수 즉시 — 한국 영업시간 기준 30분 이내 알림", en: "Immediately — alerted within 30 minutes in Korean business hours" },
-          who: { ko: "없음 — 수신. 제조사 담당자가 수락·보류를 선택", en: "None — receipt; the manufacturer's contact chooses to accept or hold" }
-        },
-        {
-          t: { ko: "바이어 실존(GLEIF)·주의 점검", en: "Buyer existence (GLEIF) & caution check" },
-          s: { ko: "법인 상태(ACTIVE/LAPSED)·사업장 규모·사기 위험 사전 필터", en: "Legal status (ACTIVE/LAPSED), site size and a fraud-risk pre-filter" },
-          time: { ko: "즉시 ~ 2시간", en: "Now – 2 h" },
-          screenHead: { ko: "바이어 실사 · BUYER CHECK", en: "BUYER CHECK · screening" },
-          rows: [
+            { l: { ko: "희망 인증 · 납기", en: "Certificates · lead time" }, v: { ko: "BPOM · 할랄(BPJPH) · 8주 · 목표 단가 제시", en: "BPOM · halal (BPJPH) · 8 weeks · target price given" } },
             { l: { ko: "GLEIF 법인", en: "GLEIF entity" }, v: { ko: "상태 ACTIVE · LEI …", en: "Status ACTIVE · LEI …" }, ok: true },
-            { l: { ko: "사업장", en: "Site" }, v: { ko: "자카르타 · 주소·규모 확인", en: "Jakarta · address and size checked" } },
             { l: { ko: "주의 점검", en: "Caution check" }, v: { ko: "도메인·연락처 일치 · 사기 패턴 없음", en: "Domain and contacts match · no fraud pattern" } },
             { l: { ko: "예외 시", en: "If a check fails" }, v: { ko: "LEI 미조회·등록상태 비정상 → '주의·미확인' 경고", en: "No LEI or abnormal status → 'caution · not confirmed' flag" } }
           ],
           checks: [
-            { ko: "법인 상태 ACTIVE / LAPSED", en: "Legal status ACTIVE / LAPSED" },
-            { ko: "사업장 주소·규모", en: "Business site address and size" },
-            { ko: "도메인·연락처 일치", en: "Domain and contact details match" },
-            { ko: "조회 실패·비정상은 '주의·미확인'으로 분리 표시", en: "Lookup failures and abnormal status shown separately as 'caution · not confirmed'" }
+            { ko: "품목·수량·목적국, 희망 인증·납기·목표 단가", en: "Item, quantity, destination, wanted certificates, lead time and target price" },
+            { ko: "GLEIF 공개 원장 — 법인 상태 ACTIVE / LAPSED", en: "GLEIF public register — legal status ACTIVE / LAPSED" },
+            { ko: "사업장 주소·규모, 도메인·연락처 일치", en: "Business site address and size, domain and contact details match" },
+            { ko: "조회 실패·비정상은 '주의·미확인'으로 분리 표시", en: "Lookup failures and abnormal status shown separately as 'caution · not confirmed'" },
+            { ko: "수락 / 보류 응답 — 한국 영업시간 30분 내 알림", en: "Accept or hold — alerted within 30 minutes in Korean business hours" }
           ],
-          duration: { ko: "즉시 ~ 2시간 (AI 조회 후 담당자 확인)", en: "Now – 2 h (AI lookup, then desk review)" },
-          who: { ko: "AI 필터 → 담당자 확인. '주의' 표시가 있으면 대표 보고", en: "AI filter → desk review; a 'caution' flag goes up to the principal" },
+          duration: { ko: "접수 즉시 ~ 2시간 (알림은 한국 영업시간 30분 이내)", en: "Immediately – 2 h (alert within 30 minutes in Korean business hours)" },
+          who: { ko: "AI 조회 → 담당자 확인. '주의' 표시가 있으면 대표 보고", en: "AI lookup → desk review; a 'caution' flag goes up to the principal" },
           link: { href: "./trade/", text: { ko: "법인 실존 조회 →", en: "Check a legal entity →" } }
         },
         {
-          t: { ko: "AI 가견적(PI) 초안 자동 생성", en: "AI draft PI generated" },
+          t: { ko: "공급 서류·생산 준비 확인 & NCNDA 체결", en: "Supply documents & production readiness — NCNDA signed" },
+          s: { ko: "사업자등록증·공장·인증·MOQ·리드타임 확인 후 NCNDA 서명", en: "Registration, factory, certificates, MOQ and lead time checked, then the NCNDA is signed" },
+          time: { ko: "1~2 영업일", en: "1–2 business days" },
+          screenHead: { ko: "공급 준비 · NCNDA · READINESS", en: "SUPPLY READINESS · NCNDA" },
+          rows: [
+            { l: { ko: "사업자등록증", en: "Registration" }, v: { ko: "상호·주소·대표·업종 대조 일치", en: "Name, address, representative and industry matched" }, ok: true },
+            { l: { ko: "공장 · 생산", en: "Factory · production" }, v: { ko: "가동 라인 · 실제 MOQ · 리드타임 서면 확인", en: "Running lines · real MOQ and lead time confirmed in writing" } },
+            { l: { ko: "수출 서류", en: "Export documents" }, v: { ko: "CoA · SDS · CFS · 시험성적서 · 원산지증명", en: "CoA · SDS · CFS · test reports · certificate of origin" } },
+            { l: { ko: "NCNDA", en: "NCNDA" }, v: { ko: "체결 — 우회거래 금지 24개월 · 기밀유지 (서명 후 바이어 정보 제공)", en: "Signed — no circumvention 24 months · confidentiality (buyer details after signature)" }, ok: true }
+          ],
+          checks: [
+            { ko: "사업자등록증·공장 주소·보유 인증서", en: "Business registration, factory address and certificates held" },
+            { ko: "실제 MOQ·생산 능력·리드타임 — 서면 확인", en: "Real MOQ, production capacity and lead time confirmed in writing" },
+            { ko: "수출 서류(CoA·SDS·CFS·시험성적서·원산지증명)", en: "Export documents (CoA, SDS, CFS, test reports, certificate of origin)" },
+            { ko: "NCNDA(우회거래 금지·기밀유지) — 가견적·소개 전에 서명", en: "NCNDA (non-circumvention and confidentiality) signed before the draft PI and introduction" },
+            { ko: "확인하지 못한 항목은 '미확인'으로 표기", en: "Anything unchecked stays marked 'not confirmed'" }
+          ],
+          duration: { ko: "1~2 영업일 (서류 수령 즉시 착수)", en: "1–2 business days (started as soon as documents arrive)" },
+          who: { ko: "제조사 담당자 — 서류 제출과 NCNDA 서명. 확인 못한 항목은 대표 보고", en: "The manufacturer's contact submits documents and signs the NCNDA; unchecked items go to the principal" },
+          link: { href: "./safety/", text: { ko: "NCNDA · 4단계 안전거래 기준 →", en: "NCNDA · four-step safe-trade standard →" } }
+        },
+        {
+          t: { ko: "AI 가견적(PI) 초안 생성", en: "AI draft PI generated" },
           s: { ko: "출고가·물류·수수료(또는 순마진 50:50)·안전거래 조항 자동 삽입", en: "Ex-works price, freight, fee (or 50:50 net margin), safe-trade clauses inserted" },
           time: { ko: "즉시", en: "Instant" },
           screenHead: { ko: "PI 초안 · DRAFT PI", en: "DRAFT PI · provisional" },
