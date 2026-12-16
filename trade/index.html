@@ -418,7 +418,7 @@ footer b{color:#fff}
           var c2 = el("div"); c2.appendChild(el("b", null, m.registration_status || "–")); c2.appendChild(el("span", null, "등록 상태")); kp.appendChild(c2);
           var c3 = el("div"); c3.appendChild(el("b", null, (m.legal_address && m.legal_address.country) || "–")); c3.appendChild(el("span", null, "국가")); kp.appendChild(c3);
           d.appendChild(kp);
-          d.appendChild(el("p", "fine", "LEI " + (m.lei || "-") + " · 관할 " + (m.jurisdiction || "-") + " · 등록일 " + (m.registered_at ? m.registered_at.slice(0, 10) : "-") + (m.registration_authority ? " · 등록기관 " + m.registration_authority : "") + (m.managing_lou ? " · LOU " + m.managing_lou : "")));
+          d.appendChild(el("p", "fine", "LEI " + (m.lei || "-") + " · 관할 " + (m.jurisdiction || "-") + " · 등록일 " + (typeof m.registered_at === "string" ? m.registered_at.slice(0, 10) : "-") + (m.registration_authority ? " · 등록기관 " + m.registration_authority : "") + (m.managing_lou ? " · LOU " + m.managing_lou : "")));
           if (m.headquarters_address) d.appendChild(el("p", "fine", "본사: " + [m.headquarters_address.address_lines, m.headquarters_address.city, m.headquarters_address.country].filter(Boolean).join(", ")));
           if (m.source_url) {
             var link = el("a", "fine", "GLEIF 원장에서 보기 ↗");
