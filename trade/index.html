@@ -74,6 +74,17 @@ select:focus,input:focus{outline:2px solid #B08344;outline-offset:1px}
 .certs li b{font-weight:800}
 .fine{font-size:11px;color:var(--muted)}
 .msg{font-size:12.5px;color:#334155}
+/* 안전거래 4단계 띠 (2026-12-16) */
+.safe-band{background:#fff;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.safe-band h2{margin:0 0 6px;font-size:14px;font-weight:800;color:var(--navy)}
+.safe-band p{margin:0;font-size:12.4px;color:#334155;line-height:1.6}
+.safe-band a{color:#1D4ED8;font-weight:800;text-decoration:none}
+.safe-band .steps{display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:10px 0 0}
+.safe-band .steps div{background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:11.5px;line-height:1.5;color:#334155}
+.safe-band .steps b{display:block;font-size:10px;letter-spacing:.08em;color:var(--gold);font-weight:800;margin-bottom:3px}
+.safe-more{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:11.5px}
+.safe-more a{display:inline-flex;align-items:center;gap:4px;border:1px solid #C7D2E2;border-radius:999px;padding:5px 10px;color:var(--navy);font-weight:800;text-decoration:none;background:#fff}
+.safe-more a:hover{border-color:var(--navy)}
 .msg.err{color:#B42318}
 .skel{height:12px;background:linear-gradient(90deg,#EEF2F9,#DCE3EE,#EEF2F9);border-radius:6px;margin:6px 0;animation:p 1.2s infinite}
 @keyframes p{0%{opacity:.5}50%{opacity:1}100%{opacity:.5}}
@@ -89,6 +100,7 @@ footer b{color:#fff}
     <nav>
       <a href="/">홈</a>
       <a href="/buyer/">바이어 데스크</a>
+      <a href="/safety/">안전거래</a>
       <a href="/guide/">이용 가이드</a>
     </nav>
   </div>
@@ -103,6 +115,22 @@ footer b{color:#fff}
 </section>
 
 <main class="wrap">
+  <section class="safe-band">
+    <h2>안전거래 4단계 중 1단계를 여기서 확인합니다</h2>
+    <p>이 화면은 AIDODO 4단계 안전거래 원칙의 <b>1단계(거래 전 KYB 실사)</b> 도구입니다. 법인 실존을 먼저 확인하고, 아래 순세로 돈이 움직입니다.</p>
+    <div class="steps">
+      <div><b>01 거래 전 · KYB</b>법인 실존(GLEIF) · 사업장·공장 규모 · 도메인/SNS · 사업자등록증 대조</div>
+      <div><b>02 거래 중 · 대금</b>전액 선금 금지 — 30/40/30 분할 · L/C · 에스크로</div>
+      <div><b>03 선적 전 · 검품</b>SGS·Intertek·CCIC 실물 사진 · 성적서 확인 후 잔금</div>
+      <div><b>04 전 과정 · TRACE</b>RFQ·스펙·CI/PL·검품 리포트 타임스탬프 기록</div>
+    </div>
+    <p style="margin-top:10px">처음 거래는 큰 물량 대신 <b>소액 샘플·파일럿 오더</b>로 먼저 검증하시기를 권합니다. 양쪽이 같은 기준으로 거래하도록, 수출사에게도 같은 안내를 드립니다.</p>
+    <div class="safe-more">
+      <a href="/safety/">안전거래 4단계 전체 보기 →</a>
+      <a href="/safety/#checklist">양측 체크리스트</a>
+      <a href="/safety/#liability">법적 책임 한계·실사 범위</a>
+    </div>
+  </section>
   <section class="card">
     <h2>1. 품목과 타깃 국가 고르기</h2>
     <p class="sub">기본값은 K-뷰티 대표 품목(화장품 HS 3304)과 6개 주요 시장입니다. 국가를 바꾸거나 여러 개를 함께 볼 수 있습니다.</p>
@@ -130,8 +158,8 @@ footer b{color:#fff}
   </section>
 
   <section class="card">
-    <h2>2. 거래 상대 법인 실존 확인 (GLEIF)</h2>
-    <p class="sub">바이어·공급사가 실제 등록 법인인지 LEI(법인식별기호) 공개 원장으로 확인합니다. LEI 가 없다고 없는 회사라는 뜻은 아닙니다(등록은 법인 선택).</p>
+    <h2>2. 거래 상대 법인 실존 확인 (GLEIF) — 안전거래 4단계 중 1단계</h2>
+    <p class="sub">바이어·공급사가 실제 등록 법인인지 LEI(법인식별기호) 공개 원장으로 확인합니다. LEI 가 없다고 없는 회사라는 뜻은 아닙니다(등록은 법인 선택). 확인이 끝나면 2단계(분할 정산)·3단계(선적 전 검품)로 넘어가며, 이 순서는 <a href="/safety/" style="color:#1D4ED8;font-weight:800">안전거래 4단계</a>에 그대로 적어 두었습니다.</p>
     <div class="row">
       <label class="fld">법인명 (영문 권장)
         <input id="entName" type="text" placeholder="예: L'Oreal, Samsung C&T">
@@ -150,12 +178,13 @@ footer b{color:#fff}
   </section>
 
   <p class="fine">자료: UN Comtrade 공개 미리보기 API(수입 규모·상위 교역국) · 관세율·FTA·인증은 관세청 FTA포털, EU TARIC, 일본 세관, 중국 GACC, 각국 규제기관(FDA·CPSC·HSA·BPOM·BPJPH·MOHAP) 공개 자료를 정리한 안내입니다. GLEIF 공개 API(법인 실존). 개별 HS 10자리 세번·성분·효능 표시·원산지에 따라 세율과 요건이 달라지므로, 신고·통관 전에 관세사와 수입국 규제기관의 최종 확인을 받으세요.</p>
+  <p class="fine">위 법인 확인은 <a href="/safety/">AIDODO 안전거래 4단계</a>의 1단계입니다. 거래 전 실사에서 확인되지 않은 항목은 '미확인·주의'로 남기며, 법인 실존만으로 거래가 보증되지는 않습니다. 대금은 단계별로, 잔금은 선적 전 제3자 검품 이후에 — 2·3단계는 <a href="/safety/#payment">지급 일정</a>과 <a href="/safety/#steps">검품 절차</a>에 적어 두었습니다.</p>
 </main>
 
 <footer>
   <div class="wrap">
     <b>AIDODO Global Trade</b> · 케이알시스(KRSYS Inc.) B2B 글로벌 소싱·무역 본부 운영 · <a href="mailto:b2b@aidodo.kr" style="color:#E7C58D">b2b@aidodo.kr</a><br>
-    수입 수요·관세 조회는 공개 데이터를 그대로 보여주는 참고 도구입니다. 견적·계약은 별도 검증을 거칩니다.
+    수입 수요·관세 조회는 공개 데이터를 그대로 보여주는 참고 도구입니다. 견적·계약은 별도 검증을 거칩니다. 거래는 <a href="/safety/" style="color:#E7C58D">안전거래 4단계 원칙</a>으로 안내합니다 — AIDODO는 수출입 당사자·지급보증기관·대금 수탁기관이 아닙니다.
   </div>
 </footer>
 
