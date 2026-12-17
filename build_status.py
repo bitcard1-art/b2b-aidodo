@@ -140,6 +140,11 @@ def head():
     .doc-sum{{grid-template-columns:repeat(2,minmax(0,1fr));}}
     .doc-sum > div:nth-child(2n){{border-right:0;}}
   }}
+  @media (max-width:560px){{
+    /* 좁은 화면에서는 시각 열을 접어 '내려받기'가 스크롤 없이 보이게 한다. */
+    .doc-col-time{{display:none;}}
+    .doc-panel-body .tbl{{min-width:440px;font-size:12.4px;}}
+  }}
   @media (max-width:760px){{
     .doc-look{{grid-template-columns:minmax(0,1fr);}}
     .doc-look .btn{{width:100%;}}
@@ -395,7 +400,7 @@ window.B2B_API = "{API_BASE}";
         '<td><span class="doc-type">' + esc(d.doc_type_label || d.doc_type) + '</span>' + (d.note ? '<div class="doc-small">' + esc(d.note) + '</div>' : '') + '</td>' +
         '<td><span class="doc-sender">' + esc(sender) + '</span></td>' +
         '<td><b style="overflow-wrap:anywhere">' + esc(d.filename) + '</b><div class="doc-small">' + esc(bytes(d.bytes)) + '</div></td>' +
-        '<td class="doc-small">' + esc(when(d.created_at)) + '</td>' +
+        '<td class="doc-small doc-col-time">' + esc(when(d.created_at)) + '</td>' +
         '<td>' + dl + '</td>' +
         '</tr>';
     }}).join("");
@@ -404,7 +409,7 @@ window.B2B_API = "{API_BASE}";
       '<th scope="col">' + esc(t("docType")) + '</th>' +
       '<th scope="col">' + esc(t("sender")) + '</th>' +
       '<th scope="col">' + esc(t("file")) + '</th>' +
-      '<th scope="col">' + esc(t("time")) + '</th>' +
+      '<th scope="col" class="doc-col-time">' + esc(t("time")) + '</th>' +
       '<th scope="col">' + esc(t("action")) + '</th>' +
       '</tr></thead><tbody>' + rows + '</tbody></table></div>';
   }}
