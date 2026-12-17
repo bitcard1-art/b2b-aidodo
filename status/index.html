@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Case status &amp; document box — AIDODO Global Trade</title>
+<meta name="description" content="Look up one B2B inquiry by its request id and the email used, see its real state, and exchange documents — NCNDA, specification, CoA, quotation, PI — with the AIDODO desk.">
+<meta name="author" content="Youngdo Lee · KRSYS Inc.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://b2b.aidodo.kr/status/">
+<link rel="alternate" hreflang="en" href="https://b2b.aidodo.kr/status/">
+<link rel="alternate" hreflang="ko" href="https://b2b.aidodo.kr/status/#ko">
+<meta name="theme-color" content="#0F172A">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIDODO Global Trade">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:title" content="Case status &amp; document box — AIDODO Global Trade">
+<meta property="og:description" content="Look up one B2B inquiry by its request id and the email used, see its real state, and exchange documents — NCNDA, specification, CoA, quotation, PI — with the AIDODO desk.">
+<meta property="og:url" content="https://b2b.aidodo.kr/status/">
+<meta property="og:image" content="https://b2b.aidodo.kr/assets/og-b2b.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230F172A'/%3E%3Cpath d='M20 44 32 20l12 24' stroke='%23fff' stroke-width='4' fill='none' stroke-linecap='square'/%3E%3Crect x='41' y='43' width='7' height='7' fill='%23B08344'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/b2b.css?v=20261217fee">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebPage", "name": "Case status & document box — AIDODO Global Trade", "url": "https://b2b.aidodo.kr/status/", "description": "Look up one B2B inquiry by its request id and the email used, see its real state, and exchange documents — NCNDA, specification, CoA, quotation, PI — with the AIDODO desk.", "inLanguage": ["en", "ko"], "isPartOf": {"@type": "WebSite", "name": "AIDODO Global Trade", "url": "https://b2b.aidodo.kr/"}, "publisher": {"@type": "Organization", "name": "AIDODO Global Trade", "parentOrganization": {"@type": "Organization", "name": "KRSYS Inc.", "url": "https://krsys.net"}, "founder": {"@type": "Person", "name": "Youngdo Lee", "jobTitle": "Founder and Chairman, KRSYS Inc."}, "email": "godori@aidodo.kr"}}
+</script>
+<style>
+  /* ---------- 진행 조회 & 문서함 (이 페이지 전용) ---------- */
+  .doc-look{
+    margin-top:30px;background:#fff;border:1px solid rgba(255,255,255,.16);border-radius:16px;
+    padding:20px;box-shadow:0 24px 60px -36px rgba(0,0,0,.7);display:grid;gap:14px;
+    grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) auto;align-items:end;color:var(--navy);
+  }
+  .doc-look .field label{color:#5C6A7E;}
+  .doc-look .btn{height:44px;white-space:nowrap;}
+  .doc-look-help{margin-top:12px;font-size:12.5px;line-height:1.7;color:#93A1B8;max-width:58em;}
+  .doc-msg{margin-top:14px;font-size:13.5px;line-height:1.6;color:#C9D3E2;min-height:1.2em;}
+  .doc-msg[data-kind="err"]{color:#F3B7A6;}
+  .doc-msg[data-kind="ok"]{color:#BFE6CF;}
+  .doc-intro{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:8px;}
+  .doc-step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 20px 22px;box-shadow:var(--shadow-sm);}
+  .doc-step .n{font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--gold);}
+  .doc-step h3{margin:8px 0 6px;font-size:16px;color:var(--navy);letter-spacing:-.01em;}
+  .doc-step p{margin:0;font-size:13.2px;line-height:1.7;color:var(--muted);}
+  .doc-case{margin-top:6px;}
+  .doc-sum{display:grid;gap:0;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);
+    border-radius:14px;overflow:hidden;background:#fff;box-shadow:var(--shadow-sm);}
+  .doc-sum > div{padding:16px 18px;border-right:1px solid var(--line-2);min-width:0;}
+  .doc-sum > div:last-child{border-right:0;}
+  .doc-sum dt{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8A97AB;margin:0 0 6px;}
+  .doc-sum dd{margin:0;font-size:14.5px;font-weight:640;color:var(--navy);overflow-wrap:anywhere;}
+  .doc-sum dd small{display:block;font-size:11.5px;font-weight:500;color:var(--muted);margin-top:3px;}
+  .doc-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;
+    background:rgba(176,131,68,.14);color:#7A5622;font-size:12px;font-weight:700;}
+  .doc-badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);}
+  .doc-grid{display:grid;gap:18px;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);margin-top:18px;align-items:start;}
+  .doc-panel{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-sm);min-width:0;}
+  .doc-panel-head{padding:16px 18px;border-bottom:1px solid var(--line-2);display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+  .doc-panel-head h3{margin:0;font-size:15px;color:var(--navy);letter-spacing:-.01em;}
+  .doc-panel-head .sp{margin-left:auto;font-size:12px;color:var(--muted);}
+  .doc-panel-body{padding:16px 18px;}
+  .doc-panel-body.tight{padding:0;}
+  .doc-empty{padding:26px 18px;font-size:13.2px;color:var(--muted);line-height:1.7;}
+  .doc-form{display:grid;gap:12px;}
+  .doc-form .btn{width:100%;}
+  .doc-upload-msg{font-size:12.5px;line-height:1.6;min-height:1.1em;color:var(--muted);}
+  .doc-upload-msg[data-kind="err"]{color:#B4472F;}
+  .doc-upload-msg[data-kind="ok"]{color:#0B4F45;}
+  .doc-file{font-size:12px;color:var(--muted);overflow-wrap:anywhere;}
+  .doc-rules{margin:14px 0 0;padding:14px 16px;border-radius:12px;background:var(--soft-2,#F4F7FB);font-size:12px;line-height:1.75;color:var(--muted);}
+  .doc-rules b{color:var(--navy);}
+  .doc-dl{font-size:12.8px;font-weight:700;color:var(--navy);text-decoration:none;border-bottom:1px solid rgba(15,23,42,.24);}
+  .doc-dl:hover{border-bottom-color:var(--navy);}
+  .doc-type{display:inline-block;padding:2px 8px;border-radius:6px;background:#EEF2F7;color:#3A4A63;font-size:11.5px;font-weight:700;}
+  .doc-sender{font-size:12px;color:var(--muted);}
+  .doc-small{font-size:12px;color:var(--muted);}
+  @media (max-width:1040px){
+    .doc-grid{grid-template-columns:minmax(0,1fr);}
+    .doc-sum{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .doc-sum > div:nth-child(2n){border-right:0;}
+  }
+  @media (max-width:760px){
+    .doc-look{grid-template-columns:minmax(0,1fr);}
+    .doc-look .btn{width:100%;}
+    .doc-intro{grid-template-columns:minmax(0,1fr);}
+    .doc-sum{grid-template-columns:minmax(0,1fr);}
+    .doc-sum > div{border-right:0;border-bottom:1px solid var(--line-2);}
+    .doc-sum > div:last-child{border-bottom:0;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-inner">
+    <a class="brand" href="../" aria-label="AIDODO Global Trade — home">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="13" fill="#0F172A"/><path d="M18 45 32 18l14 27" stroke="#fff" stroke-width="4.2" fill="none"/><rect x="42" y="43" width="8" height="8" fill="#B08344"/></svg>
+      <span class="brand-txt">
+        <span class="brand-name">AIDODO</span>
+        <span class="brand-sub" data-i18n="brandSub">Global Trade · B2B Desk</span>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="../#verticals" data-i18n="navVert">All verticals</a>
+      <a href="../#governance" data-i18n="navGov">Governance</a>
+      <a href="../guide/" data-i18n="navGuide">Guide</a>
+      <a href="./" data-i18n="navStatus" aria-current="page">Documents</a>
+      <a href="../#principles" data-i18n="navPrin">Trade principles</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button class="lang-btn" type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button class="lang-btn" type="button" data-lang="ko" aria-pressed="false">KO</button>
+    </div>
+    <a class="nav-account" href="https://cloud.aidodo.kr/account/" aria-label="Account · 내 계정">
+      <svg class="nav-acc-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.2" r="3.6"/><path d="M4.9 20a7.1 7.1 0 0 1 14.2 0"/></svg>
+      <span class="lbl" data-i18n="navAccount">Account</span>
+    </a>
+    <div class="nav-cta">
+      <a class="btn btn-primary btn-sm" href="#inquiry" data-i18n="navCta">Send an inquiry</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--ind">
+    <div class="container hero-in">
+      <p class="crumb"><a href="../" data-i18n="crumbHome">B2B sourcing desk</a><span class="sep">/</span><b data-i18n="crumbDocs">Case status &amp; document box</b></p>
+      <p class="eyebrow" data-i18n="docEyebrow">Case status · Document box</p>
+      <h1 data-i18n="docH1">One case, one place for the papers.</h1>
+      <p class="hero-sub" data-i18n="docSub">Enter the request id from your acknowledgement mail and the email you used. You will see the real state of the inquiry and every document exchanged with the AIDODO desk — and you can upload the papers the desk still needs.</p>
+
+      <form class="doc-look" id="docLookup" novalidate autocomplete="off">
+        <div class="field">
+          <label for="docRequestId" data-i18n="docLblId">Request id <span class="req">*</span></label>
+          <input id="docRequestId" name="request_id" type="text" inputmode="text" spellcheck="false" autocapitalize="off" placeholder="488a49ed-19da-4aca-a61a-797c2f8d090f" data-i18n-ph="docPhId">
+        </div>
+        <div class="field">
+          <label for="docEmail" data-i18n="docLblEmail">Email used for the inquiry <span class="req">*</span></label>
+          <input id="docEmail" name="email" type="email" spellcheck="false" autocapitalize="off" placeholder="you@company.com" data-i18n-ph="docPhEmail">
+        </div>
+        <button class="btn btn-primary" type="submit" id="docLookupBtn" data-i18n="docLookupBtn">Open the case</button>
+      </form>
+      <p class="doc-look-help" data-i18n="docLookHelp">The request id is the uuid in your acknowledgement mail or in the b2b_request_quote response (the first 8 characters also work). An external AI assistant reaches the same box with the MCP tools <code>b2b_list_documents</code> · <code>b2b_upload_document</code>.</p>
+      <p class="doc-msg" id="docMsg" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="section" id="docDesk">
+    <div class="container">
+      <div id="docIntro">
+        <div class="sec-head">
+          <p class="eyebrow" data-i18n="docIntroEyebrow">How this page works</p>
+          <h2 data-i18n="docIntroH2">Status first, then the papers.</h2>
+        </div>
+        <div class="doc-intro">
+          <div class="doc-step">
+            <span class="n">01</span>
+            <h3 data-i18n="docS1H">Look up the case</h3>
+            <p data-i18n="docS1P">Request id plus the email used for the inquiry. The two must match — that pair is what opens one case and nothing else.</p>
+          </div>
+          <div class="doc-step">
+            <span class="n">02</span>
+            <h3 data-i18n="docS2H">Read the real state</h3>
+            <p data-i18n="docS2P">Received · under review · quoted · won · closed — the state recorded in the desk ledger, not a guess. Documents already exchanged are listed with type, sender and time.</p>
+          </div>
+          <div class="doc-step">
+            <span class="n">03</span>
+            <h3 data-i18n="docS3H">Exchange the papers</h3>
+            <p data-i18n="docS3P">Upload NCNDA, specification or drawing, CoA, quotation and proforma invoice up to 5MB. Files are stored on our side and the other party sees them on the same page.</p>
+          </div>
+        </div>
+        <p class="doc-rules" data-i18n="docRulesIntro"><b>What this page does not do:</b> it does not confirm a price, a lead time or a contract. Those are settled by a person at the desk in writing. Uploading a document records it; it does not accept or approve it.</p>
+      </div>
+
+      <div class="doc-case" id="docCase" hidden>
+        <div class="doc-sum" id="docSummary"></div>
+        <div class="doc-grid">
+          <div class="doc-panel">
+            <div class="doc-panel-head">
+              <h3 data-i18n="docListH">Documents on this case</h3>
+              <span class="sp" id="docCount">—</span>
+            </div>
+            <div class="doc-panel-body tight" id="docList"></div>
+          </div>
+          <div class="doc-panel">
+            <div class="doc-panel-head">
+              <h3 data-i18n="docUploadH">Upload a document</h3>
+            </div>
+            <div class="doc-panel-body">
+              <form class="doc-form" id="docUploadForm" enctype="multipart/form-data">
+                <div class="field">
+                  <label for="docType" data-i18n="docLblType">Document type</label>
+                  <select id="docType" name="doc_type">
+                    <option value="NCNDA" data-i18n="dtNCNDA">NCNDA</option>
+                    <option value="SPEC" data-i18n="dtSPEC">Specification / drawing</option>
+                    <option value="COA" data-i18n="dtCOA">Certificate of analysis</option>
+                    <option value="QUOTE" data-i18n="dtQUOTE">Quotation</option>
+                    <option value="PI" data-i18n="dtPI">Proforma invoice</option>
+                    <option value="OTHER" data-i18n="dtOTHER">Other document</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="docFile" data-i18n="docLblFile">File <span class="req">*</span></label>
+                  <input id="docFile" name="file" type="file" accept=".pdf,.hwpx,.docx,.xlsx,.csv,.png,.jpg,.jpeg,.txt,.md">
+                  <div class="doc-file" id="docFileHint"></div>
+                </div>
+                <div class="field">
+                  <label for="docNote" data-i18n="docLblNote">Note (optional)</label>
+                  <input id="docNote" name="note" type="text" maxlength="500" placeholder="Signed copy / revision 2" data-i18n-ph="docPhNote">
+                </div>
+                <button class="btn btn-primary" type="submit" id="docUploadBtn" data-i18n="docUploadBtn">Upload to this case</button>
+                <p class="doc-upload-msg" id="docUploadMsg" role="status" aria-live="polite"></p>
+              </form>
+              <p class="doc-rules" data-i18n="docRules"><b>Up to 5MB.</b> PDF · HWPX · DOCX · XLSX · CSV · PNG · JPG · TXT · MD. Executables, HTML and scripts are refused. Files stay in a private store and are opened only by this case's request id and email.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+
+<nav class="eco" aria-labelledby="ecoSitesTitle">
+  <div class="eco-head">
+    <p class="eco-kicker" id="ecoSitesTitle" data-i18n="ecoHead">Related Sites · AIDODO Ecosystem</p>
+    <p class="eco-lead" data-i18n="ecoLead">Five sites run by the same team and the same engine.</p>
+  </div>
+  <ul class="eco-grid">
+    <li><a class="eco-card" href="https://aidodo.kr/"><span class="eco-name" data-i18n="ecoLinoName">AIDODO · Lino</span><span class="eco-role" data-i18n="ecoLinoRole">Unmanned AX diagnosis — one workstream, a 4-page report by email within 24 hours</span><span class="eco-dom">aidodo.kr</span></a></li>
+    <li><a class="eco-card is-current" href="https://b2b.aidodo.kr/" aria-current="page"><span class="eco-name"><span data-i18n="ecoB2bName">AIDODO B2B · Global Trade</span><span class="eco-tag" data-i18n="ecoBadge">Current site</span></span><span class="eco-role" data-i18n="ecoB2bRole">Cross-border B2B sourcing desk across seven verticals</span><span class="eco-dom">b2b.aidodo.kr</span></a></li>
+    <li><a class="eco-card" href="https://cloud.aidodo.kr/"><span class="eco-name" data-i18n="ecoCloudName">AX Cloud</span><span class="eco-role" data-i18n="ecoCloudRole">The same engine inside your company — enterprise AI SaaS work infrastructure</span><span class="eco-dom">cloud.aidodo.kr</span></a></li>
+    <li><a class="eco-card" href="https://bpo.aidodo.kr/"><span class="eco-name" data-i18n="ecoBpoName">AIDODO AI Outsourcing</span><span class="eco-role" data-i18n="ecoBpoRole">Call centre, CS, trade documents and settlement — AI BPO</span><span class="eco-dom">bpo.aidodo.kr</span></a></li>
+    <li><a class="eco-card" href="https://pay.aidodo.kr/"><span class="eco-name" data-i18n="ecoPayName">AIDODO Pay · Non-Custodial Global Settlement</span><span class="eco-role" data-i18n="ecoPayRole">Non-custodial payment orchestration — Korea and Hong Kong settlement entities</span><span class="eco-dom">pay.aidodo.kr</span></a></li>
+  </ul>
+</nav>
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="brand" href="../" style="text-decoration:none">
+          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="13" fill="#1E2C47"/><path d="M18 45 32 18l14 27" stroke="#fff" stroke-width="4.2" fill="none"/><rect x="42" y="43" width="8" height="8" fill="#B08344"/></svg>
+          <span class="brand-txt">
+            <span class="brand-name">AIDODO</span>
+            <span class="brand-sub" data-i18n="brandSub">Global Trade · B2B Desk</span>
+          </span>
+        </a>
+        <p data-i18n="footIntro">Cross-border B2B sourcing desk for small and mid-sized companies, on both sides of the border. Korea first, open worldwide. Independent, document-first, operated under KRSYS Inc. governance.</p>
+      </div>
+      <div class="foot-col">
+        <h4 data-i18n="footVert">Verticals</h4>
+        <ul>
+          <li><a href="../cosmetics/" data-i18n="fv1">K-Beauty &amp; Cosmetics</a></li>
+          <li><a href="../semiconductor/" data-i18n="fv2">Semiconductor &amp; Parts</a></li>
+          <li><a href="../ingredients/" data-i18n="fv3">Raw Materials &amp; Ingredients</a></li>
+          <li><a href="../healthcare/" data-i18n="fv4">Health Supplements &amp; Healthcare</a></li>
+          <li><a href="../logistics/" data-i18n="fv5">Export Logistics &amp; Customs</a></li>
+          <li><a href="../manufacturing/" data-i18n="fv6">Custom Manufacturing &amp; Machining</a></li>
+          <li><a href="../compliance/" data-i18n="fv7">Export Compliance &amp; Certification</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4 data-i18n="footContact">Contact</h4>
+        <ul>
+          <li><a href="./" data-i18n="footGuide">Visitor guide</a></li>
+          <li><a href="../status/" data-i18n="footDocs">Case status &amp; document box</a></li>
+          <li><a href="mailto:godori@aidodo.kr">godori@aidodo.kr</a></li>
+          <li><a href="../#desk-contacts" target="_blank" rel="noopener" data-i18n="footCard">Working lead PANC card ↗</a></li>
+          <li><a href="https://krsys.net" target="_blank" rel="noopener">krsys.net ↗</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="foot-cloud">
+      <p data-i18n="footCloudLead"><b>Running this desk is one thing; installing the same engine in your own company is another.</b> A company adopting cloud AX SaaS — the same three layers, its own tenant and permissions — gets it as <b>AX Cloud</b>, on the same KRSYS infrastructure.</p>
+      <a class="fc-cta" href="https://cloud.aidodo.kr/" target="_blank" rel="noopener" data-i18n="footCloudCta">AX Cloud · cloud.aidodo.kr ↗</a>
+    </div>
+
+    <p class="foot-legal" data-i18n="footLegal"><b>AIDODO Global Trade</b> is an independent sourcing desk run by the B2B Global Sourcing &amp; Trade division of KRSYS Inc. (AIDODO), headed by Jinseo Yoo. It is not a manufacturer, brand owner, importer of record or registration agent, and it issues no certificate of any kind. Product safety, formula and GMP compliance remain with the manufacturer; registration, import licensing, local labelling and customs clearance remain with the importer of record. Korean patent applications 10-2026-0142305 and 10-2026-0142332 are filed and not yet granted. The desk operates its first partner network in Korea and accepts inquiries for other markets; no partner, supplier or certificate is claimed for a market where none is confirmed. Nothing on this page is an offer, a certificate, or a guarantee of registration, approval or customs clearance in any market. Prices, quantities and lead times are provisional until a manufacturer confirms them in writing and they are issued on a proforma invoice.</p>
+
+    <div class="foot-bottom">
+      <span>© <span id="yr">2026</span> AIDODO Global Trade · KRSYS Inc.</span>
+      <span data-i18n="footLoc">Seoul, Korea</span>
+      <a href="../#desk-contacts" target="_blank" rel="noopener" data-i18n="footSpecial">panc.krsys.net ↗</a>
+    </div>
+
+    <!-- 사업자 정보 · 이용약관 · 개인정보처리방침 (AIDODO 공통) -->
+    <div class="biz" id="biz-info" aria-label="Business information">
+      <p class="biz-name" data-i18n="bizName">KRSYS Inc. · CEO Youngdo Lee</p>
+      <p class="biz-line" data-i18n="bizReg">Business registration no. 214-87-82859 · E-commerce registration 제2014-경기광명-0064호</p>
+      <p class="biz-line" data-i18n="bizAddr">B-1008, 60 Haan-ro, Gwangmyeong-si, Gyeonggi-do, Korea (Soha-dong, Gwangmyeong Technopark)</p>
+      <p class="biz-line"><span data-i18n="bizContact">Tel +82-2-1544-7668 · ydlee@krsys.net</span> · <a href="https://www.krsys.net" target="_blank" rel="noopener">www.krsys.net</a></p>
+      <p class="biz-links"><a href="/terms.html" data-i18n="bizTerms">Terms of Service</a><span class="sep" aria-hidden="true">·</span><a href="/privacy.html" data-i18n="bizPrivacy">Privacy Policy</a><span class="sep" aria-hidden="true">·</span><a href="#biz-info" data-i18n="bizInfo">Business information</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+window.B2B_KO = {
+  "metaTitle": "진행 조회 & 문서함 — AIDODO 글로벌 트레이드",
+  "metaDesc": "접수번호와 접수에 쓴 이메일로 진행 상태를 조회하고, NCNDA·사양서·CoA·견적서·PI 를 AIDODO 데스크와 직접 주고받는 문서함입니다.",
+  "brandSub": "글로벌 트레이드 · B2B 데스크",
+  "navVert": "업종별 전용관",
+  "navGov": "거래 통제",
+  "navGuide": "이용안내",
+  "navStatus": "문서함",
+  "navPrin": "거래 원칙",
+  "navAccount": "내 계정",
+  "navCta": "문의하기",
+  "crumbHome": "B2B 소싱 데스크",
+  "crumbDocs": "진행 조회 &amp; 문서함",
+  "docEyebrow": "진행 조회 · 문서함",
+  "docH1": "한 건의 진행과 서류를, 한 화면에서.",
+  "docSub": "접수 확인 메일에 있는 접수번호와, 접수할 때 쓴 이메일을 넣으십시오. 이 건의 실제 진행 상태와 AIDODO 데스크가 주고받은 문서가 그대로 보이고, 데스크가 기다리는 서류를 직접 올릴 수 있습니다.",
+  "docLblId": "접수번호 <span class=\"req\">*</span>",
+  "docLblEmail": "접수에 쓴 이메일 <span class=\"req\">*</span>",
+  "docLookupBtn": "조회",
+  "docLookHelp": "접수번호는 접수 확인 메일이나 b2b_request_quote 응답에 있는 uuid 입니다(앞 8자리도 됩니다). 외부 AI 비서는 MCP 도구 <code>b2b_list_documents</code> · <code>b2b_upload_document</code> 로 같은 문서함을 씁니다.",
+  "docIntroEyebrow": "이 화면이 하는 일",
+  "docIntroH2": "진행을 먼저, 서류는 그다음.",
+  "docS1H": "건을 조회합니다",
+  "docS1P": "접수번호와 접수에 쓴 이메일. 두 값이 맞아야 그 한 건만 열립니다 — 다른 문의는 열리지 않습니다.",
+  "docS2H": "실제 상태를 봅니다",
+  "docS2P": "접수 · 검토중 · 견적 · 수주 · 종료 — 데스크 원장에 기록된 상태 그대로입니다. 이미 오간 문서는 유형·발신자·시각과 함께 나옵니다.",
+  "docS3H": "서류를 주고받습니다",
+  "docS3P": "NCNDA·사양서·도면·CoA·시험성적서·견적서·PI 를 5MB 까지 올립니다. 파일은 저희 쪽에 보관되고, 상대방도 같은 화면에서 봅니다.",
+  "docRulesIntro": "<b>이 화면이 하지 않는 일:</b> 가격·납기·계약을 확정하지 않습니다. 그 확정은 데스크의 사람이 서면으로 합니다. 문서를 올리는 것은 보관일 뿐, 수락·승인이 아닙니다.",
+  "docListH": "이 건의 문서",
+  "docUploadH": "문서 올리기",
+  "docLblType": "문서 유형",
+  "docLblFile": "파일 <span class=\"req\">*</span>",
+  "docLblNote": "메모(선택)",
+  "docUploadBtn": "이 건에 올리기",
+  "docRules": "<b>최대 5MB.</b> PDF · HWPX · DOCX · XLSX · CSV · PNG · JPG · TXT · MD. 실행파일·HTML·스크립트는 받지 않습니다. 파일은 비공개 저장소에 남고, 이 건의 접수번호와 이메일로만 열립니다.",
+  "ecoHead": "관련 사이트 · AIDODO 생태계",
+  "ecoLead": "같은 사람과 같은 엔진이 운영하는 다섯 개의 사이트입니다.",
+  "ecoLinoName": "AIDODO · 작가 리노",
+  "ecoLinoRole": "무인 AX 경영진단 — 업무 하나를 네 쪽 진단서로, 24시간 내 이메일",
+  "ecoB2bName": "AIDODO B2B · 글로벌 트레이드",
+  "ecoB2bRole": "7대 업종 크로스보더 B2B 소싱·무역 중개 데스크",
+  "ecoBadge": "현재 사이트",
+  "ecoCloudName": "AX Cloud",
+  "ecoCloudRole": "같은 엔진을 우리 회사에 — 기업용 AI SaaS 업무 인프라",
+  "ecoBpoName": "AIDODO AI 아웃소싱",
+  "ecoBpoRole": "콜센터·CS·수출입 서류·정산을 통째로 — AI BPO 위탁",
+  "ecoPayName": "AIDODO Pay · 비수탁 글로벌 결제·정산",
+  "ecoPayRole": "비수탁 결제 오케스트레이션 — 한국·홍콩 두 정산 엔티티",
+  "fv1": "화장품 · K-뷰티",
+  "fv2": "반도체 · 부품",
+  "fv3": "원료 · 소재",
+  "fv4": "건강기능식품 · 헬스케어",
+  "fv5": "수출입 물류 · 통관",
+  "fv6": "제조 · 임가공",
+  "fv7": "수출 인증 · 시험 · 규제",
+  "footIntro": "국경 양쪽 중소기업을 위한 크로스보더 B2B 소싱 데스크. 한국 우선·전 세계 오픈. 독립적이고 서류를 먼저 보며, 케이알시스 거버넌스 아래 운영합니다.",
+  "footVert": "업종별 전용관",
+  "footContact": "연락",
+  "footGuide": "이용안내",
+  "footDocs": "진행 조회 &amp; 문서함",
+  "footCard": "담당자 판크 명함 ↗",
+  "footCloudLead": "<b>이 데스크를 쓰는 일과, 같은 엔진을 자기 회사에 설치하는 일은 다릅니다.</b> 같은 3계층을 자기 테넌트와 권한으로 들이는 클라우드 AX SaaS가 <b>AX Cloud</b>이며, 케이알시스의 같은 인프라 위에서 제공됩니다.",
+  "footCloudCta": "AX Cloud · cloud.aidodo.kr ↗",
+  "footLegal": "<b>AIDODO Global Trade</b>는 주식회사 케이알시스(KRSYS Inc.)의 B2B 글로벌 소싱·무역 본부가 운영하는 독립 소싱 데스크입니다. 제조사, 브랜드 오너, 수입자(Importer of Record), 등록 대행사가 아니며 어떤 인증서도 발급하지 않습니다. 제품 안전성·배합·GMP 준수는 제조사 책임이고, 등록·수입 허가·현지 라벨·통관은 수입자 책임입니다. 국내 특허출원 10-2026-0142305, 10-2026-0142332는 출원 상태로 아직 등록되지 않았습니다. 데스크는 한국 파트너망을 1차로 운영하며 다른 시장의 문의도 받습니다. 확인되지 않은 시장의 파트너·공급사·인증서를 주장하지 않습니다. 이 페이지의 어떤 문장도 청약, 인증서, 또는 통관·등록·승인 보장이 아닙니다. 가격·수량·납기는 제조사가 서면으로 확정하고 프로포마 인보이스로 발급하기 전까지 가견적입니다.",
+  "footLoc": "서울, 대한민국",
+  "footSpecial": "panc.krsys.net ↗",
+  "bizName": "주식회사 케이알시스 (KRSYS Inc.) · 대표이사 이영도",
+  "bizReg": "사업자등록번호 214-87-82859 · 통신판매업신고 제2014-경기광명-0064호",
+  "bizAddr": "경기도 광명시 하안로 60, B동 1008호 (소하동, 광명테크노파크)",
+  "bizContact": "대표전화 02-1544-7668 · 이메일 ydlee@krsys.net",
+  "bizTerms": "이용약관",
+  "bizPrivacy": "개인정보처리방침",
+  "bizInfo": "사업자 정보"
+};
+window.B2B_META = {"industry": {"en": "Case status & document box", "ko": "진행 조회 & 문서함"}, "mail": "godori@aidodo.kr"};
+window.B2B_API = "https://api.aidodo.kr";
+</script>
+<script src="../assets/b2b.js?v=20261217lang"></script>
+<script>
+/* ---------- 진행 조회 & 문서함 ---------- */
+(function () {
+  "use strict";
+  var API = (window.B2B_API || "https://api.aidodo.kr").replace(/\/+$/, "");
+  var $ = function (id) { return document.getElementById(id); };
+  var state = { requestId: "", email: "", data: null, busy: false };
+
+  var T = {
+    ko: {
+      need: "접수번호와 이메일을 넣어 주십시오.",
+      badEmail: "이메일 형식을 확인해 주십시오.",
+      busy: "조회 중…",
+      notFound: "그 접수번호의 건을 찾지 못했습니다. 접수 확인 메일의 번호를 다시 확인해 주십시오.",
+      mismatch: "접수번호와 접수에 쓴 이메일이 맞지 않습니다. 둘 다 접수할 때 쓴 값이어야 합니다.",
+      invalid: "접수번호 형식이 아닙니다 — 접수번호(uuid 전체 또는 앞 8자리)를 넣어 주십시오.",
+      rate: "조회가 너무 잦습니다. 잠시 뒤 다시 시도해 주십시오.",
+      offline: "API에 연결하지 못했습니다. 네트워크를 확인한 뒤 다시 시도해 주십시오.",
+      found: "조회했습니다. 아래에서 진행 상태와 문서를 확인하십시오.",
+      none: "아직 오고 간 문서가 없습니다. 아래에서 NCNDA·사양서를 올리면 여기에 나타납니다.",
+      noFile: "올릴 파일을 선택해 주십시오.",
+      uploading: "올리는 중…",
+      uploaded: "보관했습니다. 아래 목록에 방금 올린 문서가 보입니다.",
+      upErr: "올리지 못했습니다: ",
+      received: "접수",
+      company: "회사", stateLabel: "진행 상태", receivedAt: "접수 시각", case: "접수번호",
+      docType: "유형", sender: "발신", file: "파일", time: "시각", action: "내려받기",
+      count: function (n) { return "문서 " + n + "건"; },
+      buyer: "바이어", desk: "AIDODO 데스크",
+      test: "테스트 건"
+    },
+    en: {
+      need: "Enter the request id and the email used for the inquiry.",
+      badEmail: "Please check the email address.",
+      busy: "Looking up…",
+      notFound: "No inquiry matches that request id. Please re-check the number in your acknowledgement mail.",
+      mismatch: "The request id and the email do not match. Both must be the ones used for the inquiry.",
+      invalid: "That is not a request id — enter the uuid (or its first 8 characters).",
+      rate: "Too many lookups. Please try again shortly.",
+      offline: "Could not reach the API. Check the network and try again.",
+      found: "Found it. The state and the documents are below.",
+      none: "No documents yet. Upload an NCNDA or a specification below and it will appear here.",
+      noFile: "Choose a file to upload.",
+      uploading: "Uploading…",
+      uploaded: "Stored. The document you just sent is at the top of the list.",
+      upErr: "Upload failed: ",
+      received: "Received",
+      company: "Company", stateLabel: "State", receivedAt: "Received", case: "Request id",
+      docType: "Type", sender: "From", file: "File", time: "Time", action: "Download",
+      count: function (n) { return n + (n === 1 ? " document" : " documents"); },
+      buyer: "Buyer", desk: "AIDODO desk",
+      test: "Test case"
+    }
+  };
+
+  function lang() { return document.documentElement.getAttribute("lang") === "ko" ? "ko" : "en"; }
+  function t(key) { var d = T[lang()]; return d[key]; }
+
+  function setMsg(text, kind) {
+    var el = $("docMsg");
+    el.textContent = text || "";
+    if (kind) el.setAttribute("data-kind", kind); else el.removeAttribute("data-kind");
+  }
+
+  function esc(s) {
+    return String(s === undefined || s === null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  function bytes(n) {
+    if (n === null || n === undefined) return "—";
+    if (n < 1024) return n + " B";
+    if (n < 1024 * 1024) return (n / 1024).toFixed(1) + " KB";
+    return (n / (1024 * 1024)).toFixed(2) + " MB";
+  }
+
+  function when(iso) {
+    if (!iso) return "—";
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return String(iso).slice(0, 16).replace("T", " ");
+    var p = function (n) { return n < 10 ? "0" + n : "" + n; };
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes());
+  }
+
+  function render(data) {
+    state.data = data;
+    $("docIntro").hidden = true;
+    $("docCase").hidden = false;
+
+    var docs = data.documents || [];
+    var summary = $("docSummary");
+    summary.innerHTML =
+      '<div><dt>' + esc(t("case")) + '</dt><dd class="mono" style="font-size:12.5px;font-weight:600;overflow-wrap:anywhere">' + esc(data.request_id) + (data.is_test ? ' <span class="doc-badge">' + esc(t("test")) + '</span>' : '') + '</dd></div>' +
+      '<div><dt>' + esc(t("company")) + '</dt><dd>' + esc(data.company || "—") + (data.vertical ? '<small>' + esc(data.vertical) + (data.quantity ? ' · ' + esc(data.quantity) : '') + (data.market ? ' → ' + esc(data.market) : '') + '</small>' : '') + '</dd></div>' +
+      '<div><dt>' + esc(t("stateLabel")) + '</dt><dd><span class="doc-badge">' + esc(data.state_label || data.status || "—") + '</span></dd></div>' +
+      '<div><dt>' + esc(t("receivedAt")) + '</dt><dd style="font-size:13px;font-weight:600">' + esc(when(data.received_at)) + '</dd></div>';
+
+    $("docCount").textContent = t("count")(docs.length);
+    var list = $("docList");
+    if (!docs.length) {
+      list.innerHTML = '<div class="doc-empty">' + esc(t("none")) + '</div>';
+      return;
+    }
+    var rows = docs.map(function (d) {
+      var sender = d.sender_role === "desk" ? t("desk") : t("buyer");
+      var dl = d.download_url
+        ? '<a class="doc-dl" href="' + esc(d.download_url) + '" rel="noopener">' + esc(t("action")) + ' ↓</a>'
+        : '<span class="doc-small">—</span>';
+      return '<tr>' +
+        '<td><span class="doc-type">' + esc(d.doc_type_label || d.doc_type) + '</span>' + (d.note ? '<div class="doc-small">' + esc(d.note) + '</div>' : '') + '</td>' +
+        '<td><span class="doc-sender">' + esc(sender) + '</span></td>' +
+        '<td><b style="overflow-wrap:anywhere">' + esc(d.filename) + '</b><div class="doc-small">' + esc(bytes(d.bytes)) + '</div></td>' +
+        '<td class="doc-small">' + esc(when(d.created_at)) + '</td>' +
+        '<td>' + dl + '</td>' +
+        '</tr>';
+    }).join("");
+    list.innerHTML = '<div class="tbl-wrap" style="border:0;border-radius:0;box-shadow:none">' +
+      '<table class="tbl" style="min-width:640px"><thead><tr>' +
+      '<th scope="col">' + esc(t("docType")) + '</th>' +
+      '<th scope="col">' + esc(t("sender")) + '</th>' +
+      '<th scope="col">' + esc(t("file")) + '</th>' +
+      '<th scope="col">' + esc(t("time")) + '</th>' +
+      '<th scope="col">' + esc(t("action")) + '</th>' +
+      '</tr></thead><tbody>' + rows + '</tbody></table></div>';
+  }
+
+  function showMsg(kind, text) {
+    setMsg(text, kind);
+  }
+
+  function lookup() {
+    var id = ($("docRequestId").value || "").trim();
+    var email = ($("docEmail").value || "").trim();
+    if (!id || !email) { showMsg("err", t("need")); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { showMsg("err", t("badEmail")); return; }
+    state.requestId = id;
+    state.email = email;
+    $("docLookupBtn").disabled = true;
+    showMsg("", t("busy"));
+    var url = API + "/v1/b2b/inquiries/" + encodeURIComponent(id) + "?email=" + encodeURIComponent(email) + "&lang=" + lang();
+    fetch(url, { headers: { accept: "application/json" }, cache: "no-store" })
+      .then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (body) { return { status: res.status, body: body }; });
+      })
+      .then(function (r) {
+        if (r.status === 200 && r.body && r.body.ok) {
+          render(r.body);
+          showMsg("ok", t("found"));
+          var u = new URL(location.href);
+          u.searchParams.set("request_id", id);
+          u.searchParams.set("email", email);
+          history.replaceState(null, "", u.toString());
+          return;
+        }
+        if (r.status === 404) showMsg("err", t("notFound"));
+        else if (r.status === 403) showMsg("err", t("mismatch"));
+        else if (r.status === 400 || r.status === 409) showMsg("err", t("invalid"));
+        else if (r.status === 429) showMsg("err", t("rate"));
+        else showMsg("err", (r.body && (r.body.note_en || r.body.error)) || t("offline"));
+      })
+      .catch(function () { showMsg("err", t("offline")); })
+      .then(function () { $("docLookupBtn").disabled = false; });
+  }
+
+  function upload(ev) {
+    ev.preventDefault();
+    var fileEl = $("docFile");
+    var msg = $("docUploadMsg");
+    msg.removeAttribute("data-kind");
+    if (!state.requestId) { setMsg("err", t("need")); return; }
+    if (!fileEl.files || !fileEl.files.length) { msg.textContent = t("noFile"); msg.setAttribute("data-kind", "err"); return; }
+    var fd = new FormData();
+    fd.set("file", fileEl.files[0]);
+    fd.set("doc_type", $("docType").value);
+    fd.set("email", state.email);
+    var note = ($("docNote").value || "").trim();
+    if (note) fd.set("note", note);
+    fd.set("lang", lang());
+    $("docUploadBtn").disabled = true;
+    msg.textContent = t("uploading");
+    fetch(API + "/v1/b2b/inquiries/" + encodeURIComponent(state.requestId) + "/documents", {
+      method: "POST", body: fd, headers: { accept: "application/json" }
+    })
+      .then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (body) { return { status: res.status, body: body }; });
+      })
+      .then(function (r) {
+        if (r.status === 201 && r.body && r.body.ok) {
+          msg.textContent = t("uploaded");
+          msg.setAttribute("data-kind", "ok");
+          fileEl.value = "";
+          $("docFileHint").textContent = "";
+          $("docNote").value = "";
+          lookup();
+          return;
+        }
+        var why = (r.body && (r.body.message_en || r.body.message_ko || r.body.error)) || ("HTTP " + r.status);
+        msg.textContent = t("upErr") + why;
+        msg.setAttribute("data-kind", "err");
+      })
+      .catch(function () { msg.textContent = t("offline"); msg.setAttribute("data-kind", "err"); })
+      .then(function () { $("docUploadBtn").disabled = false; });
+  }
+
+  $("docLookup").addEventListener("submit", function (e) { e.preventDefault(); lookup(); });
+  $("docUploadForm").addEventListener("submit", upload);
+  $("docFile").addEventListener("change", function () {
+    var f = $("docFile").files && $("docFile").files[0];
+    $("docFileHint").textContent = f ? (f.name + " · " + bytes(f.size)) : "";
+  });
+
+  /* 언어가 바뀌면 결과 화면을 다시 그린다(문구·유형 라벨·진행 상태). */
+  document.querySelectorAll(".lang-btn[data-lang]").forEach(function (b) {
+    b.addEventListener("click", function () { if (state.data) { lookup(); } });
+  });
+  var sel = document.querySelector("[data-lang-select]");
+  if (sel) sel.addEventListener("change", function () { if (state.data) { lookup(); } });
+  window.addEventListener("hashchange", function () { if (state.data) { lookup(); } });
+
+  /* 주소에 값이 실려 오면 바로 조회한다(?request_id=…&email=… · 접수 확인 메일의 링크). */
+  var q = new URLSearchParams(location.search);
+  if (q.get("request_id")) $("docRequestId").value = q.get("request_id");
+  if (q.get("email")) $("docEmail").value = q.get("email");
+  if (q.get("request_id") && q.get("email")) lookup();
+})();
+</script>
+</body>
+</html>

@@ -68,6 +68,7 @@
       <a href="#workflow" data-i18n="navWorkflow">Workflow</a>
       <a href="#operator" data-i18n="navOp">Operator</a>
       <a href="./guide/" data-i18n="navGuide">Guide</a>
+      <a href="./status/" data-i18n="navDocs">Documents</a>
     </nav>
     <label class="lang-dd" title="언어 선택 · Language">
       <svg class="lang-dd-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><path d="M3.8 12h16.4M12 3.8c2.2 2.3 3.3 5.1 3.3 8.2s-1.1 5.9-3.3 8.2c-2.2-2.3-3.3-5.1-3.3-8.2s1.1-5.9 3.3-8.2Z"/></svg>
@@ -1127,6 +1128,36 @@
     </div>
   </section>
 
+  <!-- ================= CASE STATUS & DOCUMENT BOX ================= -->
+  <section class="section" id="documents">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow" data-i18n="docEyebrow">Case status &amp; document box</p>
+        <h2 data-i18n="docH2">Track the case and exchange the papers on one page.</h2>
+        <p class="lead" data-i18n="docLead">The request id in your acknowledgement mail and the email you used open one case — and only that case. There you see the state recorded in our ledger and every document that has changed hands: NCNDA, specification or drawing, certificate of analysis, quotation and proforma invoice. The papers the desk is still waiting for can be uploaded on the same page.</p>
+      </div>
+      <div class="exec">
+        <div class="exec-a">
+          <h3 data-i18n="docExecH">The same box the desk and your AI assistant use.</h3>
+          <p data-i18n="docExecP">A person at the desk and an external AI assistant you delegate to work on the same case record through the same API — the browser page for you, the MCP tools <code>b2b_list_documents</code> and <code>b2b_upload_document</code> for the assistant. Uploading a document stores it; it does not confirm a price, a lead time or a contract.</p>
+          <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:10px">
+            <a class="btn btn-light btn-sm" href="./status/" data-i18n="docCta1">Open the document box →</a>
+            <a class="btn btn-ghost-light btn-sm" href="./guide/" data-i18n="docCta2">How the desk works</a>
+          </div>
+        </div>
+        <div class="exec-b">
+          <ul>
+            <li data-i18n="docL1"><b>NCNDA</b><span>Signed confidentiality agreement before any specification or formulation is opened.</span></li>
+            <li data-i18n="docL2"><b>Specification · drawing</b><span>Revision, tolerance, material and the drawing the quotation is priced from.</span></li>
+            <li data-i18n="docL3"><b>CoA · test report</b><span>The analysis that travels with the batch — issued by the manufacturer or a test house.</span></li>
+            <li data-i18n="docL4"><b>Quotation · proforma invoice</b><span>What the desk issued on this case, kept with the version it belongs to.</span></li>
+            <li data-i18n="docL5"><b>5MB per file</b><span>PDF · HWPX · DOCX · XLSX · CSV · PNG · JPG · TXT · MD. Executables and HTML are refused.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= INQUIRY ================= -->
   <section class="section section--soft" id="inquiry">
     <div class="container">
@@ -1285,6 +1316,7 @@
         <h4 data-i18n="footContact">Contact</h4>
         <ul>
           <li><a href="./guide/" data-i18n="footGuide">Visitor guide</a></li>
+          <li><a href="./status/" data-i18n="footDocs">Case status &amp; document box</a></li>
           <li><a href="./supplier/">공급사 데스크 · Supplier desk</a></li>
           <li><a href="./buyer/">바이어 데스크 · Buyer desk</a></li>
           <li><a href="./safety/" data-i18n="footSafety">Safe-trade standard</a></li>
@@ -1769,6 +1801,20 @@
     /* ---------- 안전거래 4단계 표준 (2026-12-16) ---------- */
     footSafety: "안전거래 표준",
     navSafety: "안전거래",
+    navDocs: "문서함",
+    footDocs: "진행 조회 &amp; 문서함",
+    docEyebrow: "진행 조회 · 문서함",
+    docH2: "진행과 서류를 한 화면에서 주고받습니다.",
+    docLead: "접수 확인 메일에 있는 접수번호와 접수에 쓴 이메일을 넣으면 그 한 건만 열립니다. 원장에 기록된 진행 상태와, 오고 간 문서 전부 — NCNDA, 사양서·도면, 시험성적서(CoA), 견적서, Proforma Invoice — 가 그 자리에 나옵니다. 데스크가 아직 기다리는 서류는 같은 화면에서 올릴 수 있습니다.",
+    docExecH: "데스크와 AI 비서가 같은 문서함을 씁니다.",
+    docExecP: "데스크의 사람과, 위임을 받은 외부 AI 비서가 같은 접수 건을 같은 API 로 다룹니다 — 브라우저 화면은 사람에게, MCP 도구 b2b_list_documents · b2b_upload_document 는 AI 비서에게. 문서를 올리는 것은 보관일 뿐, 가격·납기·계약을 확정하지 않습니다.",
+    docCta1: "문서함 열기 →",
+    docCta2: "데스크는 어떻게 일하나",
+    docL1: "<b>NCNDA</b><span>사양서·처방을 열기 전에 서명하는 비밀유지계약.</span>",
+    docL2: "<b>사양서 · 도면</b><span>리비전·공차·재질 — 견적이 이 도면에서 계산됩니다.</span>",
+    docL3: "<b>CoA · 시험성적서</b><span>배치와 함께 가는 분석 결과 — 제조사나 시험소가 발행합니다.</span>",
+    docL4: "<b>견적서 · Proforma Invoice</b><span>이 건에서 데스크가 발행한 문서와 그 버전.</span>",
+    docL5: "<b>파일당 5MB</b><span>PDF · HWPX · DOCX · XLSX · CSV · PNG · JPG · TXT · MD. 실행파일·HTML 은 받지 않습니다.</span>",
     sfEyebrow: "안전거래 표준 · 수출사·바이어 양쪽에 같은 기준",
     sfH2: "돈을 보내기 전에 무엇을 보고 판단할지, 양쪽이 같은 기준으로 확인합니다.",
     sfLead: "국경을 넘는 B2B는 결국 '무엇을 보고 돈을 믿고 보내는가'의 문제입니다. AIDODO는 수출 중소기업과 해외 바이어에게 같은 4단계를 같은 문장으로 안내합니다 — 거래 전 상대 확인(KYB), 거래 중 단계별 대금 보호, 잔금 전 제3자 검품, 그리고 전 과정을 남기는 TRACE 기록. 처음에는 샘플·파일럿 오더로 작게 시작하고, 작은 선적 하나가 양쪽에서 안전하게 끝나면 그때 물량을 키웁니다.",

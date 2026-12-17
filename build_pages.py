@@ -112,6 +112,9 @@ COMMON = {
     "bizPrivacy": ("Privacy Policy", "개인정보처리방침"),
     "bizInfo": ("Business information", "사업자 정보"),
     "navPrin": ("Trade principles", "거래 원칙"),
+    # 2026-12-17: 접수 진행 조회 + 문서함(/status/) — 바이어·데스크가 같은 화면에서 서류를 주고받는다.
+    "navStatus": ("Documents", "문서함"),
+    "footDocs": ("Case status &amp; document box", "진행 조회 &amp; 문서함"),
     "navCta": ("Send an inquiry", "문의하기"),
     "navAccount": ("Account", "내 계정"),
     "crumbHome": ("B2B sourcing desk", "B2B 소싱 데스크"),
@@ -417,10 +420,12 @@ def head(v, KO):
 """
 
 
-def header(KO, guide_page=False):
+def header(KO, guide_page=False, status_page=False):
     cta_href = "../#inquiry" if guide_page else "#inquiry"
     guide_href = "./" if guide_page else "../guide/"
     guide_ac = ' aria-current="page"' if guide_page else ""
+    status_href = "./" if status_page else "../status/"
+    status_ac = ' aria-current="page"' if status_page else ""
     return f"""
 <header class="site-header">
   <div class="nav-inner">
@@ -435,6 +440,7 @@ def header(KO, guide_page=False):
       <a href="../#verticals" data-i18n="navVert">{pair(KO, "navVert", COMMON["navVert"])}</a>
       <a href="../#governance" data-i18n="navGov">{pair(KO, "navGov", COMMON["navGov"])}</a>
       <a href="{guide_href}" data-i18n="navGuide"{guide_ac}>{pair(KO, "navGuide", COMMON["navGuide"])}</a>
+      <a href="{status_href}" data-i18n="navStatus"{status_ac}>{pair(KO, "navStatus", COMMON["navStatus"])}</a>
       <a href="../#principles" data-i18n="navPrin">{pair(KO, "navPrin", COMMON["navPrin"])}</a>
     </nav>
     <div class="lang-switch" role="group" aria-label="Language">
@@ -1076,6 +1082,7 @@ def footer(KO, guide_page=False, card=None, eco="", special=None, special_label=
         <h4 data-i18n="footContact">{pair(KO, "footContact", COMMON["footContact"])}</h4>
         <ul>
           <li><a href="{guide_href}" data-i18n="footGuide">{pair(KO, "footGuide", COMMON["footGuide"])}</a></li>
+          <li><a href="../status/" data-i18n="footDocs">{pair(KO, "footDocs", COMMON["footDocs"])}</a></li>
           <li><a href="mailto:{MAIL}">{MAIL}</a></li>
           <li><a href="{card}" target="_blank" rel="noopener" data-i18n="footCard">{pair(KO, "footCard", COMMON["footCard"])}</a></li>
           <li><a href="https://krsys.net" target="_blank" rel="noopener">krsys.net ↗</a></li>
@@ -1172,10 +1179,12 @@ def build_stub(v):
 
 
 def build_sitemap():
-    urls = [f"{SITE}/"] + [f"{SITE}/{v['slug']}/" for v in VERTICALS] + [f"{SITE}/guide/"]
+    urls = [f"{SITE}/"] + [f"{SITE}/{v['slug']}/" for v in VERTICALS] + [f"{SITE}/guide/", f"{SITE}/status/"]
     items = []
     for u in urls:
         pri = "1.0" if u == f"{SITE}/" else "0.9"
+        if u.endswith("/status/"):
+            pri = "0.7"
         items.append(f"""  <url>
     <loc>{u}</loc>
     <lastmod>2026-12-11</lastmod>
