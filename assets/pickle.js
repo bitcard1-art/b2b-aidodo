@@ -524,6 +524,5 @@
   mo.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   syncHeaderLabel();
 
-  /* 로그인 상태를 미리 읽어 둔다 — 헤더 버튼 옆 상태 점이 처음부터 맞도록. */
-  readSession();
+  /* 로그인 상태는 시트를 열 때만 읽는다 — 페이지마다 세션 프로브를 한 번 더 보내지 않도록. */
 })();
