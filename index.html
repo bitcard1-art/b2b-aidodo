@@ -41,7 +41,7 @@
   "identifier": "https://b2b.aidodo.kr/#desk-contacts"
 }
 </script>
-<link rel="stylesheet" href="assets/b2b.css?v=20261217staff">
+<link rel="stylesheet" href="assets/b2b.css?v=20261217fee">
 <link rel="stylesheet" href="assets/pn-section.css?v=20261213b">
 <link rel="stylesheet" href="assets/workflow.css?v=20261217wf">
 <link rel="stylesheet" href="/assets/legal.css?v=20261212a">
@@ -60,7 +60,7 @@
     <nav class="nav-links" aria-label="Main">
       <a href="#industries" data-i18n="navInd">By industry</a>
       <a href="#data" data-i18n="navData">Data</a>
-      <a href="./trade/">수입수요·관세</a>
+      <a href="./trade/" data-i18n="navTrade">Demand &amp; tariff</a>
       <a href="#pilot" data-i18n="navPilot">Pilot line</a>
       <a href="#verticals" data-i18n="navVert">Verticals</a>
       <a href="#governance" data-i18n="navGov">Governance</a>
@@ -881,6 +881,34 @@
           </ul>
         </div>
       </div>
+
+      <!-- 거래 비용 구조 4줄 (2026-12-17) -->
+      <div class="fee-block" id="fee">
+        <p class="eyebrow" data-i18n="feeEyebrow">Trading cost · one box</p>
+        <h3 data-i18n="feeH3">Who pays the desk, when, and what it never becomes.</h3>
+        <div class="feebox">
+          <div class="feebox-h"><b data-i18n="feeHead">What the desk costs — four lines</b><span data-i18n="feeSub">Rate · who pays · when it is settled · custody</span></div>
+          <div class="feebox-grid">
+            <div class="frow">
+              <b data-i18n="fee1k">Rate</b>
+              <p data-i18n="fee1p">On the <strong>FOB value</strong> of a transaction that actually closes. The rate depends on the item, the volume and the terms, and is agreed in writing for each deal.</p>
+            </div>
+            <div class="frow">
+              <b data-i18n="fee2k">Who pays</b>
+              <p data-i18n="fee2p">The <strong>supplier</strong> — the manufacturer or exporter, i.e. the seller. No separate brokerage fee is charged to the buyer.</p>
+            </div>
+            <div class="frow">
+              <b data-i18n="fee3k">Settled</b>
+              <p data-i18n="fee3p"><strong>When payment is received and the deal closes.</strong> No start-up fee and no listing fee — if no order closes, nothing is owed.</p>
+            </div>
+            <div class="frow">
+              <b data-i18n="fee4k">Custody</b>
+              <p data-i18n="fee4p">AIDODO is <strong>not a party to the sale, not a payment guarantee, and not a custodian of funds</strong>. The trade payment runs between buyer and supplier.</p>
+            </div>
+          </div>
+        </div>
+        <p class="fee-note" data-i18n="feeNote">The rate and the payment timing are agreed in writing for each transaction and written on the PI. Nothing here is a quote or an offer — the binding terms are the ones both sides signed. See the <a href="/terms.html">Terms of Service, Article 7</a> and the <a href="/safety/">safe-trade standard</a>.</p>
+      </div>
     </div>
   </section>
 
@@ -938,7 +966,7 @@
           <img class="staff-card-photo" src="assets/staff/jominseo.jpg" width="480" height="640" loading="lazy" decoding="async" alt="조민서 Minseo Jo — K-뷰티·헬스케어 소싱 팀장">
           <span class="staff-card-body">
             <span class="staff-card-kicker" data-i18n="dc1k">Vertical 01 · K-Beauty &amp; Cosmetics</span>
-            <span class="staff-card-name">조민서<span>Minseo Jo</span></span>
+            <span class="staff-card-name" data-i18n="scn1">Minseo Jo</span>
             <span class="staff-card-role" data-i18n="dc1r">K-Beauty &amp; Healthcare Sourcing Lead (22 yrs)</span>
             <span class="staff-card-go" data-i18n="dcGo">Open the PANC card ↗</span>
           </span>
@@ -947,7 +975,7 @@
           <img class="staff-card-photo" src="assets/staff/hanjiho.jpg" width="480" height="640" loading="lazy" decoding="async" alt="한지호 Jiho Han — 반도체·정밀가공 소싱 팀장">
           <span class="staff-card-body">
             <span class="staff-card-kicker" data-i18n="dc2k">Vertical 02 · Semiconductor &amp; Parts</span>
-            <span class="staff-card-name">한지호<span>Jiho Han</span></span>
+            <span class="staff-card-name" data-i18n="scn2">Jiho Han</span>
             <span class="staff-card-role" data-i18n="dc2r">Semiconductor &amp; Precision Machining Sourcing Lead (26 yrs)</span>
             <span class="staff-card-go" data-i18n="dcGo">Open the PANC card ↗</span>
           </span>
@@ -956,7 +984,7 @@
           <img class="staff-card-photo" src="assets/staff/seoyujin.jpg" width="480" height="640" loading="lazy" decoding="async" alt="서유진 Yujin Seo — 기능성 원료·소재 소싱 팀장">
           <span class="staff-card-body">
             <span class="staff-card-kicker" data-i18n="dc3k">Vertical 03 · Raw Materials &amp; Ingredients</span>
-            <span class="staff-card-name">서유진<span>Yujin Seo</span></span>
+            <span class="staff-card-name" data-i18n="scn3">Yujin Seo</span>
             <span class="staff-card-role" data-i18n="dc3r">Functional Ingredients &amp; Materials Sourcing Lead (24 yrs)</span>
             <span class="staff-card-go" data-i18n="dcGo">Open the PANC card ↗</span>
           </span>
@@ -965,7 +993,7 @@
           <img class="staff-card-photo" src="assets/staff/jominseo.jpg" width="480" height="640" loading="lazy" decoding="async" alt="조민서 Minseo Jo — K-뷰티·헬스케어 소싱 팀장">
           <span class="staff-card-body">
             <span class="staff-card-kicker" data-i18n="dc4k">Vertical 04 · Health Supplements &amp; Healthcare (opening)</span>
-            <span class="staff-card-name">조민서<span>Minseo Jo</span></span>
+            <span class="staff-card-name" data-i18n="scn4">Minseo Jo</span>
             <span class="staff-card-role" data-i18n="dc4r">K-Beauty &amp; Healthcare Sourcing Lead (22 yrs)</span>
             <span class="staff-card-go" data-i18n="dcGo">Open the PANC card ↗</span>
           </span>
@@ -974,7 +1002,7 @@
           <img class="staff-card-photo" src="assets/staff/gangtaemin.jpg" width="480" height="640" loading="lazy" decoding="async" alt="강태민 Taemin Kang — 글로벌 물류·포워딩·통관 팀장">
           <span class="staff-card-body">
             <span class="staff-card-kicker" data-i18n="dc5k">Vertical 05 · Export Logistics &amp; Customs</span>
-            <span class="staff-card-name">강태민<span>Taemin Kang</span></span>
+            <span class="staff-card-name" data-i18n="scn5">Taemin Kang</span>
             <span class="staff-card-role" data-i18n="dc5r">Global Logistics, Forwarding &amp; Customs Lead (23 yrs)</span>
             <span class="staff-card-go" data-i18n="dcGo">Open the PANC card ↗</span>
           </span>
@@ -983,7 +1011,7 @@
           <img class="staff-card-photo" src="assets/staff/hanjiho.jpg" width="480" height="640" loading="lazy" decoding="async" alt="한지호 Jiho Han — 반도체·정밀가공 소싱 팀장">
           <span class="staff-card-body">
             <span class="staff-card-kicker" data-i18n="dc6k">Vertical 06 · Custom Manufacturing &amp; Machining</span>
-            <span class="staff-card-name">한지호<span>Jiho Han</span></span>
+            <span class="staff-card-name" data-i18n="scn6">Jiho Han</span>
             <span class="staff-card-role" data-i18n="dc6r">Semiconductor &amp; Precision Machining Sourcing Lead (26 yrs)</span>
             <span class="staff-card-go" data-i18n="dcGo">Open the PANC card ↗</span>
           </span>
@@ -992,7 +1020,7 @@
           <img class="staff-card-photo" src="assets/staff/choedohyeon.jpg" width="480" height="640" loading="lazy" decoding="async" alt="최도현 Dohyun Choi — 규제 문서 검토 담당">
           <span class="staff-card-body">
             <span class="staff-card-kicker" data-i18n="dc7k">Vertical 07 · Export Compliance &amp; Certification</span>
-            <span class="staff-card-name">최도현<span>Dohyun Choi</span></span>
+            <span class="staff-card-name" data-i18n="scn7">Dohyun Choi</span>
             <span class="staff-card-role" data-i18n="dc7r">Regulatory Document Review</span>
             <span class="staff-card-go" data-i18n="dcGo">Open the PANC card ↗</span>
           </span>
@@ -1003,29 +1031,29 @@
       <div class="staff-reg">
         <a class="staff-mini" href="https://panc.krsys.net/c/cmxqrqzu700t4jgl1hxg6jsfx" target="_blank" rel="noopener" aria-label="김서현 Seohyun Kim — PANC card">
           <img class="staff-mini-photo" loading="eager" src="assets/staff/kimseohyun.jpg" width="40" height="52" decoding="async" alt="김서현 Seohyun Kim">
-          <span class="staff-mini-body"><b>김서현<span>Seohyun Kim</span></b><small data-i18n="dcR1">Vietnam cosmetics DAV notification &amp; certification</small></span>
+          <span class="staff-mini-body"><b data-i18n="srm8">Seohyun Kim</b><small data-i18n="dcR1">Vietnam cosmetics DAV notification &amp; certification</small></span>
           <span class="staff-mini-go" aria-hidden="true">↗</span>
         </a>
         <a class="staff-mini" href="https://panc.krsys.net/c/cmxqs29wo00ucjgl1oix1bgir" target="_blank" rel="noopener" aria-label="이나경 Nakyung Lee — PANC card">
           <img class="staff-mini-photo" loading="eager" src="assets/staff/leenagyeong.jpg" width="40" height="52" decoding="async" alt="이나경 Nakyung Lee">
-          <span class="staff-mini-body"><b>이나경<span>Nakyung Lee</span></b><small data-i18n="dcR2">Indonesia cosmetics BPOM notification &amp; certification</small></span>
+          <span class="staff-mini-body"><b data-i18n="srm9">Nakyung Lee</b><small data-i18n="dcR2">Indonesia cosmetics BPOM notification &amp; certification</small></span>
           <span class="staff-mini-go" aria-hidden="true">↗</span>
         </a>
         <a class="staff-mini" href="https://panc.krsys.net/c/cmxqs5wta000o9w8xu1c707iz" target="_blank" rel="noopener" aria-label="최도현 Dohyun Choi — PANC card">
           <img class="staff-mini-photo" loading="eager" src="assets/staff/choedohyeon.jpg" width="40" height="52" decoding="async" alt="최도현 Dohyun Choi">
-          <span class="staff-mini-body"><b>최도현<span>Dohyun Choi</span></b><small data-i18n="dcR3">Regulatory document review</small></span>
+          <span class="staff-mini-body"><b data-i18n="srm10">Dohyun Choi</b><small data-i18n="dcR3">Regulatory document review</small></span>
           <span class="staff-mini-go" aria-hidden="true">↗</span>
         </a>
         <a class="staff-mini" href="https://panc.krsys.net/c/cmxqs9rgs001a9w8xwszmdnrk" target="_blank" rel="noopener" aria-label="장민석 Minseok Jang — PANC card">
           <img class="staff-mini-photo" loading="eager" src="assets/staff/jangminseok.jpg" width="40" height="52" decoding="async" alt="장민석 Minseok Jang">
-          <span class="staff-mini-body"><b>장민석<span>Minseok Jang</span></b><small data-i18n="dcR4">Customs &amp; FTA</small></span>
+          <span class="staff-mini-body"><b data-i18n="srm11">Minseok Jang</b><small data-i18n="dcR4">Customs &amp; FTA</small></span>
           <span class="staff-mini-go" aria-hidden="true">↗</span>
         </a>
       </div>
 
       <a class="staff-exec" href="https://panc.krsys.net/c/cmxof3c51009uds6z7w5ejdz4" target="_blank" rel="noopener" aria-label="유진서 Jinseo Yoo — Head of B2B Global Sourcing &amp; Trade — PANC card">
         <img src="assets/staff/yujinseo.jpg" width="46" height="60" loading="lazy" decoding="async" alt="유진서 Jinseo Yoo">
-        <div><b>유진서 본부장<span>Jinseo Yoo</span></b><small data-i18n="dcExecRole">Head of B2B Global Sourcing &amp; Trade — general &amp; executive inquiries (27 yrs)</small></div>
+        <div><b data-i18n="dcExecName">Jinseo Yoo</b><small data-i18n="dcExecRole">Head of B2B Global Sourcing &amp; Trade — general &amp; executive inquiries (27 yrs)</small></div>
         <span data-i18n="dcGo">Open the PANC card ↗</span>
       </a>
 
@@ -1054,7 +1082,7 @@
             <div class="panc-card-body">
               <img class="panc-card-photo" src="assets/staff/yujinseo.jpg" width="92" height="123" loading="lazy" decoding="async" alt="유진서 Jinseo Yoo — PANC profile photo">
               <div class="panc-card-id">
-                <span class="panc-card-name">유진서<span>Jinseo Yoo</span></span>
+                <span class="panc-card-name" data-i18n="opPcName">Jinseo Yoo</span>
                 <span class="panc-card-rule" aria-hidden="true"></span>
                 <span class="panc-card-role" data-i18n="pcRole">Head of B2B Global Sourcing &amp; Trade — general &amp; executive inquiries</span>
                 <span class="panc-card-sub" data-i18n="pcSub">AIDODO · 27 yrs</span>
@@ -1320,6 +1348,7 @@
     heroNote: "케이알시스(KRSYS Inc.) 운영 · 재고 미보유 · 한국 파트너망 우선 가동 · 공급사 확정 단가표 전까지 견적은 가견적입니다.",
     covLine: "한국 파트너망을 1차로 가동 중입니다. 어느 나라에서 오는 문의든 24시간 영문·국문으로 접수·검증·매칭합니다.",
     navData: "데이터",
+    navTrade: "수입수요·관세",
     dtEyebrow: "데이터 네트워크 · 데스크가 일하는 데이터 풀",
     dtH2: "직접 정제해 보유한 바이어 풀 — 190개국 32,379개사.",
     dtLead: "매칭은 문의가 들어온 뒤 검색창을 여는 방식이 아니라, 이미 보유·정규화한 데이터에서 시작합니다. KOTRA 공개 바이어·수입 인콰이어리 데이터를 중복 제거하고 업종을 붙여 한 풀로 만들었고, 국내 기업 등록정보를 별도 풀로 모았습니다. 개인 연락처와 원본 이메일은 이 사이트에 싣지 않습니다 — 여기 공개하는 것은 규모와 업종·국가 분포뿐입니다. 이 풀은 상대를 추릴 때 쓰고, 판매하지 않습니다.",
@@ -1530,6 +1559,33 @@
     isn2: "수입자(Importer of Record)가 아닙니다",
     isn3: "등록·통관 대행사가 아닙니다",
     isn4: "어떤 인증서도 발급하지 않습니다",
+
+    feeEyebrow: "거래 비용 · 한눈에",
+    feeH3: "데스크 비용은 누가, 언제, 무엇이 아닌지를 네 줄로 적었습니다.",
+    feeHead: "데스크 비용 — 네 줄",
+    feeSub: "요율 · 부담 주체 · 정산 시점 · 비수탁",
+    fee1k: "요율",
+    fee1p: "<strong>성사된 거래의 FOB 금액</strong> 기준입니다. 요율은 품목·수량·조건에 따라 달라지며 거래마다 서면으로 합의합니다.",
+    fee2k: "부담 주체",
+    fee2p: "<strong>공급사</strong>(제조사·수출사, 매도인)가 부담합니다. 바이어에게는 별도 중개수수료를 청구하지 않습니다.",
+    fee3k: "정산 시점",
+    fee3p: "<strong>대금이 입금되고 거래가 성사될 때</strong> 정산합니다. 착수비·입점비는 없고, 주문이 성사되지 않으면 청구도 없습니다.",
+    fee4k: "비수탁",
+    fee4p: "AIDODO는 <strong>수출입 당사자·지급보증기관·대금 수탁기관이 아닙니다</strong>. 매매 대금은 바이어와 공급사 사이에서 직접 오갑니다.",
+    feeNote: "요율과 지급 시점은 거래별로 서면 합의해 PI에 적습니다. 이 화면의 어떤 내용도 견적·청약이 아니며, 구속력은 양측이 서명한 계약서에 있습니다. <a href=\"/terms.html\">이용약관 제7조</a> · <a href=\"/safety/\">안전거래 4단계 표준</a>을 함께 보십시오.",
+    scn1: "조민서<span>Minseo Jo</span>",
+    scn2: "한지호<span>Jiho Han</span>",
+    scn3: "서유진<span>Yujin Seo</span>",
+    scn4: "조민서<span>Minseo Jo</span>",
+    scn5: "강태민<span>Taemin Kang</span>",
+    scn6: "한지호<span>Jiho Han</span>",
+    scn7: "최도현<span>Dohyun Choi</span>",
+    srm8: "김서현<span>Seohyun Kim</span>",
+    srm9: "이나경<span>Nakyung Lee</span>",
+    srm10: "최도현<span>Dohyun Choi</span>",
+    srm11: "장민석<span>Minseok Jang</span>",
+    dcExecName: "유진서 본부장<span>Jinseo Yoo</span>",
+    opPcName: "유진서<span>Jinseo Yoo</span>",
 
     mkEyebrow: "제조사·공급사를 위한 약속",
     mkH2: "첫 선적 뒤에도 남는 파트너.",

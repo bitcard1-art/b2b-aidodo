@@ -84,6 +84,22 @@
     .nav-account{padding:9px 10px;gap:0;}
     .nav-account .lbl{display:none;}
   }
+  /* 언어 토글 — EN / KO 버튼 (업종 전용관·이용안내). 2026-12-17: 스타일이 없어
+     기본 버튼으로 보이던 것을 드롭다운(.lang-dd)과 같은 모양의 알약형 토글로 맞춘다. */
+  .lang-switch{
+    display:inline-flex;align-items:stretch;height:32px;flex:0 0 auto;overflow:hidden;
+    border:1px solid var(--line);border-radius:999px;background:#fff;box-shadow:var(--shadow-sm);
+  }
+  .lang-btn{
+    appearance:none;-webkit-appearance:none;border:0;background:transparent;cursor:pointer;
+    font-family:inherit;font-size:11.5px;font-weight:700;line-height:1;letter-spacing:.06em;
+    color:var(--muted);padding:0 10px;display:inline-flex;align-items:center;
+    transition:background .15s,color .15s;
+  }
+  .lang-btn + .lang-btn{border-left:1px solid var(--line);}
+  .lang-btn:hover{background:var(--soft-2);color:var(--navy);}
+  .lang-btn[aria-pressed="true"]{background:var(--navy);color:#fff;}
+  .lang-btn:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;}
   /* 언어 선택 — 지구본 + 현재 언어 코드 드롭다운 (전 화면 공통) */
   .lang-dd{
     position:relative;display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 7px 0 9px;
@@ -487,6 +503,8 @@
   .ind-num{font-size:10.5px;font-weight:760;letter-spacing:.14em;color:var(--muted-2);text-transform:uppercase;}
   .ind-card h3{margin-top:9px;font-size:17px;color:var(--navy);letter-spacing:-0.02em;}
   .ind-card .ind-ko{display:block;margin-top:3px;font-size:11.5px;font-weight:600;letter-spacing:.02em;color:var(--muted-2);}
+  /* 영어 화면에서는 업종 카드의 한글 병기 줄을 숨긴다 (해외 바이어에게는 읽히지 않는 글자) */
+  html[lang="en"] .ind-ko{display:none;}
   .ind-card p{margin-top:10px;font-size:13.2px;line-height:1.62;color:var(--muted);}
   .ind-list{margin-top:13px;display:flex;flex-wrap:wrap;gap:5px;}
   .ind-list span{font-size:10.5px;font-weight:620;letter-spacing:.02em;color:var(--slate);background:var(--soft);border:1px solid var(--line-2);border-radius:999px;padding:3px 8px;}
@@ -538,6 +556,47 @@
   .row-k small{display:block;margin-top:4px;font-size:11px;font-weight:560;letter-spacing:.03em;color:var(--muted-2);}
   .row p{font-size:13.6px;line-height:1.68;color:var(--muted);max-width:58em;}
   .row p b{color:var(--slate);font-weight:640;}
+
+  /* ---------- fee structure box: hub principles block ---------- */
+  .fee-block{margin-top:40px;padding-top:34px;border-top:1px solid var(--line);}
+  .fee-block .eyebrow{margin-bottom:10px;}
+  .fee-block h3{font-size:clamp(19px,2.2vw,24px);color:var(--navy);max-width:26em;letter-spacing:-.02em;}
+  .fee-block .feebox{margin-top:18px;}
+
+  /* ---------- fee structure box (거래 비용 구조 4줄) ---------- */
+  .feebox{
+    margin-top:24px;border:1px solid var(--line);border-radius:14px;background:#fff;
+    box-shadow:var(--shadow-sm);overflow:hidden;
+  }
+  .feebox-h{
+    display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding:15px 20px;
+    background:var(--navy);color:#fff;
+  }
+  .feebox-h b{font-size:13.5px;font-weight:740;letter-spacing:-.01em;color:#fff;}
+  .feebox-h span{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#AEBACB;}
+  .feebox-grid{display:grid;grid-template-columns:repeat(4,1fr);}
+  .frow{padding:18px 20px 20px;border-left:1px solid var(--line);min-width:0;}
+  .frow:first-child{border-left:0;padding-left:20px;}
+  .frow b{
+    display:block;margin-bottom:9px;font-size:10.5px;font-weight:760;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--gold);
+  }
+  .frow p{font-size:13.2px;line-height:1.62;color:var(--muted);}
+  .frow p strong{color:var(--navy);font-weight:700;}
+  .fee-note{margin-top:13px;font-size:11.8px;line-height:1.68;color:var(--muted-2);}
+  .fee-note a{color:var(--slate);text-underline-offset:2px;}
+  @media (max-width:980px){
+    .feebox-grid{grid-template-columns:1fr 1fr;}
+    .frow:nth-child(3){border-left:0;border-top:1px solid var(--line);}
+    .frow:nth-child(4){border-top:1px solid var(--line);}
+  }
+  @media (max-width:560px){
+    .feebox-grid{grid-template-columns:1fr;}
+    .frow{border-left:0;border-top:1px solid var(--line);}
+    .frow:first-child{border-top:0;}
+    .feebox-h{padding:14px 16px;}
+    .frow{padding:15px 16px 17px;}
+  }
 
   /* ---------- flow ---------- */
   .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;}
@@ -726,6 +785,11 @@
   .panc-card-rule{display:block;width:24px;height:2px;background:var(--gold);border-radius:1px;margin:11px 0 9px;}
   .panc-card-role{display:block;font-size:13.2px;font-weight:660;line-height:1.44;color:var(--slate);letter-spacing:-.01em;}
   .panc-card-sub{display:block;margin-top:6px;font-size:11.6px;line-height:1.52;color:var(--muted-2);}
+  /* 판크 명함 아래 한 줄 — 해외 바이어에게 영어로 문의해도 된다는 안내 (2026-12-17) */
+  .panc-card-note{
+    margin:10px 0 0;padding:9px 12px;border-left:2px solid var(--gold);background:var(--gold-soft);
+    border-radius:0 8px 8px 0;font-size:11.8px;font-weight:560;line-height:1.6;letter-spacing:-.004em;color:#6B5636;
+  }
   .panc-card-badge{
     position:absolute;top:13px;right:14px;padding:3px 6px;border-radius:4px;
     background:var(--navy);color:#fff;font-size:9px;font-weight:780;letter-spacing:.16em;line-height:1.4;

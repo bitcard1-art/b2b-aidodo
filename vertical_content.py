@@ -949,7 +949,7 @@ VERTICALS = [
                 "대조하고, 같은 기준으로 정리한 하나의 RFQ를 제휴 포워더 3~5곳(한국 로스터 우선)에 보내 하나의 표로 돌려드립니다. "
                 "인코텀즈도, 올인 범위도, 견적 기준일도 같습니다. <b>운임은 이 페이지에 싣지 않습니다.</b> 운임은 그 "
                 "레인과 모드, 견적일 안에서만 유효합니다."),
-        "note": ("This desk is not a licensed customs broker (관세사) and not a freight forwarder: it does not clear "
+        "note": ("This desk is not a licensed customs broker and not a freight forwarder: it does not clear "
                  "customs, issue a bill of lading or carry cargo. The forwarder and the broker of record do that. What "
                  "happens here is the file check before the RFQ and the written comparison after it.",
                  "이 데스크는 관세사가 아니고 포워더도 아닙니다. 통관을 대신하지 않고, 선하증권을 발급하지 않으며, 화물을 "

@@ -128,6 +128,9 @@ COMMON = {
     # PANC business-card preview (photo + name + industry title + live CTA)
     "pcSub": ("Head of B2B Sourcing &amp; Trade, AIDODO", "AIDODO B2B 글로벌 소싱·무역 본부장 (27년 차)"),
     "pcCta": ("Live inquiry, 24 hours a day", "24시간 실시간 문의"),
+    # 해외 바이어용 한 줄 — 판크 명함 바로 아래 (2026-12-17)
+    "pcEnNote": ("English inquiry welcome — write in English on this AI card and the answer comes back in English, 24 hours a day.",
+                 "영문 문의 가능 — 이 AI 명함에 영어로 남기면 영어로 답합니다. 24시간 열려 있습니다."),
     # hero third button — straight to that vertical's working lead PANC card (24/7)
     "heroCta3": ("Working lead's PANC · 24/7 inquiry ↗", "담당자 PANC 24시간 문의 ↗"),
     # form
@@ -215,6 +218,69 @@ COMMON = {
                 "matched in English and Korean, 24 hours a day.",
                 "한국 파트너망을 1차로 가동 중입니다. 어느 나라에서 오는 문의든 24시간 영문·국문으로 접수·검증·매칭합니다."),
 }
+
+# 거래 비용 구조 4줄 박스 (2026-12-17) — 요율 · 부담 주체 · 정산 시점 · 비수탁.
+# 요율 숫자는 llms.txt 표기 원칙(공급사·시험소·포워더 실명과 공장 단가·운임·수수료 **수치**는 사이트에 싣지 않는다)과
+# CS 사실 문장 `b2b_fee`(「사이트에 요율은 표기하지 않습니다」)에 따라 화면에 쓰지 않고,
+# 약관 제7조와 같은 문장으로 「FOB 금액 기준 · 품목·규모별 협의」라고 적는다.
+FEE_HEAD = ("What the desk costs — four lines", "데스크 비용 — 네 줄")
+FEE_SUB = ("Rate · who pays · when it is settled · custody", "요율 · 부담 주체 · 정산 시점 · 비수탁")
+FEE_LABELS = [("Rate", "요율"), ("Who pays", "부담 주체"), ("Settled", "정산 시점"), ("Custody", "비수탁")]
+FEE_NOTE = (
+    "The rate and the payment timing are agreed in writing for each transaction and written on the PI. Nothing here is a "
+    "quote or an offer — the binding terms are the ones both sides signed. See the <a href=\"/terms.html\">Terms of "
+    "Service, Article 7</a> and the <a href=\"/safety/\">safe-trade standard</a>.",
+    "요율과 지급 시점은 거래별로 서면 합의해 PI에 적습니다. 이 화면의 어떤 내용도 견적·청약이 아니며, 구속력은 양측이 서명한 "
+    "계약서에 있습니다. <a href=\"/terms.html\">이용약관 제7조</a> · <a href=\"/safety/\">안전거래 4단계 표준</a>을 함께 보십시오.")
+
+# 상품 중개 트랙(화장품·반도체·원료·헬스케어·제조) — 약관 제7조와 같은 사실
+FEE_ROWS_GOODS = [
+    ("On the <strong>FOB value</strong> of a transaction that actually closes. The rate depends on the item, the volume and "
+     "the terms, and is agreed in writing for each deal.",
+     "<strong>성사된 거래의 FOB 금액</strong> 기준입니다. 요율은 품목·수량·조건에 따라 달라지며 거래마다 서면으로 합의합니다."),
+    ("The <strong>supplier</strong> — the manufacturer or exporter, i.e. the seller. No separate brokerage fee is charged to "
+     "the buyer.",
+     "<strong>공급사</strong>(제조사·수출사, 매도인)가 부담합니다. 바이어에게는 별도 중개수수료를 청구하지 않습니다."),
+    ("<strong>When payment is received and the deal closes.</strong> No start-up fee and no listing fee — if no order "
+     "closes, nothing is owed.",
+     "<strong>대금이 입금되고 거래가 성사될 때</strong> 정산합니다. 착수비·입점비는 없고, 주문이 성사되지 않으면 청구도 없습니다."),
+    ("AIDODO is <strong>not a party to the sale, not a payment guarantee, and not a custodian of funds</strong>. The trade "
+     "payment runs between buyer and supplier.",
+     "AIDODO는 <strong>수출입 당사자·지급보증기관·대금 수탁기관이 아닙니다</strong>. 매매 대금은 바이어와 공급사 사이에서 직접 오갑니다."),
+]
+
+# 서비스 트랙 — 물류는 포워더, 인증은 인정 시험소·대행사가 소개 수수료를 부담한다(각 전용관 기존 문구와 동일).
+FEE_ROWS_LOGISTICS = [
+    ("A <strong>referral fee from the forwarder</strong>, disclosed before the RFQ goes out. No margin is added to the "
+     "freight rate.",
+     "<strong>포워더로부터 받는 소개 수수료</strong>입니다. RFQ를 보내기 전에 그 사실을 밝히며, 운임에는 마진을 얹지 않습니다."),
+    ("The <strong>forwarder</strong> — the ocean or air freight itself stays on the shipper's own account.",
+     "<strong>포워더</strong>가 부담합니다. 실제 운임은 화주 계정으로 그대로 청구됩니다."),
+    ("After the <strong>booking and shipment actually close</strong>. Nothing is charged at intake, and nothing is charged if "
+     "the booking does not go ahead.",
+     "<strong>부킹과 선적이 성사된 뒤</strong> 정산합니다. 접수 단계에서는 청구하지 않고, 부킹이 진행되지 않으면 청구도 없습니다."),
+    ("AIDODO is <strong>not the carrier, not the customs broker and not a custodian of funds</strong>. Booking, B/L and "
+     "payment run between shipper and forwarder.",
+     "AIDODO는 <strong>운송인·관세사·대금 수탁기관이 아닙니다</strong>. 부킹·선하증권·대금은 화주와 포워더 사이에서 직접 처리됩니다."),
+]
+
+FEE_ROWS_COMPLIANCE = [
+    ("A <strong>referral fee from the testing body</strong> on closed jobs only, at the rate agreed in writing. No margin is "
+     "added to test or agency fees.",
+     "<strong>인정 시험소·대행사로부터 받는 소개 수수료</strong>로, 성사된 건에 대해서만 서면 합의한 요율로 받습니다. 시험비·대행비에는 "
+     "마진을 얹지 않습니다."),
+    ("The <strong>testing body or agency</strong> — test fees stay on the client's own account.",
+     "<strong>시험소·대행사</strong>가 부담합니다. 시험비는 의뢰 고객 계정으로 그대로 청구됩니다."),
+    ("After the <strong>test or certification is awarded</strong>. There is no initial cost, and no charge if the request is "
+     "not taken up.",
+     "<strong>시험·인증이 성사된 뒤</strong> 정산합니다. 초기 비용은 없고, 요청이 진행되지 않으면 청구도 없습니다."),
+    ("AIDODO <strong>issues no certificate and holds no funds</strong>. The certificate comes from the recognised body; the "
+     "contract and payment run between client and body.",
+     "AIDODO는 <strong>어떤 인증서도 발급하지 않으며 대금을 보관하지 않습니다</strong>. 인증서는 인정 기관이 발급하고, 계약과 대금은 "
+     "고객과 기관이 직접 합니다."),
+]
+
+FEE_ROWS_BY_SLUG = {"logistics": FEE_ROWS_LOGISTICS, "compliance": FEE_ROWS_COMPLIANCE}
 
 # Korean-manufacturer band (hub + all four verticals). Same promise, same words.
 PARTNER = {
@@ -341,7 +407,7 @@ def head(v, KO):
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230F172A'/%3E%3Cpath d='M20 44 32 20l12 24' stroke='%23fff' stroke-width='4' fill='none' stroke-linecap='square'/%3E%3Crect x='41' y='43' width='7' height='7' fill='%23B08344'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="../assets/b2b.css?v=20261217staff">
+<link rel="stylesheet" href="../assets/b2b.css?v=20261217fee">
 <link rel="stylesheet" href="/assets/legal.css?v=20261212a">
 <script type="application/ld+json">
 {ld}
@@ -600,6 +666,41 @@ def flow(v, KO):
     return "".join(out)
 
 
+def fee(v, KO):
+    """거래 비용 구조 4줄 박스 — 요율 · 부담 주체 · 정산 시점 · 비수탁 (모든 업종 전용관)."""
+    rows = FEE_ROWS_BY_SLUG.get(v["slug"], FEE_ROWS_GOODS)
+    out = [f"""
+  <section class="section" id="fee">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow" data-i18n="feeEyebrow">{pair(KO, "feeEyebrow", ("Trading cost · one box", "거래 비용 · 한눈에"))}</p>
+        <h2 data-i18n="feeH2">{pair(KO, "feeH2", ("Who pays the desk, when, and what it never becomes.",
+                                                   "데스크 비용은 누가, 언제, 무엇이 아닌지를 네 줄로 적었습니다."))}</h2>
+        <p class="lead" data-i18n="feeLead">{pair(KO, "feeLead", (
+            "A cross-border deal usually hides the brokerage fee in the price, or finds it at the end. Here it is written before "
+            "the first quote: the basis, the party that bears it, the moment it is settled, and the money the desk never holds.",
+            "국경을 넘는 거래에서는 중개 수수료가 단가에 숨거나, 끝에 가서야 드러나기 쉬운 부분입니다. 이 데스크는 첫 견적 전에 기준·부담 "
+            "주체·정산 시점·보관하지 않는 대금을 먼저 적어 보냅니다."))}</p>
+      </div>
+      <div class="feebox">
+        <div class="feebox-h"><b data-i18n="feeHead">{pair(KO, "feeHead", FEE_HEAD)}</b><span data-i18n="feeSub">{pair(KO, "feeSub", FEE_SUB)}</span></div>
+        <div class="feebox-grid">"""]
+    for i, ((lab_en, lab_ko), (en, ko)) in enumerate(zip(FEE_LABELS, rows), start=1):
+        out.append(f"""
+          <div class="frow">
+            <b data-i18n="fee{i}k">{pair(KO, f"fee{i}k", (lab_en, lab_ko))}</b>
+            <p data-i18n="fee{i}p">{pair(KO, f"fee{i}p", (en, ko))}</p>
+          </div>""")
+    out.append(f"""
+        </div>
+      </div>
+      <p class="fee-note" data-i18n="feeNote">{pair(KO, "feeNote", FEE_NOTE)}</p>
+    </div>
+  </section>
+""")
+    return "".join(out)
+
+
 def scope(v, KO):
     s = v["scope"]
     out = [f"""
@@ -670,17 +771,22 @@ def partner(v, KO):
 
 
 def panc_card(v, KO):
-    """업종 전용관 문의 왼쪽에 놓는 판크 명함 카드 — 그 업종 실무 담당자(사진 + 직함 + 실시간 문의)."""
+    """업종 전용관 문의 왼쪽에 놓는 판크 명함 카드 — 그 업종 실무 담당자(사진 + 직함 + 실시간 문의).
+
+    이름은 영어 원문을 HTML 원본으로 두고, 한국어는 KO 사전에서 한글 이름 + 작은 영문명으로 바꾼다.
+    (2026-12-17: 한글 이름이 HTML 에 박혀 있어 EN 모드에서 「한지호」가 그대로 남던 문제)
+    """
     s = staff_of(v)
     role_en, role_ko = s["role"]
     sub_en, sub_ko = s["sub"]
+    name_ko = f'{s["name"]}<span>{s["en"]}</span>'
     label = f'{s["name"]} {s["en"]} — PANC {v["slug"]} working lead card'
     return f"""
           <a class="panc-card panc-card--lead" href="{card_of(v)}" target="_blank" rel="noopener" aria-label="{label}">
             <div class="panc-card-body">
               <img class="panc-card-photo" src="../assets/staff/{s['photo']}" width="92" height="123" loading="lazy" decoding="async" alt="{s['name']} {s['en']} — PANC profile photo">
               <div class="panc-card-id">
-                <span class="panc-card-name">{s['name']}<span>{s['en']}</span></span>
+                <span class="panc-card-name" data-i18n="pcName">{pair(KO, "pcName", (s['en'], name_ko))}</span>
                 <span class="panc-card-rule" aria-hidden="true"></span>
                 <span class="panc-card-role" data-i18n="pcRole">{pair(KO, "pcRole", (role_en, role_ko))}</span>
                 <span class="panc-card-sub" data-i18n="pcSub">{pair(KO, "pcSub", (sub_en, sub_ko))}</span>
@@ -691,7 +797,8 @@ def panc_card(v, KO):
               <span class="panc-card-live"><i aria-hidden="true"></i><span data-i18n="pcCta">{pair(KO, "pcCta", COMMON["pcCta"])}</span></span>
               <span class="panc-card-arrow" aria-hidden="true">↗</span>
             </div>
-          </a>{staff_extras(v, KO)}"""
+          </a>
+          <p class="panc-card-note" data-i18n="pcEnNote">{pair(KO, "pcEnNote", COMMON["pcEnNote"])}</p>{staff_extras(v, KO)}"""
 
 
 def staff_extras(v, KO):
@@ -707,7 +814,7 @@ def staff_extras(v, KO):
             <a class="staff-mini" href="{PANC + s['id']}" target="_blank" rel="noopener" aria-label="{s['name']} {s['en']} — PANC card">
               <img class="staff-mini-photo" src="../assets/staff/{s['photo']}" width="40" height="52" loading="eager" decoding="async" alt="{s['name']} {s['en']}">
               <span class="staff-mini-body">
-                <b>{s['name']}<span>{s['en']}</span></b>
+                <b data-i18n="smn_{k}">{pair(KO, "smn_" + k, (s['en'], f'{s["name"]}<span>{s["en"]}</span>'))}</b>
                 <small data-i18n="sm_{k}">{pair(KO, "sm_" + k, (r_en, r_ko))}</small>
               </span>
               <span class="staff-mini-go" aria-hidden="true">↗</span>
@@ -933,7 +1040,7 @@ FOOT_V = [("fv1", "화장품 · K-뷰티"), ("fv2", "반도체 · 부품"),
           ("fv7", "수출 인증 · 시험 · 규제")]
 
 
-def footer(KO, guide_page=False, card=None, eco="", special=None, special_label="panc.krsys.net"):
+def footer(KO, guide_page=False, card=None, eco="", special=None, special_label=("panc.krsys.net ↗", "panc.krsys.net ↗")):
     card = card or CARD
     special = special or card
     guide_href = "./" if guide_page else "../guide/"
@@ -986,7 +1093,7 @@ def footer(KO, guide_page=False, card=None, eco="", special=None, special_label=
     <div class="foot-bottom">
       <span>© <span id="yr">2026</span> AIDODO Global Trade · KRSYS Inc.</span>
       <span data-i18n="footLoc">{pair(KO, "footLoc", COMMON["footLoc"])}</span>
-      <a href="{special}" target="_blank" rel="noopener">{special_label}</a>
+      <a href="{special}" target="_blank" rel="noopener" data-i18n="footSpecial">{pair(KO, "footSpecial", special_label)}</a>
     </div>
 
     <!-- 사업자 정보 · 이용약관 · 개인정보처리방침 (AIDODO 공통) -->
@@ -1012,7 +1119,7 @@ def js_block(v, KO):
 window.B2B_KO = {ko_json};
 window.B2B_META = {meta};
 </script>
-<script src="../assets/b2b.js?v=20261211e"></script>
+<script src="../assets/b2b.js?v=20261217lang"></script>
 </body>
 </html>
 """
@@ -1021,10 +1128,10 @@ window.B2B_META = {meta};
 def build_page(v):
     KO = {}
     parts = [head(v, KO), header(KO), hero(v, KO), verify(v, KO), docs(v, KO), rates(v, KO), flow(v, KO),
-             scope(v, KO), partner(v, KO), inquiry(v, KO), related(v, KO),
+             scope(v, KO), fee(v, KO), partner(v, KO), inquiry(v, KO), related(v, KO),
              footer(KO, card=card_of(v), eco=ecosystem(KO, "b2b"),
                     special=special_card_of(v),
-                    special_label="담당자 판크 명함 · Working lead card ↗"),
+                    special_label=("Working lead PANC card ↗", "담당자 판크 명함 ↗")),
              js_block(v, KO)]
     return "".join(parts)
 
@@ -1042,7 +1149,7 @@ def build_stub(v):
 <link rel="canonical" href="{SITE}/{slug}/">
 <meta http-equiv="refresh" content="0; url=../{slug}/">
 <link rel="alternate" hreflang="en" href="{SITE}/{slug}/">
-<link rel="stylesheet" href="../assets/b2b.css?v=20261217staff">
+<link rel="stylesheet" href="../assets/b2b.css?v=20261217fee">
 <style>
   body{{display:flex;align-items:center;justify-content:center;min-height:100vh;background:#0F172A;color:#fff;text-align:center;padding:24px;}}
   .stub{{max-width:520px;}}

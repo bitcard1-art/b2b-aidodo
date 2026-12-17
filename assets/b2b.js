@@ -56,6 +56,10 @@
     if (langSel) langSel.value = lang;
     var langCode = document.querySelector("[data-lang-code]");
     if (langCode) langCode.textContent = lang.toUpperCase();
+    /* EN/KO 토글 버튼의 눌림 상태를 실제 언어와 맞춘다. */
+    if (langBtns) langBtns.forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false");
+    });
     try { localStorage.setItem("aidodo-b2b-lang", lang); } catch (e) {}
     if (result && !result.hidden && lastData) renderSummary(lastData);
   }
@@ -63,15 +67,27 @@
   var langSelect = document.querySelector("[data-lang-select]");
   if (langSelect) langSelect.addEventListener("change", function () { apply(langSelect.value); });
 
-  /* 언어 결정: ?lang= → #ko/#en → 저장된 선택 → 기본 한국어 (T08) */
+  /* EN / KO 버튼 — 2026-12-17: 버튼에 클릭 핸들러가 없어 EN 을 눌러도 한국어가 그대로
+     남아 있던 문제(반도체 전용관 등 7개 업종관·이용안내)를 고친다. */
+  var langBtns = Array.prototype.slice.call(document.querySelectorAll(".lang-btn[data-lang]"));
+  langBtns.forEach(function (b) {
+    b.addEventListener("click", function () { apply(b.getAttribute("data-lang")); });
+  });
+
+  /* 언어 결정: ?lang= → #ko/#en → 저장된 선택 → 브라우저 언어
+     (한국어 브라우저는 한국어, 그 밖의 브라우저는 영어 — 해외 바이어가 기본 화면에서
+      곧바로 영어를 보도록 한다. T08 의 '한국 기본'은 한국어 사용자에게 그대로 유지된다.) */
   var stored = null;
   try { stored = localStorage.getItem("aidodo-b2b-lang"); } catch (e) {}
   var qLang = "";
   try { qLang = String(new URLSearchParams(location.search).get("lang") || "").toLowerCase(); } catch (e) {}
   var hashLang = /^#(ko|en)$/.test(location.hash) ? location.hash.slice(1) : "";
+  var navLang = "";
+  try { navLang = String((navigator.languages && navigator.languages[0]) || navigator.language || "").toLowerCase(); } catch (e) {}
   var initial = (qLang === "ko" || qLang === "en") ? qLang
               : hashLang ? hashLang
-              : (stored === "en" ? "en" : "ko");
+              : (stored === "ko" || stored === "en") ? stored
+              : (navLang.indexOf("ko") === 0 ? "ko" : "en");
   apply(initial);
   /* 같은 문서에서 #ko/#en 으로 들어오는 경우에도 언어를 맞춘다. */
   window.addEventListener("hashchange", function () {
