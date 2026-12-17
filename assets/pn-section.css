@@ -56,6 +56,9 @@
   }
   .pg-note a{color:var(--accent);font-weight:620;text-decoration:none;border-bottom:1px solid rgba(29,78,216,.3);}
   .pg-note a:hover{border-bottom-color:var(--accent);}
+  .pg-t a{color:var(--accent);font-weight:620;text-decoration:none;border-bottom:1px solid rgba(29,78,216,.3);}
+  .pg-t a:hover{border-bottom-color:var(--accent);}
+  .pg-t a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px;}
 
   @media (max-width:620px){
     .pg{padding:0 14px;margin-bottom:24px;border-radius:12px;}
