@@ -7,6 +7,67 @@
   @media (max-width:1040px){ .flow--3{grid-template-columns:1fr 1fr;} }
   @media (max-width:620px){ .flow--3{grid-template-columns:1fr;} }
 
+  /* ---- PANC × Pickle 3줄 가이드 — #pre-negotiation 맨 위, 접고 펼 수 있는 카드 ---- */
+  .pg{
+    background:#fff;border:1px solid var(--line);border-radius:14px;
+    box-shadow:var(--shadow-sm);margin:0 0 30px;padding:0 18px;overflow:hidden;
+  }
+  .pg-sum{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:13px 0;cursor:pointer;list-style:none;
+  }
+  .pg-sum::-webkit-details-marker{display:none;}
+  .pg-sum::marker{content:"";}
+  .pg-sum:hover .pg-sum-t{color:var(--accent);}
+  .pg-sum-t{font-size:12.6px;font-weight:760;letter-spacing:-0.005em;color:var(--navy);transition:color .15s;}
+  .pg-chev{
+    flex:0 0 auto;width:7px;height:7px;margin:0 3px 3px 0;
+    border-right:1.6px solid var(--muted-2);border-bottom:1.6px solid var(--muted-2);
+    transform:rotate(45deg);transition:transform .18s;
+  }
+  .pg[open] .pg-chev{transform:rotate(225deg);margin-bottom:-1px;}
+
+  .pg-steps{
+    list-style:none;margin:0;padding:0 0 2px;display:grid;
+    grid-template-columns:20px max-content minmax(0,1fr);column-gap:12px;
+  }
+  .pg-steps li{
+    grid-column:1 / -1;
+    display:grid;grid-template-columns:20px max-content minmax(0,1fr);
+    align-items:baseline;column-gap:12px;
+    padding:7px 0;border-top:1px solid var(--line-2);
+    font-size:13.2px;line-height:1.55;min-width:0;
+  }
+  /* 세 줄의 이름 칸을 같은 폭으로 — 줄마다 설명이 같은 x 에서 시작한다 */
+  @supports (grid-template-columns:subgrid){
+    .pg-steps li{grid-template-columns:subgrid;column-gap:inherit;}
+  }
+  .pg-n{
+    align-self:center;width:20px;height:20px;border-radius:50%;background:var(--navy);color:#fff;
+    font-size:10.5px;font-weight:750;line-height:1;
+    display:inline-flex;align-items:center;justify-content:center;
+  }
+  .pg-k{font-weight:700;color:var(--navy);letter-spacing:-0.01em;white-space:nowrap;}
+  .pg-t{color:var(--muted);min-width:0;}
+
+  .pg-note{
+    margin:0;padding:9px 0 13px;border-top:1px solid var(--line-2);
+    font-size:12.2px;line-height:1.6;color:var(--muted-2);
+  }
+  .pg-note a{color:var(--accent);font-weight:620;text-decoration:none;border-bottom:1px solid rgba(29,78,216,.3);}
+  .pg-note a:hover{border-bottom-color:var(--accent);}
+
+  @media (max-width:620px){
+    .pg{padding:0 14px;margin-bottom:24px;border-radius:12px;}
+    .pg-sum{padding:12px 0;}
+    .pg-sum-t{font-size:12.2px;}
+    .pg-steps li{grid-template-columns:20px minmax(0,1fr);column-gap:10px;row-gap:1px;padding:8px 0;font-size:13px;}
+    .pg-n{grid-row:1 / span 2;align-self:start;margin-top:1px;}
+    .pg-k,.pg-t{grid-column:2;}
+    .pg-k{white-space:normal;}
+    .pg-note{font-size:12px;padding:9px 0 12px;}
+  }
+
   .pn-govlink{
     margin-top:16px;font-size:13px;line-height:1.65;color:var(--muted);
   }
