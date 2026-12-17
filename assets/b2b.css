@@ -1107,8 +1107,10 @@
   }
   /* 모바일·태블릿 — 레일은 ☰ 서랍 */
   @media (max-width:1119px){
-    .b2b-rail{transform:translateX(-100%);transition:transform .22s ease;width:min(300px,86vw);box-shadow:0 24px 60px -28px rgba(15,23,42,.5);}
-    body.rail-open .b2b-rail{transform:none;}
+    /* 모바일 서랍 — transform 대신 left 로 민다(헤드리스·일부 웹뷰에서 합성 레이어가
+       transform 을 따라오지 않아 서랍이 닫혀 있어도 화면에 남는 경우가 있었다). */
+    .b2b-rail{left:-320px;width:min(300px,86vw);transition:left .22s ease;box-shadow:0 24px 60px -28px rgba(15,23,42,.5);visibility:hidden;}
+    body.rail-open .b2b-rail{left:0;visibility:visible;}
     body.rail-open{overflow:hidden;}
     .rail-x{display:inline-flex;align-items:center;justify-content:center;}
     .rail-toggle{display:inline-flex;}
