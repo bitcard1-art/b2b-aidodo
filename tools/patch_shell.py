@@ -20,8 +20,9 @@ PAGES = [
     ("404.html", ""),
 ]
 
-RAIL_JS = '<script src="/assets/rail.js?v=20261217drawer"></script>\n'
-PICKLE_JS = '<script src="/assets/pickle.js?v=20261217b2b"></script>\n'
+VER = "20261218en"
+RAIL_JS = f'<script src="/assets/rail.js?v={VER}"></script>\n'
+PICKLE_JS = f'<script src="/assets/pickle.js?v={VER}"></script>\n'
 WIDGET = '<script src="https://cloud.aidodo.kr/assets/account-widget.js?v=20261213role" defer></script>\n'
 
 
@@ -142,6 +143,13 @@ def patch(path: Path, active: str) -> str:
         add += WIDGET
     if "/assets/rail.js" not in src:
         src = src.replace("</body>", add + "</body>", 1)
+
+    # 에셋 버전 — 손으로 쓴 페이지는 다시 만들어지지 않으므로 여기서 같이 맞춘다.
+    # (CSS·레일·피클 스크립트의 캐시를 한 번에 갱신: 2026-12-18)
+    for pat, base in ((r'/assets/rail\.js\?v=[^"]+', "/assets/rail.js?v="),
+                      (r'/assets/pickle\.js\?v=[^"]+', "/assets/pickle.js?v="),
+                      (r'/assets/b2b\.css\?v=[^"]+', "/assets/b2b.css?v=")):
+        src = re.sub(pat, base + VER, src)
 
     # 셸을 넣은 자리에 남는 빈 줄만 정리한다 — 여러 번 돌려도 파일이 자라지 않게.
     # (다음 줄의 들여쓰기를 먹지 않도록 빈 줄만 매칭한다. 인라인 <style> 들여쓰기 보존)

@@ -42,6 +42,33 @@
     if (a.getAttribute("target") === "_blank") return;
     close();
   });
+  /* ---------- language ----------
+     2026-12-18: 서랍 라벨은 CSS(html[lang="en"] .rail-ko)가 영어/한국어를 고르지만,
+     화면 낭독기가 읽는 aria-label · title 은 텍스트가 아니라 직접 바꿔 줘야 한다.
+     b2b.js · pickle.js 와 같이 html[lang] 을 지켜보다가 바뀌면 다시 맞춘다. */
+  function lang() {
+    var l = document.documentElement.getAttribute("lang") || "ko";
+    return l.indexOf("en") === 0 ? "en" : "ko";
+  }
+  function T(ko, en) { return lang() === "ko" ? ko : en; }
+  function syncLangLabels() {
+    if (rail) rail.setAttribute("aria-label", T("B2B 메뉴", "B2B menu"));
+    toggles.forEach(function (b) { b.setAttribute("aria-label", T("메뉴 열기", "Open menu")); });
+    closers.forEach(function (b) {
+      if (b.className && String(b.className).indexOf("rail-x") >= 0) b.setAttribute("aria-label", T("닫기", "Close"));
+    });
+    var dd = document.querySelector(".lang-dd");
+    if (dd) dd.setAttribute("title", T("언어 선택", "Language"));
+    var ddSel = document.querySelector("[data-lang-select]");
+    if (ddSel) ddSel.setAttribute("aria-label", T("언어 선택", "Language"));
+  }
+  try {
+    new MutationObserver(syncLangLabels).observe(document.documentElement,
+      { attributes: true, attributeFilter: ["lang"] });
+  } catch (e) {}
+  document.addEventListener("b2b:lang", syncLangLabels);
+  syncLangLabels();
+
   /* 창을 넓히거나 좁혀도 접힘이 기본값이다 — 넓은 화면에서 자동으로 펴지 않는다. */
   sync();
 })();

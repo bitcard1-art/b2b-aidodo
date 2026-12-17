@@ -16,20 +16,21 @@
 SITE = "https://b2b.aidodo.kr"
 
 # 업종 전용관 7개 — 영도 님이 메뉴에 안 보인다고 짚으신 /compliance/ 포함.
+# 영문 라벨은 서랍이 영어 모드에서 단독으로 쓰는 문구다(짧고 업계 표준 용어로).
 VERTICALS = [
     ("cosmetics", "/cosmetics/", "화장품", "Cosmetics"),
-    ("semiconductor", "/semiconductor/", "반도체·부품", "Semiconductor"),
-    ("ingredients", "/ingredients/", "원료·소재", "Ingredients"),
-    ("healthcare", "/healthcare/", "건강기능식품", "Supplements"),
-    ("logistics", "/logistics/", "수출 물류·통관", "Logistics"),
-    ("manufacturing", "/manufacturing/", "제조·임가공", "Manufacturing"),
-    ("compliance", "/compliance/", "수출 인증·규제", "Compliance"),
+    ("semiconductor", "/semiconductor/", "반도체·부품", "Semiconductor &amp; parts"),
+    ("ingredients", "/ingredients/", "원료·소재", "Ingredients &amp; materials"),
+    ("healthcare", "/healthcare/", "건강기능식품", "Health supplements"),
+    ("logistics", "/logistics/", "수출 물류·통관", "Export logistics &amp; customs"),
+    ("manufacturing", "/manufacturing/", "제조·임가공", "Manufacturing &amp; OEM"),
+    ("compliance", "/compliance/", "수출 인증·규제", "Export compliance"),
 ]
 
 DESK = [
-    ("pre-negotiation", "/#pre-negotiation", "AI 사전 조율", "Pre-negotiation"),
-    ("safety", "/safety/", "안전거래 표준", "Safe trade"),
-    ("guide", "/guide/", "이용안내", "Guide"),
+    ("pre-negotiation", "/#pre-negotiation", "AI 사전 조율", "AI pre-negotiation"),
+    ("safety", "/safety/", "안전거래 표준", "Safe-trade standard"),
+    ("guide", "/guide/", "이용안내", "How it works"),
     ("status", "/status/", "진행조회·문서함", "Status &amp; documents"),
 ]
 
@@ -50,8 +51,11 @@ BRAND_SVG = ('<svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><re
 
 
 def _item(key, href, ko, en, active):
+    """레일 한 줄 — 한국어는 .rail-ko, 영어는 .rail-en 으로 둘 다 담고,
+    영어 모드에서는 CSS(html[lang="en"])가 한국어를 감춘다(2026-12-18)."""
     cur = ' aria-current="page"' if key == active else ""
-    return f'      <a class="rail-a" href="{href}"{cur}><span>{ko}</span><i>{en}</i></a>\n'
+    return (f'      <a class="rail-a" href="{href}"{cur}>'
+            f'<span class="rail-ko">{ko}</span><i class="rail-en">{en}</i></a>\n')
 
 
 def rail_html(active=""):
@@ -63,22 +67,27 @@ def rail_html(active=""):
            '  </div>\n',
            '  <nav class="rail-nav">\n',
            '    <div class="rail-grp">\n',
-           '      <p class="rail-h">B2B 업종 전용관<i>Verticals</i></p>\n']
+           '      <p class="rail-h"><span class="rail-ko">B2B 업종 전용관</span><i class="rail-en">Verticals</i></p>\n']
     for key, href, ko, en in VERTICALS:
         out.append(_item(key, href, ko, en, active))
     out.append('    </div>\n    <div class="rail-grp">\n')
-    out.append('      <p class="rail-h">B2B 실무 · 안전거래<i>Desk &amp; safe trade</i></p>\n')
+    out.append('      <p class="rail-h"><span class="rail-ko">B2B 실무 · 안전거래</span>'
+               '<i class="rail-en">Desk &amp; safe trade</i></p>\n')
     for key, href, ko, en in DESK:
         out.append(_item(key, href, ko, en, active))
     out.append('    </div>\n    <div class="rail-grp">\n')
-    out.append('      <p class="rail-h">AIDODO 플랫폼<i>Platforms</i></p>\n')
+    out.append('      <p class="rail-h"><span class="rail-ko">AIDODO 플랫폼</span>'
+               '<i class="rail-en">Platforms</i></p>\n')
     for ko, en, links in PLATFORMS:
-        out.append(f'      <div class="rail-plat"><span class="rail-plat-k">{ko}<i>{en}</i></span>'
+        out.append(f'      <div class="rail-plat"><span class="rail-plat-k">'
+                   f'<span class="rail-ko">{ko}</span><i class="rail-en">{en}</i></span>'
                    '<span class="rail-plat-l">'
                    + "".join(f'<a href="{h}">{n}</a>' for h, n in links)
                    + '</span></div>\n')
     out.append('    </div>\n')
-    out.append('    <a class="rail-cta" href="/#inquiry"><span>문의하기<i>Send an inquiry</i></span><b aria-hidden="true">→</b></a>\n')
+    out.append('    <a class="rail-cta" href="/#inquiry"><span>'
+               '<span class="rail-ko">문의하기</span><i class="rail-en">Send an inquiry</i>'
+               '</span><b aria-hidden="true">→</b></a>\n')
     out.append('  </nav>\n</aside>\n<div class="rail-veil" data-rail-close hidden></div>\n')
     return "".join(out)
 
@@ -146,6 +155,6 @@ def shell(active="", brand_i18n=True):
 
 
 # 모든 페이지가 같은 버전의 스크립트를 쓴다.
-JS = ('<script src="/assets/rail.js?v=20261217drawer"></script>\n'
-      '<script src="/assets/pickle.js?v=20261217b2b"></script>\n'
+JS = ('<script src="/assets/rail.js?v=20261218en"></script>\n'
+      '<script src="/assets/pickle.js?v=20261218en"></script>\n'
       '<script src="https://cloud.aidodo.kr/assets/account-widget.js?v=20261213role" defer></script>')

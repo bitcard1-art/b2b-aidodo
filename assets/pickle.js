@@ -28,6 +28,12 @@
   /* ---------- language ---------- */
   function syncHeaderLabel() {
     var el = document.querySelector("[data-pickle-label]");
+    /* 시트 제목도 함께 — 2026-12-18: 영어 모드에서 <h3>피클 연동 · 내 AI 비서 연결</h3> 이
+       한국어로 남아 있던 것을 바로잡는다. */
+    var ttl = document.getElementById("pickleTitle");
+    if (ttl) ttl.textContent = T("피클 연동 · 내 AI 비서 연결", "Pickle link · connect my AI assistant");
+    var x = modal ? modal.querySelector(".pk-x") : null;
+    if (x) x.setAttribute("aria-label", T("닫기", "Close"));
     if (!el) return;
     el.innerHTML = lang() === "ko" ? "피클 연동<i>Pickle</i>" : "Pickle link<i>AI</i>";
     var btn = el.closest("[data-pickle-open]");
