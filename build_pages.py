@@ -14,6 +14,7 @@ import re
 from pathlib import Path
 
 from vertical_content import VERTICALS, DOC_COLS
+import nav_shared as NAV
 
 ROOT = Path(__file__).resolve().parent
 SITE = "https://b2b.aidodo.kr"
@@ -411,7 +412,7 @@ def head(v, KO):
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230F172A'/%3E%3Cpath d='M20 44 32 20l12 24' stroke='%23fff' stroke-width='4' fill='none' stroke-linecap='square'/%3E%3Crect x='41' y='43' width='7' height='7' fill='%23B08344'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="../assets/b2b.css?v=20261217fee">
+<link rel="stylesheet" href="../assets/b2b.css?v=20261217rail">
 <link rel="stylesheet" href="/assets/legal.css?v=20261212a">
 <script type="application/ld+json">
 {ld}
@@ -421,43 +422,14 @@ def head(v, KO):
 """
 
 
-def header(KO, guide_page=False, status_page=False):
-    cta_href = "../#inquiry" if guide_page else "#inquiry"
-    guide_href = "./" if guide_page else "../guide/"
-    guide_ac = ' aria-current="page"' if guide_page else ""
-    status_href = "./" if status_page else "../status/"
-    status_ac = ' aria-current="page"' if status_page else ""
-    return f"""
-<header class="site-header">
-  <div class="nav-inner">
-    <a class="brand" href="../" aria-label="AIDODO Global Trade — home">
-      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="13" fill="#0F172A"/><path d="M18 45 32 18l14 27" stroke="#fff" stroke-width="4.2" fill="none"/><rect x="42" y="43" width="8" height="8" fill="#B08344"/></svg>
-      <span class="brand-txt">
-        <span class="brand-name">AIDODO</span>
-        <span class="brand-sub" data-i18n="brandSub">{pair(KO, "brandSub", COMMON["brandSub"])}</span>
-      </span>
-    </a>
-    <nav class="nav-links" aria-label="Main">
-      <a href="../#verticals" data-i18n="navVert">{pair(KO, "navVert", COMMON["navVert"])}</a>
-      <a href="../#governance" data-i18n="navGov">{pair(KO, "navGov", COMMON["navGov"])}</a>
-      <a href="{guide_href}" data-i18n="navGuide"{guide_ac}>{pair(KO, "navGuide", COMMON["navGuide"])}</a>
-      <a href="{status_href}" data-i18n="navStatus"{status_ac}>{pair(KO, "navStatus", COMMON["navStatus"])}</a>
-      <a href="../#principles" data-i18n="navPrin">{pair(KO, "navPrin", COMMON["navPrin"])}</a>
-    </nav>
-    <div class="lang-switch" role="group" aria-label="Language">
-      <button class="lang-btn" type="button" data-lang="en" aria-pressed="true">EN</button>
-      <button class="lang-btn" type="button" data-lang="ko" aria-pressed="false">KO</button>
-    </div>
-    <a class="nav-account" href="https://cloud.aidodo.kr/account/" aria-label="Account · 내 계정">
-      <svg class="nav-acc-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.2" r="3.6"/><path d="M4.9 20a7.1 7.1 0 0 1 14.2 0"/></svg>
-      <span class="lbl" data-i18n="navAccount">{pair(KO, "navAccount", COMMON["navAccount"])}</span>
-    </a>
-    <div class="nav-cta">
-      <a class="btn btn-primary btn-sm" href="{cta_href}" data-i18n="navCta">{pair(KO, "navCta", COMMON["navCta"])}</a>
-    </div>
-  </div>
-</header>
-"""
+def header(KO, guide_page=False, status_page=False, active=""):
+    """2026-12-17 통합 개편: 헤더에는 로고 · 🌐 KO · 통합 계정/피클만 두고,
+    메뉴는 좌측 테마 레일(nav_shared.rail_html)로 옮겼다."""
+    # 예전 헤더가 등록하던 KO 키는 다른 화면(스텁·푸터)이 참조할 수 있어 그대로 남긴다.
+    for key in ("navVert", "navGov", "navGuide", "navStatus", "navPrin", "navCta", "navAccount"):
+        pair(KO, key, COMMON[key])
+    act = "guide" if guide_page else ("status" if status_page else active)
+    return NAV.shell(active=act)
 
 
 def hero(v, KO):
@@ -1128,6 +1100,7 @@ window.B2B_KO = {ko_json};
 window.B2B_META = {meta};
 </script>
 <script src="../assets/b2b.js?v=20261217lang"></script>
+{NAV.JS}
 </body>
 </html>
 """
@@ -1135,7 +1108,7 @@ window.B2B_META = {meta};
 
 def build_page(v):
     KO = {}
-    parts = [head(v, KO), header(KO), hero(v, KO), verify(v, KO), docs(v, KO), rates(v, KO), flow(v, KO),
+    parts = [head(v, KO), header(KO, active=v["slug"]), hero(v, KO), verify(v, KO), docs(v, KO), rates(v, KO), flow(v, KO),
              scope(v, KO), fee(v, KO), partner(v, KO), inquiry(v, KO), related(v, KO),
              footer(KO, card=card_of(v), eco=ecosystem(KO, "b2b"),
                     special=special_card_of(v),
@@ -1157,7 +1130,7 @@ def build_stub(v):
 <link rel="canonical" href="{SITE}/{slug}/">
 <meta http-equiv="refresh" content="0; url=../{slug}/">
 <link rel="alternate" hreflang="en" href="{SITE}/{slug}/">
-<link rel="stylesheet" href="../assets/b2b.css?v=20261217fee">
+<link rel="stylesheet" href="../assets/b2b.css?v=20261217rail">
 <style>
   body{{display:flex;align-items:center;justify-content:center;min-height:100vh;background:#0F172A;color:#fff;text-align:center;padding:24px;}}
   .stub{{max-width:520px;}}

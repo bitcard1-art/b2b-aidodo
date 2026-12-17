@@ -26,43 +26,91 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230F172A'/%3E%3Cpath d='M20 44 32 20l12 24' stroke='%23fff' stroke-width='4' fill='none' stroke-linecap='square'/%3E%3Crect x='41' y='43' width='7' height='7' fill='%23B08344'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="../assets/b2b.css?v=20261217fee">
+<link rel="stylesheet" href="../assets/b2b.css?v=20261217rail">
 <link rel="stylesheet" href="/assets/legal.css?v=20261212a">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebPage","name":"Raw Materials & Ingredient Sourcing — Korea and partner origins · AIDODO Global Trade","url":"https://b2b.aidodo.kr/ingredients/","description":"Ingredient sourcing by grade, Korea first: cosmetic, food, health-functional and industrial raw materials with TDS, batch CoA, SDS, certificate of origin, halal/kosher and heavy-metal reports, sample-first and a provisional PI before any price.","isPartOf":{"@type":"WebSite","name":"AIDODO Global Trade","url":"https://b2b.aidodo.kr/"},"about":{"@type":"Service","name":"Raw Materials & Ingredients B2B sourcing","serviceType":"B2B sourcing and document desk","provider":{"@type":"Organization","name":"AIDODO Global Trade","parentOrganization":{"@type":"Organization","name":"KRSYS Inc.","url":"https://krsys.net"},"founder":{"@type":"Person","name":"Youngdo Lee","jobTitle":"Founder and Chairman, KRSYS Inc."},"email":"godori@aidodo.kr"}}}
 </script>
 </head>
 <body>
-
+<aside class="b2b-rail" id="b2bRail" aria-label="B2B 메뉴 · B2B menu">
+  <div class="rail-top">
+    <a class="rail-brand" href="/" aria-label="AIDODO Global Trade — home"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="13" fill="#0F172A"/><path d="M18 45 32 18l14 27" stroke="#fff" stroke-width="4.2" fill="none"/><rect x="42" y="43" width="8" height="8" fill="#B08344"/></svg><span><b>AIDODO</b><i>Global Trade · B2B</i></span></a>
+    <button class="rail-x" type="button" data-rail-close aria-label="닫기 · Close">✕</button>
+  </div>
+  <nav class="rail-nav">
+    <div class="rail-grp">
+      <p class="rail-h">B2B 업종 전용관<i>Verticals</i></p>
+      <a class="rail-a" href="/cosmetics/"><span>화장품</span><i>Cosmetics</i></a>
+      <a class="rail-a" href="/semiconductor/"><span>반도체·부품</span><i>Semiconductor</i></a>
+      <a class="rail-a" href="/ingredients/" aria-current="page"><span>원료·소재</span><i>Ingredients</i></a>
+      <a class="rail-a" href="/healthcare/"><span>건강기능식품</span><i>Supplements</i></a>
+      <a class="rail-a" href="/logistics/"><span>수출 물류·통관</span><i>Logistics</i></a>
+      <a class="rail-a" href="/manufacturing/"><span>제조·임가공</span><i>Manufacturing</i></a>
+      <a class="rail-a" href="/compliance/"><span>수출 인증·규제</span><i>Compliance</i></a>
+    </div>
+    <div class="rail-grp">
+      <p class="rail-h">B2B 실무 · 안전거래<i>Desk &amp; safe trade</i></p>
+      <a class="rail-a" href="/#pre-negotiation"><span>AI 사전 조율</span><i>Pre-negotiation</i></a>
+      <a class="rail-a" href="/safety/"><span>안전거래 표준</span><i>Safe trade</i></a>
+      <a class="rail-a" href="/guide/"><span>이용안내</span><i>Guide</i></a>
+      <a class="rail-a" href="/status/"><span>진행조회·문서함</span><i>Status &amp; documents</i></a>
+    </div>
+    <div class="rail-grp">
+      <p class="rail-h">AIDODO 플랫폼<i>Platforms</i></p>
+      <div class="rail-plat"><span class="rail-plat-k">거래·매출<i>Trade &amp; revenue</i></span><span class="rail-plat-l"><a href="https://b2b.aidodo.kr/">B2B</a><a href="https://pro.aidodo.kr/">PRO</a><a href="https://pay.aidodo.kr/">Pay</a></span></div>
+      <div class="rail-plat"><span class="rail-plat-k">AI 운영·BPO<i>AI ops &amp; BPO</i></span><span class="rail-plat-l"><a href="https://cloud.aidodo.kr/">AX Cloud</a><a href="https://bpo.aidodo.kr/">BPO</a><a href="https://cs.aidodo.kr/">CS</a></span></div>
+      <div class="rail-plat"><span class="rail-plat-k">매장·검색·기록<i>Places · search · records</i></span><span class="rail-plat-l"><a href="https://kamf.aidodo.kr/">KAMF</a><a href="https://geo.aidodo.kr/">GEO</a><a href="https://showcase.aidodo.kr/">Showcase</a><a href="https://axc.aidodo.kr/">AXC</a></span></div>
+    </div>
+    <a class="rail-cta" href="/#inquiry"><span>문의하기<i>Send an inquiry</i></span><b aria-hidden="true">→</b></a>
+  </nav>
+</aside>
+<div class="rail-veil" data-rail-close hidden></div>
 <header class="site-header">
   <div class="nav-inner">
-    <a class="brand" href="../" aria-label="AIDODO Global Trade — home">
+    <button class="rail-toggle" type="button" data-rail-open aria-controls="b2bRail" aria-expanded="false" aria-label="메뉴 열기 · Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="brand" href="/" aria-label="AIDODO Global Trade — home">
       <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="13" fill="#0F172A"/><path d="M18 45 32 18l14 27" stroke="#fff" stroke-width="4.2" fill="none"/><rect x="42" y="43" width="8" height="8" fill="#B08344"/></svg>
       <span class="brand-txt">
         <span class="brand-name">AIDODO</span>
         <span class="brand-sub" data-i18n="brandSub">Global Trade · B2B Desk</span>
       </span>
     </a>
-    <nav class="nav-links" aria-label="Main">
-      <a href="../#verticals" data-i18n="navVert">All verticals</a>
-      <a href="../#governance" data-i18n="navGov">Governance</a>
-      <a href="../guide/" data-i18n="navGuide">Guide</a>
-      <a href="../status/" data-i18n="navStatus">Documents</a>
-      <a href="../#principles" data-i18n="navPrin">Trade principles</a>
-    </nav>
-    <div class="lang-switch" role="group" aria-label="Language">
-      <button class="lang-btn" type="button" data-lang="en" aria-pressed="true">EN</button>
-      <button class="lang-btn" type="button" data-lang="ko" aria-pressed="false">KO</button>
-    </div>
-    <a class="nav-account" href="https://cloud.aidodo.kr/account/" aria-label="Account · 내 계정">
-      <svg class="nav-acc-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.2" r="3.6"/><path d="M4.9 20a7.1 7.1 0 0 1 14.2 0"/></svg>
-      <span class="lbl" data-i18n="navAccount">Account</span>
-    </a>
-    <div class="nav-cta">
-      <a class="btn btn-primary btn-sm" href="#inquiry" data-i18n="navCta">Send an inquiry</a>
+    <div class="nav-right">
+      <button class="pickle-btn" type="button" data-pickle-open aria-haspopup="dialog" aria-controls="pickleModal"
+              aria-label="피클 연동 · 내 AI 비서 연결" title="피클 연동 · 내 AI 비서 연결">
+        <span class="pickle-e" aria-hidden="true">🥒</span><span class="pickle-l" data-pickle-label>피클 연동<i>Pickle</i></span>
+      </button>
+    <label class="lang-dd" title="언어 선택 · Language">
+      <svg class="lang-dd-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><path d="M3.8 12h16.4M12 3.8c2.2 2.3 3.3 5.1 3.3 8.2s-1.1 5.9-3.3 8.2c-2.2-2.3-3.3-5.1-3.3-8.2s1.1-5.9 3.3-8.2Z"/></svg>
+      <span class="lang-dd-code" data-lang-code>KO</span>
+      <svg class="lang-dd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>
+      <select class="lang-dd-sel" data-lang-select aria-label="언어 선택 · Language">
+        <option value="ko" selected>한국어 (KO)</option>
+        <option value="en">English (EN)</option>
+      </select>
+    </label>
+      <div id="aidodoAccount" data-aidodo-account data-site="b2b" data-theme="light"></div>
     </div>
   </div>
 </header>
+<div class="pk-modal" id="pickleModal" role="dialog" aria-modal="true" aria-labelledby="pickleTitle" hidden>
+  <div class="pk-veil" data-pickle-close></div>
+  <div class="pk-card" role="document">
+    <div class="pk-head">
+      <div>
+        <h3 id="pickleTitle">피클 연동 · 내 AI 비서 연결</h3>
+        <p id="pickleLead">내 피클(또는 다른 AI 비서)이 이 B2B 데스크를 내 계정으로 씁니다 — 문의 접수, 진행조회, 사전 조율.</p>
+      </div>
+      <button class="pk-x" type="button" data-pickle-close aria-label="닫기 · Close">✕</button>
+    </div>
+    <div class="pk-body" id="pickleBody">
+      <p class="pk-loading">연결 상태를 확인하는 중… · Checking the link…</p>
+    </div>
+  </div>
+</div>
 
 <main id="top">
   <section class="hero hero--ind">
@@ -590,14 +638,13 @@
 window.B2B_KO = {
   "metaTitle": "원료·소재 소싱 · AIDODO Global Trade",
   "metaDesc": "등급별 원료 소싱, 한국 원산 우선. 화장품·식품·건강기능식품·산업용 원료의 TDS, 배치 CoA, SDS, 원산지증명, 할랄·코셔, 중금속 성적서. 샘플 우선, 가격 이전의 가견적 PI.",
-  "brandSub": "글로벌 트레이드 · B2B 데스크",
   "navVert": "업종별 전용관",
   "navGov": "거래 통제",
   "navGuide": "이용안내",
   "navStatus": "문서함",
   "navPrin": "거래 원칙",
-  "navAccount": "내 계정",
   "navCta": "문의하기",
+  "navAccount": "내 계정",
   "crumbHome": "B2B 소싱 데스크",
   "eyebrow": "업종 03 · 원료 · 소재",
   "h1": "같은 CAS 번호, 다른 등급. 등급을 먼저 확정합니다.",
@@ -818,6 +865,7 @@ window.B2B_KO = {
   "fv5": "수출입 물류 · 통관",
   "fv6": "제조 · 임가공",
   "fv7": "수출 인증 · 시험 · 규제",
+  "brandSub": "글로벌 트레이드 · B2B 데스크",
   "footIntro": "국경 양쪽 중소기업을 위한 크로스보더 B2B 소싱 데스크. 한국 우선·전 세계 오픈. 독립적이고 서류를 먼저 보며, 케이알시스 거버넌스 아래 운영합니다.",
   "footVert": "업종별 전용관",
   "footContact": "연락",
@@ -840,5 +888,8 @@ window.B2B_KO = {
 window.B2B_META = {"industry": {"en": "Raw Materials & Ingredients", "ko": "원료 · 소재"}, "mail": "godori@aidodo.kr"};
 </script>
 <script src="../assets/b2b.js?v=20261217lang"></script>
+<script src="/assets/rail.js?v=20261217rail"></script>
+<script src="/assets/pickle.js?v=20261217b2b"></script>
+<script src="https://cloud.aidodo.kr/assets/account-widget.js?v=20261213role" defer></script>
 </body>
 </html>

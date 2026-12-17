@@ -41,8 +41,8 @@
   "identifier": "https://b2b.aidodo.kr/#desk-contacts"
 }
 </script>
-<link rel="stylesheet" href="assets/b2b.css?v=20261217fee">
-<link rel="stylesheet" href="assets/pn-section.css?v=20261213b">
+<link rel="stylesheet" href="assets/b2b.css?v=20261217rail">
+<link rel="stylesheet" href="assets/pn-section.css?v=20261217rail">
 <link rel="stylesheet" href="assets/workflow.css?v=20261217wf">
 <link rel="stylesheet" href="/assets/legal.css?v=20261212a">
 <style>
@@ -63,30 +63,58 @@
   }
 </style>
 </head>
-<body>
+<body class="has-rail">
 
+<aside class="b2b-rail" id="b2bRail" aria-label="B2B 메뉴 · B2B menu">
+  <div class="rail-top">
+    <a class="rail-brand" href="/" aria-label="AIDODO Global Trade — home"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="13" fill="#0F172A"/><path d="M18 45 32 18l14 27" stroke="#fff" stroke-width="4.2" fill="none"/><rect x="42" y="43" width="8" height="8" fill="#B08344"/></svg><span><b>AIDODO</b><i>Global Trade · B2B</i></span></a>
+    <button class="rail-x" type="button" data-rail-close aria-label="닫기 · Close">✕</button>
+  </div>
+  <nav class="rail-nav">
+    <div class="rail-grp">
+      <p class="rail-h">B2B 업종 전용관<i>Verticals</i></p>
+      <a class="rail-a" href="/cosmetics/"><span>화장품</span><i>Cosmetics</i></a>
+      <a class="rail-a" href="/semiconductor/"><span>반도체·부품</span><i>Semiconductor</i></a>
+      <a class="rail-a" href="/ingredients/"><span>원료·소재</span><i>Ingredients</i></a>
+      <a class="rail-a" href="/healthcare/"><span>건강기능식품</span><i>Supplements</i></a>
+      <a class="rail-a" href="/logistics/"><span>수출 물류·통관</span><i>Logistics</i></a>
+      <a class="rail-a" href="/manufacturing/"><span>제조·임가공</span><i>Manufacturing</i></a>
+      <a class="rail-a" href="/compliance/"><span>수출 인증·규제</span><i>Compliance</i></a>
+    </div>
+    <div class="rail-grp">
+      <p class="rail-h">B2B 실무 · 안전거래<i>Desk &amp; safe trade</i></p>
+      <a class="rail-a" href="/#pre-negotiation"><span>AI 사전 조율</span><i>Pre-negotiation</i></a>
+      <a class="rail-a" href="/safety/"><span>안전거래 표준</span><i>Safe trade</i></a>
+      <a class="rail-a" href="/guide/"><span>이용안내</span><i>Guide</i></a>
+      <a class="rail-a" href="/status/"><span>진행조회·문서함</span><i>Status &amp; documents</i></a>
+    </div>
+    <div class="rail-grp">
+      <p class="rail-h">AIDODO 플랫폼<i>Platforms</i></p>
+      <div class="rail-plat"><span class="rail-plat-k">거래·매출<i>Trade &amp; revenue</i></span><span class="rail-plat-l"><a href="https://b2b.aidodo.kr/">B2B</a><a href="https://pro.aidodo.kr/">PRO</a><a href="https://pay.aidodo.kr/">Pay</a></span></div>
+      <div class="rail-plat"><span class="rail-plat-k">AI 운영·BPO<i>AI ops &amp; BPO</i></span><span class="rail-plat-l"><a href="https://cloud.aidodo.kr/">AX Cloud</a><a href="https://bpo.aidodo.kr/">BPO</a><a href="https://cs.aidodo.kr/">CS</a></span></div>
+      <div class="rail-plat"><span class="rail-plat-k">매장·검색·기록<i>Places · search · records</i></span><span class="rail-plat-l"><a href="https://kamf.aidodo.kr/">KAMF</a><a href="https://geo.aidodo.kr/">GEO</a><a href="https://showcase.aidodo.kr/">Showcase</a><a href="https://axc.aidodo.kr/">AXC</a></span></div>
+    </div>
+    <a class="rail-cta" href="/#inquiry"><span>문의하기<i>Send an inquiry</i></span><b aria-hidden="true">→</b></a>
+  </nav>
+</aside>
+<div class="rail-veil" data-rail-close hidden></div>
 <header class="site-header">
   <div class="nav-inner">
-    <a class="brand" href="#top" aria-label="AIDODO Global Trade">
+    <button class="rail-toggle" type="button" data-rail-open aria-controls="b2bRail" aria-expanded="false" aria-label="메뉴 열기 · Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="brand" href="/" aria-label="AIDODO Global Trade — home">
       <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="13" fill="#0F172A"/><path d="M18 45 32 18l14 27" stroke="#fff" stroke-width="4.2" fill="none"/><rect x="42" y="43" width="8" height="8" fill="#B08344"/></svg>
       <span class="brand-txt">
         <span class="brand-name">AIDODO</span>
         <span class="brand-sub" data-i18n="brandSub">Global Trade · B2B Desk</span>
       </span>
     </a>
-    <nav class="nav-links" aria-label="Main">
-      <a href="#industries" data-i18n="navInd">By industry</a>
-      <a href="#data" data-i18n="navData">Data</a>
-      <a href="./trade/" data-i18n="navTrade">Demand &amp; tariff</a>
-      <a href="#pilot" data-i18n="navPilot">Pilot line</a>
-      <a href="#verticals" data-i18n="navVert">Verticals</a>
-      <a href="#governance" data-i18n="navGov">Governance</a>
-      <a href="#safety" data-i18n="navSafety">Safe trade</a>
-      <a href="#workflow" data-i18n="navWorkflow">Workflow</a>
-      <a href="#operator" data-i18n="navOp">Operator</a>
-      <a href="./guide/" data-i18n="navGuide">Guide</a>
-      <a href="./status/" data-i18n="navDocs">Documents</a>
-    </nav>
+    <div class="nav-right">
+      <button class="pickle-btn" type="button" data-pickle-open aria-haspopup="dialog" aria-controls="pickleModal"
+              aria-label="피클 연동 · 내 AI 비서 연결" title="피클 연동 · 내 AI 비서 연결">
+        <span class="pickle-e" aria-hidden="true">🥒</span><span class="pickle-l" data-pickle-label>피클 연동<i>Pickle</i></span>
+      </button>
     <label class="lang-dd" title="언어 선택 · Language">
       <svg class="lang-dd-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><path d="M3.8 12h16.4M12 3.8c2.2 2.3 3.3 5.1 3.3 8.2s-1.1 5.9-3.3 8.2c-2.2-2.3-3.3-5.1-3.3-8.2s1.1-5.9 3.3-8.2Z"/></svg>
       <span class="lang-dd-code" data-lang-code>KO</span>
@@ -96,12 +124,58 @@
         <option value="en">English (EN)</option>
       </select>
     </label>
-    <div id="aidodoAccount" data-aidodo-account data-site="b2b" data-theme="light"></div>
-    <div class="nav-cta">
-      <a class="btn btn-primary btn-sm" href="#inquiry" data-i18n="navCta">Send an inquiry</a>
+      <div id="aidodoAccount" data-aidodo-account data-site="b2b" data-theme="light"></div>
     </div>
   </div>
 </header>
+<div class="pk-modal" id="pickleModal" role="dialog" aria-modal="true" aria-labelledby="pickleTitle" hidden>
+  <div class="pk-veil" data-pickle-close></div>
+  <div class="pk-card" role="document">
+    <div class="pk-head">
+      <div>
+        <h3 id="pickleTitle">피클 연동 · 내 AI 비서 연결</h3>
+        <p id="pickleLead">내 피클(또는 다른 AI 비서)이 이 B2B 데스크를 내 계정으로 씁니다 — 문의 접수, 진행조회, 사전 조율.</p>
+      </div>
+      <button class="pk-x" type="button" data-pickle-close aria-label="닫기 · Close">✕</button>
+    </div>
+    <div class="pk-body" id="pickleBody">
+      <p class="pk-loading">연결 상태를 확인하는 중… · Checking the link…</p>
+    </div>
+  </div>
+</div>
+
+  <nav class="rail-nav">
+    <div class="rail-grp">
+      <p class="rail-h">B2B 업종 전용관<i>Verticals</i></p>
+      <a class="rail-a" href="/cosmetics/"><span>화장품</span><i>Cosmetics</i></a>
+      <a class="rail-a" href="/semiconductor/"><span>반도체·부품</span><i>Semiconductor</i></a>
+      <a class="rail-a" href="/ingredients/"><span>원료·소재</span><i>Ingredients</i></a>
+      <a class="rail-a" href="/healthcare/"><span>건강기능식품</span><i>Supplements</i></a>
+      <a class="rail-a" href="/logistics/"><span>수출 물류·통관</span><i>Logistics</i></a>
+      <a class="rail-a" href="/manufacturing/"><span>제조·임가공</span><i>Manufacturing</i></a>
+      <a class="rail-a" href="/compliance/"><span>수출 인증·규제</span><i>Compliance</i></a>
+    </div>
+    <div class="rail-grp">
+      <p class="rail-h">B2B 실무 · 안전거래<i>Desk &amp; safe trade</i></p>
+      <a class="rail-a" href="/#pre-negotiation"><span>AI 사전 조율</span><i>Pre-negotiation</i></a>
+      <a class="rail-a" href="/safety/"><span>안전거래 표준</span><i>Safe trade</i></a>
+      <a class="rail-a" href="/guide/"><span>이용안내</span><i>Guide</i></a>
+      <a class="rail-a" href="/status/"><span>진행조회·문서함</span><i>Status &amp; documents</i></a>
+    </div>
+    <div class="rail-grp">
+      <p class="rail-h">AIDODO 플랫폼<i>Platforms</i></p>
+      <div class="rail-plat"><span class="rail-plat-k">거래·매출<i>Trade &amp; revenue</i></span><span class="rail-plat-l"><a href="https://b2b.aidodo.kr/">B2B</a><a href="https://pro.aidodo.kr/">PRO</a><a href="https://pay.aidodo.kr/">Pay</a></span></div>
+      <div class="rail-plat"><span class="rail-plat-k">AI 운영·BPO<i>AI ops &amp; BPO</i></span><span class="rail-plat-l"><a href="https://cloud.aidodo.kr/">AX Cloud</a><a href="https://bpo.aidodo.kr/">BPO</a><a href="https://cs.aidodo.kr/">CS</a></span></div>
+      <div class="rail-plat"><span class="rail-plat-k">매장·검색·기록<i>Places · search · records</i></span><span class="rail-plat-l"><a href="https://kamf.aidodo.kr/">KAMF</a><a href="https://geo.aidodo.kr/">GEO</a><a href="https://showcase.aidodo.kr/">Showcase</a><a href="https://axc.aidodo.kr/">AXC</a></span></div>
+    </div>
+    <a class="rail-cta" href="/#inquiry"><span>문의하기<i>Send an inquiry</i></span><b aria-hidden="true">→</b></a>
+  </nav>
+</aside>
+</div>
+
+
+
+
 
 <main id="top">
 
@@ -180,8 +254,8 @@
           <div class="n">01</div>
           <span class="when" data-i18n="sfC1when">BEFORE THE DEAL</span>
           <h3 data-i18n="sfC1H">Know your counterparty (KYB)</h3>
-          <p data-i18n="sfC1P">Is this a registered legal entity, and does it really make the goods where it says? Four checks: the entity in the GLEIF public register (LEI, name, jurisdiction, status); the real site — business address, factory location and building footprint from Overture Maps building data; the website, domain registration and social accounts (active, current, matching the contact details); and the business registration or local company extract, matched line by line. Anything that cannot be checked stays marked “not confirmed”.</p>
-          <div class="safe-tags"><span data-i18n="sfC1t1">GLEIF</span><span data-i18n="sfC1t2">Overture buildings</span><span data-i18n="sfC1t3">Domain · SNS</span><span data-i18n="sfC1t4">Registration</span></div>
+          <p data-i18n="sfC1P">Is this a registered legal entity, and does it really make the goods where it says? Four checks: the entity in the public company register (LEI, name, jurisdiction, status); the real site — business address, factory location and building footprint from public building and map data; the website, domain registration and social accounts (active, current, matching the contact details); and the business registration or local company extract, matched line by line. Anything that cannot be checked stays marked “not confirmed”.</p>
+          <div class="safe-tags"><span data-i18n="sfC1t1">Company register</span><span data-i18n="sfC1t2">Building data</span><span data-i18n="sfC1t3">Domain · SNS</span><span data-i18n="sfC1t4">Registration</span></div>
           <a class="more" href="./trade/" data-i18n="sfC1more">Check a legal entity now — /trade/ →</a>
         </article>
 
@@ -226,7 +300,7 @@
         </div>
         <div class="safe-help">
           <h3 data-i18n="sfHelpH">What AIDODO does instead</h3>
-          <p class="safe-quote" data-i18n="sfHelpQ">Instead, AIDODO investigates and provides as much as it can so the parties can judge without being misled: the corporate registration (GLEIF), factory location and building size, website and social presence, tariff and certification requirements, and the procedure for connecting a third-party inspection or an escrow.</p>
+          <p class="safe-quote" data-i18n="sfHelpQ">Instead, AIDODO investigates and provides as much as it can so the parties can judge without being misled: the corporate registration (public company register), factory location and building size, website and social presence, tariff and certification requirements, and the procedure for connecting a third-party inspection or an escrow.</p>
           <ul class="safe-list">
             <li data-i18n="sfHelp1">A KYB pack on both sides: legal entity, site, domain, registration documents.</li>
             <li data-i18n="sfHelp2">Destination tariff, FTA and certification requirements, checked before the quote.</li>
@@ -369,13 +443,13 @@
       <div class="sec-head">
         <p class="eyebrow" data-i18n="dtEyebrow">Data network · the pool the desk works from</p>
         <h2 data-i18n="dtH2">A buyer pool we cleaned ourselves: 32,379 overseas buyers in 190 countries.</h2>
-        <p class="lead" data-i18n="dtLead">Matching starts from data that is already held and normalised — not from a search box opened after an inquiry arrives. KOTRA's public buyer and import-inquiry datasets were deduplicated and sector-tagged into one pool; Korean company registries were collected into a second. Personal contacts and raw e-mail addresses stay out of this site: what is published here is scale, sector and country distribution. The pool is used to shortlist a counterpart, never resold.</p>
+        <p class="lead" data-i18n="dtLead">Matching starts from data that is already held and normalised — not from a search box opened after an inquiry arrives. Public buyer and import-inquiry data was deduplicated and sector-tagged into one pool; the Korean company base was assembled into a second. Both are our own integrated, cross-checked company databases. Personal contacts and raw e-mail addresses stay out of this site: what is published here is scale, sector and country distribution. The pool is used to shortlist a counterpart, never resold.</p>
       </div>
 
       <dl class="board">
         <div>
           <dt data-i18n="dt1t">Overseas buyers</dt>
-          <dd data-i18n="dt1v">32,379<small>deduplicated from 47,073 KOTRA rows</small></dd>
+          <dd data-i18n="dt1v">32,379<small>deduplicated from 47,073 source rows</small></dd>
         </div>
         <div>
           <dt data-i18n="dt2t">Countries</dt>
@@ -383,7 +457,7 @@
         </div>
         <div>
           <dt data-i18n="dt3t">Import inquiries</dt>
-          <dd data-i18n="dt3v">40,230<small>KOTRA, 121 countries</small></dd>
+          <dd data-i18n="dt3v">40,230<small>121 countries</small></dd>
         </div>
         <div>
           <dt data-i18n="dt4t">K-beauty · health · wellness</dt>
@@ -406,11 +480,11 @@
         </div>
         <div>
           <dt data-i18n="dt8t">Snapshot</dt>
-          <dd data-i18n="dt8v">2025-11-26<small>KOTRA data date · refreshed internally</small></dd>
+          <dd data-i18n="dt8v">2025-11-26<small>data date · refreshed internally</small></dd>
         </div>
       </dl>
 
-      <p class="fine fine--onnavy" data-i18n="dtFine">Sources: KOTRA buyer information (15155497) and import inquiries (15155499), G2B user information, the Ministry of SMEs venture-confirmation disclosure, Innobiz product registry, and the KOSME commercial-district dataset (15083033) — all via data.go.kr. Deduplication, sector tagging and country normalisation are our own. Counts are as of 2026-12-12 and grow as collection continues.</p>
+      <p class="fine fine--onnavy" data-i18n="dtFine">Sources: public buyer and import-inquiry data, public procurement registries, venture-confirmed SME disclosures, technology-innovation SME registries and commercial-district data — assembled into one integrated, cross-checked company database. Deduplication, sector tagging and country normalisation are our own. Counts are as of 2026-12-12 and grow as collection continues.</p>
     </div>
   </section>
 
@@ -438,7 +512,7 @@
         </div>
         <div class="row">
           <div class="row-k" data-i18n="dd4k">Korean company base<small>108,358 companies</small></div>
-          <p data-i18n="dd4p">Public procurement registry 39,002 · venture-confirmed SMEs 25,964 · MainBiz 18,389 · Innobiz 15,881 · KOTRA overseas offices 4,769 · BI centres 4,029 · Gobiz exporters 221 · hand-verified partners 103. <b>26,303 of them carry a live website</b> that can be verified. Separately, the KOTRA overseas-company directory holds <b>31,693 foreign entities</b> of Korean companies. Contact addresses collected from official pages are held for outreach and are not published here.</p>
+          <p data-i18n="dd4p">Public procurement registry 39,002 · venture-confirmed SMEs 25,964 · small-business programme 18,389 · technology-innovation SMEs 15,881 · overseas offices 4,769 · business incubators 4,029 · export-voucher exporters 221 · hand-verified partners 103. <b>26,303 of them carry a live website</b> that can be verified. Separately, our overseas-company directory holds <b>31,693 foreign entities</b> of Korean companies. Contact addresses collected from official pages are held for outreach and are not published here.</p>
         </div>
         <div class="row">
           <div class="row-k" data-i18n="dd5k">What is never published<small>privacy line</small></div>
@@ -478,19 +552,20 @@
       <div class="pn-lab" id="pnLab">
         <div class="pn-lab-head">
           <div>
-            <p class="pn-kicker" data-i18n="pnLabKicker">Run it yourself · three scenarios</p>
-            <h3 data-i18n="pnLabH">Pick a deal, change the terms, watch the two AIs reconcile.</h3>
+            <p class="pn-kicker" data-i18n="pnLabKicker">Run it yourself · seven export verticals · live desk server</p>
+            <h3 data-i18n="pnLabH">Pick a vertical, change the terms, and the two AIs reconcile on the real PANC card.</h3>
           </div>
           <button class="pn-replay" type="button" id="pnReplay" data-i18n="pnReplay">Run again</button>
         </div>
 
-        <div class="pn-tabs" role="tablist" aria-label="Scenario" id="pnTabs"></div>
+        <p class="pn-status" id="pnStatus" role="status" aria-live="polite" hidden></p>
+        <div class="pn-tabs" role="tablist" aria-label="Vertical" id="pnTabs"></div>
 
         <div class="pn-stage">
           <div class="pn-side">
             <div class="pn-parties" id="pnParties"></div>
             <div class="pn-controls" id="pnControls"></div>
-            <p class="pn-hint" data-i18n="pnHint">Illustrative figures only — no price, commission or lead time on this screen is a quote or an offer.</p>
+            <p class="pn-hint" data-i18n="pnHint">Each run calls the live desk server (api.aidodo.kr) with that vertical's PANC terms. What comes back is a pre-negotiation record — never a quote or an offer.</p>
             <div class="pn-note">
               <div>
                 <p class="pn-note-k" data-i18n="pnNote1K">What the two AIs can settle</p>
@@ -512,11 +587,12 @@
         </div>
 
         <div class="pn-doc" id="pnDoc"></div>
+        <div id="pnCommit"></div>
 
         <div class="pn-foot">
-          <p data-i18n="pnFootNote">What you see is a demonstration. In a real file the AIs work from the terms each principal registered, every line is written to the TRACE log, and nothing is priced, promised or signed without a person.</p>
+          <p data-i18n="pnFootNote">A preview stores nothing. The inquiry, the opportunity and the quote draft are written to the desk ledger only when you press “Start an inquiry with this agreement” and leave your company and email — and even then the draft is not issued or sent until the principal approves.</p>
           <div class="pn-foot-cta">
-            <a class="btn btn-primary btn-sm" href="#inquiry" data-i18n="pnFootCta">Start with an agreement like this</a>
+            <a class="btn btn-outline btn-sm" href="#inquiry" data-i18n="pnFootCta">Send a sourcing inquiry instead</a>
             <a class="btn btn-outline btn-sm" href="#desk-contacts" data-i18n="pnFootCard">See the industry leads' PANC cards ↗</a>
           </div>
         </div>
@@ -1402,13 +1478,13 @@
     navTrade: "수입수요·관세",
     dtEyebrow: "데이터 네트워크 · 데스크가 일하는 데이터 풀",
     dtH2: "직접 정제해 보유한 바이어 풀 — 190개국 32,379개사.",
-    dtLead: "매칭은 문의가 들어온 뒤 검색창을 여는 방식이 아니라, 이미 보유·정규화한 데이터에서 시작합니다. KOTRA 공개 바이어·수입 인콰이어리 데이터를 중복 제거하고 업종을 붙여 한 풀로 만들었고, 국내 기업 등록정보를 별도 풀로 모았습니다. 개인 연락처와 원본 이메일은 이 사이트에 싣지 않습니다 — 여기 공개하는 것은 규모와 업종·국가 분포뿐입니다. 이 풀은 상대를 추릴 때 쓰고, 판매하지 않습니다.",
+    dtLead: "매칭은 문의가 들어온 뒤 검색창을 여는 방식이 아니라, 이미 보유·정규화한 데이터에서 시작합니다. 공개 바이어·수입 문의 데이터를 중복 제거하고 업종을 붙여 한 풀로 만들었고, 국내 기업 정보를 별도 풀로 모았습니다. 두 풀 모두 자체 통합·검증 기업 DB입니다. 개인 연락처와 원본 이메일은 이 사이트에 싣지 않습니다 — 여기 공개하는 것은 규모와 업종·국가 분포뿐입니다. 이 풀은 상대를 추릴 때 쓰고, 판매하지 않습니다.",
     dt1t: "해외 바이어",
-    dt1v: "32,379<small>KOTRA 원본 47,073행에서 중복 제거</small>",
+    dt1v: "32,379<small>원본 47,073행에서 중복 제거</small>",
     dt2t: "국가",
     dt2v: "190<small>국가코드 미상 23개사 별도</small>",
     dt3t: "수입 인콰이어리",
-    dt3v: "40,230<small>KOTRA · 121개국</small>",
+    dt3v: "40,230<small>121개국</small>",
     dt4t: "K-뷰티·건기식·의료",
     dt4v: "11,756<small>화장품 9,531 · 의료·웰니스 1,851 · 건기식 374</small>",
     dt5t: "국내 기업",
@@ -1418,8 +1494,8 @@
     dt7t: "바이어 DB 업종 구분",
     dt7v: "6<small>화장품 · 식품 · 건기식 · 의료 · 반도체 · 산업기타</small>",
     dt8t: "데이터 기준일",
-    dt8v: "2025-11-26<small>KOTRA 기준 · 내부 정제 갱신</small>",
-    dtFine: "출처: KOTRA 바이어정보(15155497)·수입 인콰이어리(15155499), 나라장터 조달업체 정보, 중소벤처기업부 벤처확인기업 공시, 이노비즈 제품 정보, 소상공인시장진흥공단 상가(상권)정보(15083033) — 모두 공공데이터포털. 중복 제거·업종 분류·국가 정규화는 자체 처리입니다. 수치는 2026-12-12 기준이며 수집이 진행되면 늘어납니다.",
+    dt8v: "2025-11-26<small>데이터 기준일 · 내부 정제 갱신</small>",
+    dtFine: "출처: 공개 바이어·수입 문의 데이터, 공공조달 등록정보, 벤처확인기업 공시, 기술혁신형 중소기업 정보, 상가·상권 데이터 — 자체 통합·검증 기업 DB로 정리했습니다. 중복 제거·업종 분류·국가 정규화는 자체 처리입니다. 수치는 2026-12-12 기준이며 수집이 진행되면 늘어납니다.",
     ddEyebrow: "풀 안을 들여다보면",
     ddH2: "바이어는 어디에 있고, 무엇을 사며, 누가 공급합니까.",
     ddLead: "같은 수치를 항목으로 열었습니다. 실제로 DB에 있는 건수만 적었고, 시장이 이미 열린 것처럼 보이게 올림하지 않았습니다.",
@@ -1430,7 +1506,7 @@
     dd3k: "수입 인콰이어리<small>40,230건</small>",
     dd3p: "화장품 3,120 · 식품 2,089 · 반도체·전자 1,487 · 건기식 1,093 · 의료·웰니스 752. 나머지 31,689건은 아직 제품 업종이 붙지 않아 어느 전용관의 수요로도 세지 않았습니다.",
     dd4k: "국내 기업 기반<small>108,358곳</small>",
-    dd4p: "공공조달 등록 39,002 · 벤처확인 중소기업 25,964 · 메인비즈 18,389 · 이노비즈 15,881 · KOTRA 해외진출 4,769 · 창업보육센터 4,029 · 고비즈 수출기업 221 · 직접 검증 파트너 103. 이 가운데 <b>유효 홈페이지가 있는 기업이 26,303곳</b>입니다. 별도로 KOTRA 해외진출 한국기업 디렉토리의 <b>현지 법인 31,693건</b>을 함께 보유합니다. 공식 페이지에서 확인한 연락 주소는 영업에 쓰고 이 사이트에는 공개하지 않습니다.",
+    dd4p: "공공조달 등록 39,002 · 벤처확인 중소기업 25,964 · 소상공인 지원사업 18,389 · 기술혁신형 중소기업 15,881 · 해외진출 기업 4,769 · 창업보육센터 4,029 · 수출바우처 기업 221 · 직접 검증 파트너 103. 이 가운데 <b>유효 홈페이지가 있는 기업이 26,303곳</b>입니다. 별도로 해외진출 한국기업 디렉토리의 <b>현지 법인 31,693건</b>을 함께 보유합니다. 공식 페이지에서 확인한 연락 주소는 영업에 쓰고 이 사이트에는 공개하지 않습니다.",
     dd5k: "공개하지 않는 것<small>개인정보 선</small>",
     dd5p: "어떤 데이터셋의 개인 이름·전화번호·원본 이메일도 이 사이트에 나오지 않습니다. 바이어·공급사 신원은 진행 중인 문의 안에서, NCNDA 이후에, 그 문의의 상대에게만 공유합니다.",
     covEyebrow: "커버리지 · 지금 돌아가는 것과 열려 있는 것",
@@ -1464,18 +1540,18 @@
     pnS2P: "단가·MOQ·납기·인증 서류·독점·여신을 한 항목씩 대조합니다. 맞출 수 있는 것은 맞추고, 선을 넘는 것은 이유를 붙여 보류합니다. 거래를 살리려고 없는 숫자를 만들지 않습니다.",
     pnS3H: "합의안 1장만 상정",
     pnS3P: "양쪽 대표가 여는 것은 대화 기록이 아니라 한 장입니다 — 합의 항목, 보류·거절 항목, TRACE 해시. 계약과 PI, 서명은 사람이 합니다.",
-    pnLabKicker: "직접 돌려 보기 · 시나리오 3개",
-    pnLabH: "거래를 고르고 조건을 바꾸면, 두 AI의 조율과 합의안이 바로 생성됩니다.",
+    pnLabKicker: "직접 돌려 보기 · 7개 수출 업종 · 실서버",
+    pnLabH: "업종을 고르고 조건을 바꾸면, 실제 판크 기준으로 두 AI가 조율합니다.",
     pnReplay: "다시 조율",
-    pnHint: "화면의 숫자는 설명용 예시입니다. 여기 나온 단가·수수료·납기는 견적도 청약도 아닙니다.",
+    pnHint: "실행할 때마다 데스크 서버(api.aidodo.kr)에 그 업종의 판크 조건으로 조율을 요청합니다. 돌아오는 것은 합의안이며 견적도 청약도 아닙니다.",
     pnNote1K: "두 AI가 맞출 수 있는 것",
     pnNote1P: "공급사 제시 단가(Quote) 범위 안의 단가, MOQ와 테스트 라인, 납기와 분할 선적, 인코텀즈, 서류 세트, 샘플·결제 일정.",
     pnNote2K: "두 AI가 절대 맞추지 않는 것",
     pnNote2P: "독점, 60일 초과 여신, 3% 초과 할인, 배합·도면 공개, 계좌 정보 변경 — 언제나 대표 승인으로 보류합니다.",
     pnThreadH: "AI 사전 조율 로그",
     pnThreadLive: "AI ↔ AI · 사람 대화 없음",
-    pnFootNote: "이 화면은 시연입니다. 실제 건에서는 양쪽 대표가 등록한 조건으로 AI가 조율하고, 모든 줄이 TRACE 기록에 남으며, 사람 없이 가격·약속·서명이 확정되지 않습니다.",
-    pnFootCta: "이 합의안으로 문의 시작",
+    pnFootNote: "미리보기는 아무것도 저장하지 않습니다. 「이 합의안으로 문의 시작」을 눌러 회사명·이메일을 남겨야 문의·영업기회·가견적 초안이 원장에 상정되며, 초안은 대표 승인 전에는 발행·발송되지 않습니다.",
+    pnFootCta: "대신 문의 양식으로 보내기",
     pnFootCard: "분야별 담당자 명함 보기 ↗",
     pnGovLink: "세 단계를 AI 사전 조율 시뮬레이터에서 직접 돌려 보기 →",
     heroCta4: "AI끼리 조율하는 과정 보기",
@@ -1847,8 +1923,8 @@
     sf0L3v: "파일럿에서 검품과 통관이 한 번 통과하면 MOQ·납기·분할 선적·단가를 다시 협의해 본물량으로 갑니다.",
     sfC1when: "거래 전",
     sfC1H: "상대 확인 (KYB 실사)",
-    sfC1P: "등록된 법인인지, 정말 그 자리에서 물건을 만드는지 네 가지로 확인합니다. ① GLEIF 공개 원장의 법인 실존(LEI·법인명·등록국·상태) ② Overture Maps 건물 데이터로 본 실제 사업장·공장 위치와 건물 규모 ③ 웹사이트·도메인 등록·SNS — 활성 여부, 최신 게시물, 연락처 일치 ④ 사업자등록증·현지 법인등록증명 — 상호·주소·대표·업종 대조. 확인되지 않은 항목은 '미확인'으로 남기고, 확인된 것만 확인됐다고 적습니다.",
-    sfC1t1: "GLEIF", sfC1t2: "Overture 건물", sfC1t3: "도메인 · SNS", sfC1t4: "사업자등록증",
+    sfC1P: "등록된 법인인지, 정말 그 자리에서 물건을 만드는지 네 가지로 확인합니다. ① 공개 법인 등록 원장의 법인 실존(LEI·법인명·등록국·상태) ② 공개 건물·지도 데이터로 본 실제 사업장·공장 위치와 건물 규모 ③ 웹사이트·도메인 등록·SNS — 활성 여부, 최신 게시물, 연락처 일치 ④ 사업자등록증·현지 법인등록증명 — 상호·주소·대표·업종 대조. 확인되지 않은 항목은 '미확인'으로 남기고, 확인된 것만 확인됐다고 적습니다.",
+    sfC1t1: "법인 등록 원장", sfC1t2: "건물 데이터", sfC1t3: "도메인 · SNS", sfC1t4: "사업자등록증",
     sfC1more: "법인 실존·수입 수요 확인 도구 열기 →",
     sfC2when: "거래 중",
     sfC2H: "대금 보호 — 전액 선금 없음",
@@ -1871,7 +1947,7 @@
     sfLim4: "품질·수량·정시 선적을 보증·보험하지 않습니다.",
     sfLim5: "관세사·등록 대행사·수입자(Importer of Record)가 아닙니다.",
     sfHelpH: "대신 AIDODO가 하는 일",
-    sfHelpQ: "대신 당사자가 속지 않고 판단할 수 있도록 법인 등록(GLEIF), 공장 위치·건물 크기, 웹사이트/SNS, 관세·인증 요건, 제3자 검품 및 에스크로 연결 절차를 최대한 조사·제공합니다.",
+    sfHelpQ: "대신 당사자가 속지 않고 판단할 수 있도록 법인 등록(공개 원장), 공장 위치·건물 크기, 웹사이트/SNS, 관세·인증 요건, 제3자 검품 및 에스크로 연결 절차를 최대한 조사·제공합니다.",
     sfHelp1: "양측 KYB 자료: 법인 실존, 사업장, 도메인, 등록 서류.",
     sfHelp2: "목적국 관세·FTA·인증 요건을 견적 전에 확인.",
     sfHelp3: "단계별 정산 일정과 검품 조항이 들어간 표준 PI.",
@@ -2159,7 +2235,7 @@
 
 })();
 </script>
-<script src="assets/pre-negotiation.js?v=20261213b"></script>
+<script src="assets/pre-negotiation.js?v=20261217rail"></script>
 <script src="assets/workflow.js?v=20261217wf"></script>
 <script src="https://cloud.aidodo.kr/assets/account-widget.js?v=20261213role" defer></script>
 
@@ -2191,5 +2267,7 @@
 <!-- AI 고객센터 (cs.aidodo.kr) — B2B 담당 에이전트 -->
 <script src="https://cs.aidodo.kr/widget.js" data-site="b2b" defer></script>
 
+<script src="/assets/rail.js?v=20261217rail"></script>
+<script src="/assets/pickle.js?v=20261217b2b"></script>
 </body>
 </html>

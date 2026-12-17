@@ -18,8 +18,9 @@ from pathlib import Path
 
 from build_pages import CARD, MAIL, ROOT, SITE, esc, ecosystem, footer, header, pair
 from build_pages import COMMON
+import nav_shared as NAV
 
-CSS_VER = "20261217fee"
+CSS_VER = "20261217rail"
 JS_VER = "20261217lang"
 API_BASE = "https://api.aidodo.kr"
 SLUG = "status"
@@ -197,6 +198,7 @@ DOC_TYPE_OPTIONS = [
     ("PI", "Proforma invoice", "Proforma Invoice"),
     ("COMMERCIAL_INVOICE", "Commercial invoice", "상업송장 (Commercial Invoice)"),
     ("PACKING_LIST", "Packing list", "포장명세서 (Packing List)"),
+    ("BL", "Bill of lading", "선하증권 (B/L)"),
     ("OTHER", "Other document", "기타 문서"),
 ]
 
@@ -337,6 +339,7 @@ window.B2B_META = {meta};
 window.B2B_API = "{API_BASE}";
 </script>
 <script src="../assets/b2b.js?v={JS_VER}"></script>
+{NAV.JS}
 <script>
 /* ---------- 진행 조회 & 문서함 ---------- */
 (function () {{

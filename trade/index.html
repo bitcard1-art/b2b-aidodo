@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>수출 타깃 국가 수입 수요·관세 조회 · AIDODO Global Trade</title>
-<meta name="description" content="HS 코드별로 어느 나라가 그 품목을 얼마나 사들이는지(UN Comtrade 실제 통관 신고)와 그 나라의 관세율·FTA 특혜·수입 필수 인증(FDA·CPNP·PMDA·BPOM·NMPA 등)을 한 화면에서 조회합니다. 법인 실존 여부는 GLEIF 공개 원장으로 확인합니다.">
+<meta name="description" content="HS 코드별로 어느 나라가 그 품목을 얼마나 사들이는지(UN Comtrade 실제 통관 신고)와 그 나라의 관세율·FTA 특혜·수입 필수 인증(FDA·CPNP·PMDA·BPOM·NMPA 등)을 한 화면에서 조회합니다. 법인 실존 여부는 공개 법인 등록 원장(LEI)으로 확인합니다.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://b2b.aidodo.kr/trade/">
 <meta name="theme-color" content="#0F172A">
@@ -114,7 +114,7 @@ footer b{color:#fff}
   <div class="wrap">
     <h1>수출 타깃 국가의 <span style="color:#E7C58D">수입 수요</span>와 <span style="color:#E7C58D">관세·인증</span>을 같이 봅니다</h1>
     <p>HS 코드를 고르면 그 품목을 가장 많이 사들이는 나라(UN Comtrade 회원국 통관 신고 원본)와, 그 나라에 들어갈 때의 관세율·FTA 특혜·원산지증명 방식·필수 수입 인증을 함께 보여줍니다. 숫자는 원본 그대로이며, 확인되지 않은 값은 비워 둡니다.</p>
-    <div class="tags"><span>UN Comtrade · 무료 공개</span><span>관세청·TARIC·각국 규제기관 자료 정리</span><span>GLEIF 법인 검증</span></div>
+    <div class="tags"><span>UN Comtrade · 무료 공개</span><span>관세청·TARIC·각국 규제기관 자료 정리</span><span>공개 법인 원장 검증</span></div>
   </div>
 </section>
 
@@ -123,7 +123,7 @@ footer b{color:#fff}
     <h2>안전거래 4단계 중 1단계를 여기서 확인합니다</h2>
     <p>이 화면은 AIDODO 4단계 안전거래 원칙의 <b>1단계(거래 전 KYB 실사)</b> 도구입니다. 법인 실존을 먼저 확인하고, 아래 순세로 돈이 움직입니다.</p>
     <div class="steps">
-      <div><b>01 거래 전 · KYB</b>법인 실존(GLEIF) · 사업장·공장 규모 · 도메인/SNS · 사업자등록증 대조</div>
+      <div><b>01 거래 전 · KYB</b>법인 실존(공개 원장) · 사업장·공장 규모 · 도메인/SNS · 사업자등록증 대조</div>
       <div><b>02 거래 중 · 대금</b>전액 선금 금지 — 30/40/30 분할 · L/C · 에스크로</div>
       <div><b>03 선적 전 · 검품</b>SGS·Intertek·CCIC 실물 사진 · 성적서 확인 후 잔금</div>
       <div><b>04 전 과정 · TRACE</b>RFQ·스펙·CI/PL·검품 리포트 타임스탬프 기록</div>
@@ -162,7 +162,7 @@ footer b{color:#fff}
   </section>
 
   <section class="card">
-    <h2>2. 거래 상대 법인 실존 확인 (GLEIF) — 안전거래 4단계 중 1단계</h2>
+    <h2>2. 거래 상대 법인 실존 확인 (공개 법인 원장) — 안전거래 4단계 중 1단계</h2>
     <p class="sub">바이어·공급사가 실제 등록 법인인지 LEI(법인식별기호) 공개 원장으로 확인합니다. LEI 가 없다고 없는 회사라는 뜻은 아닙니다(등록은 법인 선택). 확인이 끝나면 2단계(분할 정산)·3단계(선적 전 검품)로 넘어가며, 이 순서는 <a href="/safety/" style="color:#1D4ED8;font-weight:800">안전거래 4단계</a>에 그대로 적어 두었습니다.</p>
     <div class="row">
       <label class="fld">법인명 (영문 권장)
@@ -181,7 +181,7 @@ footer b{color:#fff}
     <div class="res" id="entityOut"></div>
   </section>
 
-  <p class="fine">자료: UN Comtrade 공개 미리보기 API(수입 규모·상위 교역국) · 관세율·FTA·인증은 관세청 FTA포털, EU TARIC, 일본 세관, 중국 GACC, 각국 규제기관(FDA·CPSC·HSA·BPOM·BPJPH·MOHAP) 공개 자료를 정리한 안내입니다. GLEIF 공개 API(법인 실존). 개별 HS 10자리 세번·성분·효능 표시·원산지에 따라 세율과 요건이 달라지므로, 신고·통관 전에 관세사와 수입국 규제기관의 최종 확인을 받으세요.</p>
+  <p class="fine">자료: UN Comtrade 공개 미리보기 API(수입 규모·상위 교역국) · 관세율·FTA·인증은 관세청 FTA포털, EU TARIC, 일본 세관, 중국 GACC, 각국 규제기관(FDA·CPSC·HSA·BPOM·BPJPH·MOHAP) 공개 자료를 정리한 안내입니다. 공개 법인 등록 API(법인 실존). 개별 HS 10자리 세번·성분·효능 표시·원산지에 따라 세율과 요건이 달라지므로, 신고·통관 전에 관세사와 수입국 규제기관의 최종 확인을 받으세요.</p>
   <p class="fine">위 법인 확인은 <a href="/safety/">AIDODO 안전거래 4단계</a>의 1단계입니다. 거래 전 실사에서 확인되지 않은 항목은 '미확인·주의'로 남기며, 법인 실존만으로 거래가 보증되지는 않습니다. 대금은 단계별로, 잔금은 선적 전 제3자 검품 이후에 — 2·3단계는 <a href="/safety/#payment">지급 일정</a>과 <a href="/safety/#steps">검품 절차</a>에 적어 두었습니다.</p>
 </main>
 
@@ -431,7 +431,7 @@ footer b{color:#fff}
     fetch(url).then(function(r){ return r.json().then(function(b){ return { status: r.status, body: b }; }); }).then(function(x){
       var b = x.body || {};
       if (b.status === "unavailable") {
-        box.appendChild(el("p", "msg err", "GLEIF 응답을 받지 못했습니다(잠시 후 재시도)."));
+        box.appendChild(el("p", "msg err", "법인 등록 원장 응답을 받지 못했습니다(잠시 후 재시도)."));
       } else if (b.status === "not_found") {
         // 조회 결과가 없으면 '주의 · 미확인'으로 표시한다(안전거래 4단계 1단계).
         var wb = el("div", "warnbox");
@@ -466,7 +466,7 @@ footer b{color:#fff}
           d.appendChild(el("p", "fine", "LEI " + (m.lei || "-") + " · 관할 " + (m.jurisdiction || "-") + " · 등록일 " + (typeof m.registered_at === "string" ? m.registered_at.slice(0, 10) : "-") + (m.registration_authority ? " · 등록기관 " + m.registration_authority : "") + (m.managing_lou ? " · LOU " + m.managing_lou : "")));
           if (m.headquarters_address) d.appendChild(el("p", "fine", "본사: " + [m.headquarters_address.address_lines, m.headquarters_address.city, m.headquarters_address.country].filter(Boolean).join(", ")));
           if (m.source_url) {
-            var link = el("a", "fine", "GLEIF 원장에서 보기 ↗");
+            var link = el("a", "fine", "공개 법인 원장에서 보기 ↗");
             link.href = m.source_url; link.target = "_blank"; link.rel = "noopener"; link.style.color = "#8E6836"; link.style.fontWeight = "800";
             d.appendChild(link);
           }

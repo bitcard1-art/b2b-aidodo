@@ -13,9 +13,10 @@ import re
 from pathlib import Path
 
 from build_pages import COMMON, CARD, MAIL, ROOT, SITE, esc, footer, header, pair, ecosystem
+import nav_shared as NAV
 from guide_content import GUIDE
 
-CSS_VER = "20261217fee"
+CSS_VER = "20261217rail"
 JS_VER = "20261217lang"
 
 
@@ -379,6 +380,7 @@ window.B2B_KO = {ko_json};
 window.B2B_META = {meta};
 </script>
 <script src="../assets/b2b.js?v={JS_VER}"></script>
+{NAV.JS}
 </body>
 </html>
 """
