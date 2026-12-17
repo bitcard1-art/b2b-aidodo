@@ -41,10 +41,10 @@ STAFF = {
     "yunharin": dict(name="윤하린", en="Harin Yoon", id="cmxogucfr00lids6zvlkhyqww", photo="yunharin.jpg",
                      role=("Global Buyer Matching &amp; English Offers", "해외 바이어 매칭·영문 오퍼 총괄"),
                      sub=("AIDODO Global Sourcing &amp; Trade · 25 yrs", "AIDODO 글로벌 소싱·무역 본부 · 25년 차")),
-    "kimseohyun": dict(name="김서현", en="Seohyun Kim", id="cmxqrqzu700t4jgl1hxg6jsfx", photo="kimseohyun.jpg",
+    "kimseohyun": dict(name="Trần Minh Thư", en="Trần Minh Thư", ko="Trần Minh Thư<span>쩐 민 트</span>", id="cmxqrqzu700t4jgl1hxg6jsfx", photo="kimseohyun.jpg",
                        role=("Vietnam Cosmetics DAV Notification &amp; Certification", "베트남 화장품 DAV 공시·인증 본부장"),
                        sub=("AIDODO Global Regulatory &amp; Certification Desk", "AIDODO 글로벌 규제·인증 데스크")),
-    "leenagyeong": dict(name="이나경", en="Nakyung Lee", id="cmxqs29wo00ucjgl1oix1bgir", photo="leenagyeong.jpg",
+    "leenagyeong": dict(name="Putri Wulandari", en="Putri Wulandari", ko="Putri Wulandari<span>푸트리 울란다리</span>", id="cmxqs29wo00ucjgl1oix1bgir", photo="leenagyeong.jpg",
                         role=("Indonesia Cosmetics BPOM Notification &amp; Certification", "인도네시아 화장품 BPOM 통지·인증 본부장"),
                         sub=("AIDODO Global Regulatory &amp; Certification Desk", "AIDODO 글로벌 규제·인증 데스크")),
     "choedohyeon": dict(name="최도현", en="Dohyun Choi", id="cmxqs5wta000o9w8xu1c707iz", photo="choedohyeon.jpg",
@@ -818,10 +818,10 @@ def staff_extras(v, KO):
         s = STAFF[k]
         r_en, r_ko = s["role"]
         items.append(f"""
-            <a class="staff-mini" href="{PANC + s['id']}" target="_blank" rel="noopener" aria-label="{s['name']} {s['en']} — PANC card">
-              <img class="staff-mini-photo" src="../assets/staff/{s['photo']}" width="40" height="52" loading="eager" decoding="async" alt="{s['name']} {s['en']}">
+            <a class="staff-mini" href="{PANC + s['id']}" target="_blank" rel="noopener" aria-label="{s['name']}{' ' + s['en'] if s['en'] != s['name'] else ''} — PANC card">
+              <img class="staff-mini-photo" src="../assets/staff/{s['photo']}" width="40" height="52" loading="eager" decoding="async" alt="{s['name']}{' ' + s['en'] if s['en'] != s['name'] else ''}">
               <span class="staff-mini-body">
-                <b data-i18n="smn_{k}">{pair(KO, "smn_" + k, (s['en'], f'{s["name"]}<span>{s["en"]}</span>'))}</b>
+                <b data-i18n="smn_{k}">{pair(KO, "smn_" + k, (s['en'], s.get('ko') or f'{s["name"]}<span>{s["en"]}</span>'))}</b>
                 <small data-i18n="sm_{k}">{pair(KO, "sm_" + k, (r_en, r_ko))}</small>
               </span>
               <span class="staff-mini-go" aria-hidden="true">↗</span>
