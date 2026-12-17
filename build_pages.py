@@ -705,7 +705,7 @@ def staff_extras(v, KO):
         r_en, r_ko = s["role"]
         items.append(f"""
             <a class="staff-mini" href="{PANC + s['id']}" target="_blank" rel="noopener" aria-label="{s['name']} {s['en']} — PANC card">
-              <img class="staff-mini-photo" src="../assets/staff/{s['photo']}" width="40" height="52" loading="lazy" decoding="async" alt="{s['name']} {s['en']}">
+              <img class="staff-mini-photo" src="../assets/staff/{s['photo']}" width="40" height="52" loading="eager" decoding="async" alt="{s['name']} {s['en']}">
               <span class="staff-mini-body">
                 <b>{s['name']}<span>{s['en']}</span></b>
                 <small data-i18n="sm_{k}">{pair(KO, "sm_" + k, (r_en, r_ko))}</small>
