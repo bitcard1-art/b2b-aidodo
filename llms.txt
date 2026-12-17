@@ -60,6 +60,7 @@
 7. 수출 인증·시험·규제(경로 판별, 시험소·등록기관 복수 견적 비교) — https://b2b.aidodo.kr/compliance/
 
 이용안내(절차·준비물·FAQ): https://b2b.aidodo.kr/guide/
+진행 조회 & 문서함(접수번호+접수 이메일로 상태 조회·NCNDA/사양서/CoA/견적서/PI 업로드·내려받기, 5MB): https://b2b.aidodo.kr/status/
 수입 수요·관세·법인 실존 조회: https://b2b.aidodo.kr/trade/
 안전거래 4단계 원칙(법적 책임 한계·소액 파일럿 안내): https://b2b.aidodo.kr/safety/
 
@@ -99,9 +100,11 @@ B2B 거래는 "무엇을 보고 믿고 돈을 보내는가"의 문제입니다. 
   - `aidodo_get_requirements` — 업종별 접수 항목, 서류 세트(발급 주체·증명 내용·데스크 점검 항목), 체크리스트, 수입국 메모, 진행 순서, `market` 으로 수입국 필터
   - `aidodo_submit_request` — `platform: "b2b"` + 업종·목적국·수량·필요 시점으로 접수. 접수번호 반환
   - `aidodo_list_services` — 7대 업종 상태(파일럿 진행/문의 접수), 가격·보수 구조
-  - `aidodo_check_status` — 확인 채널과 SLA 안내(원장 비노출)
+  - `aidodo_check_status` — 접수번호로 실제 진행 상태 조회(접수 본문·내부 메모 비노출) + 오고 간 문서 수·요약
+  - `b2b_upload_document` — 접수번호(request_id) + 접수에 쓴 email 로 그 건의 문서함에 NCNDA·사양서·CoA·견적서·PI 업로드(위임 토큰 없이 게스트 가능, 5MB, PDF/HWPX/DOCX/XLSX/CSV/PNG/JPG/TXT/MD)
+  - `b2b_list_documents` — 그 건에서 오고 간 문서 목록(유형·발신자·파일명·크기·시각·다운로드 URL)
 - 접수 원칙: 1차 확인 KST 30분 · 공급사 단가·서류 검증 · NCNDA(소개 후 24개월) 후 소개와 가견적 PI(유효 14일). 접수는 문의이며 가격·계약은 사람의 회신으로 확정됩니다. 데스크는 제조사·수입자(Importer of Record)·등록 대행사가 아니고 인증서를 발급하지 않습니다.
-- English: The AIDODO Global Trade desk exposes an MCP server at https://b2b-aidodo-api.onrender.com/mcp. AI assistants can read the per-vertical document set and checklist, submit an RFQ on a person's behalf (`platform: "b2b"`, `vertical` one of cosmetics / semiconductor / ingredients / healthcare / logistics / manufacturing / compliance) and receive a case id. First reply within 30 minutes in KST business hours; NCNDA before any introduction; provisional PI valid 14 days. Submission is an inquiry — price and contract are confirmed by a human reply.
+- English: The AIDODO Global Trade desk exposes an MCP server at https://b2b-aidodo-api.onrender.com/mcp (also https://api.aidodo.kr/mcp). The case document box is at https://b2b.aidodo.kr/status/ — a request id plus the inquiry email opens one case and lets the buyer and the desk exchange NCNDA, specification, CoA, quotation and proforma invoice (5MB per file); AI assistants use `b2b_upload_document` and `b2b_list_documents` with the same pair. AI assistants can read the per-vertical document set and checklist, submit an RFQ on a person's behalf (`platform: "b2b"`, `vertical` one of cosmetics / semiconductor / ingredients / healthcare / logistics / manufacturing / compliance) and receive a case id. First reply within 30 minutes in KST business hours; NCNDA before any introduction; provisional PI valid 14 days. Submission is an inquiry — price and contract are confirmed by a human reply.
 
 ## AI 사전 조율 — AI-to-AI Pre-Negotiation (PANC × 피클) · 2026-12-12
 

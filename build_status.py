@@ -130,6 +130,8 @@ def head():
   .doc-file{{font-size:12px;color:var(--muted);overflow-wrap:anywhere;}}
   .doc-rules{{margin:14px 0 0;padding:14px 16px;border-radius:12px;background:var(--soft-2,#F4F7FB);font-size:12px;line-height:1.75;color:var(--muted);}}
   .doc-rules b{{color:var(--navy);}}
+  .doc-col-time{{white-space:nowrap;}}
+  .doc-sender{{white-space:nowrap;}}
   .doc-dl{{font-size:12.8px;font-weight:700;color:var(--navy);text-decoration:none;border-bottom:1px solid rgba(15,23,42,.24);}}
   .doc-dl:hover{{border-bottom-color:var(--navy);}}
   .doc-type{{display:inline-block;padding:2px 8px;border-radius:6px;background:#EEF2F7;color:#3A4A63;font-size:11.5px;font-weight:700;}}
