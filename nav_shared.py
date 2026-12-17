@@ -146,6 +146,6 @@ def shell(active="", brand_i18n=True):
 
 
 # 모든 페이지가 같은 버전의 스크립트를 쓴다.
-JS = ('<script src="/assets/rail.js?v=20261217rail3"></script>\n'
+JS = ('<script src="/assets/rail.js?v=20261217drawer"></script>\n'
       '<script src="/assets/pickle.js?v=20261217b2b"></script>\n'
       '<script src="https://cloud.aidodo.kr/assets/account-widget.js?v=20261213role" defer></script>')

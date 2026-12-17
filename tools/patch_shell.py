@@ -20,7 +20,7 @@ PAGES = [
     ("404.html", ""),
 ]
 
-RAIL_JS = '<script src="/assets/rail.js?v=20261217rail"></script>\n'
+RAIL_JS = '<script src="/assets/rail.js?v=20261217drawer"></script>\n'
 PICKLE_JS = '<script src="/assets/pickle.js?v=20261217b2b"></script>\n'
 WIDGET = '<script src="https://cloud.aidodo.kr/assets/account-widget.js?v=20261213role" defer></script>\n'
 
@@ -54,9 +54,8 @@ def _cut(src: str, start: int, tag: str) -> int:
     if tag == "header":
         j = src.find("</header>", start)
         return j + len("</header>") if j >= 0 else len(src)
-    if tag == "veil":
-        j = src.find(">", start)
-        return j + 1 if j >= 0 else len(src)
+    # veil 은 <div class="rail-veil" ...></div> 한 줄이라 _end_of_div 로 통째로 자른다.
+    # (예전엔 첫 '>' 까지만 잘라 '</div>' 고아 태그를 본문에 남겼다 — 2026-12-17 정정)
     return _end_of_div(src, start)
 
 
@@ -90,14 +89,39 @@ def _strip_shell(src: str):
     return src, pos
 
 
+# 예전 패처가 <aside> 안쪽만 잘라 남긴 고아 닫는 태그(</aside></div> 반복).
+# 2026-12-17 — index·safety·404 의 <body> 와 <main> 사이에 남아 있던 잔여 마크업을 걷어낸다.
+# 정규식으로 중간을 잘라내면 태그가 반 토막 나므로, 그 구간이 "공백 + 닫는 태그" 뿐일 때만 통째로 비운다.
+RESIDUE_OK = re.compile(r'(?:\s|</aside>|</div>)*\Z')
+
+
+def _clean_body_residue(src: str):
+    """<body …> 와 첫 <main> 사이가 고아 닫는 태그뿐이면 그 구간을 비우고 (본문, 넣을 자리)를 준다.
+
+    셸(레일·헤더·피클 시트)은 <body> 바로 뒤에 넣으므로, 그 구간에 실제 내용이 있으면
+    (= RESIDUE_OK 가 아니면) 손대지 않고 None 을 돌려준다.
+    """
+    mb = re.search(r'<body[^>]*>', src)
+    mi = src.find("<main")
+    if not mb or mi <= mb.end():
+        return src, None
+    residue = src[mb.end():mi]
+    if not RESIDUE_OK.match(residue):
+        return src, None
+    return src[:mb.end()] + "\n" + src[mi:], mb.end() + 1
+
+
 def patch(path: Path, active: str) -> str:
     src = path.read_text(encoding="utf-8")
     shell = NAV.rail_html(active) + NAV.header_html() + NAV.PICKLE_SHEET
 
     src, pos = _strip_shell(src)
+    src, clean_pos = _clean_body_residue(src)
+    if clean_pos is not None:
+        pos = clean_pos
 
     if pos is not None:
-        # 이미 셸이 있던 자리에 새로 넣는다
+        # 이미 셸이 있던 자리(또는 <body> 바로 뒤)에 새로 넣는다
         src = src[:pos] + shell + src[pos:]
     else:
         # 헤더 자리(첫 <header class="site-header"> … </header>)에 셸을 넣는다.
@@ -119,8 +143,16 @@ def patch(path: Path, active: str) -> str:
     if "/assets/rail.js" not in src:
         src = src.replace("</body>", add + "</body>", 1)
 
+    # 셸을 넣은 자리에 남는 빈 줄만 정리한다 — 여러 번 돌려도 파일이 자라지 않게.
+    # (다음 줄의 들여쓰기를 먹지 않도록 빈 줄만 매칭한다. 인라인 <style> 들여쓰기 보존)
+    cut = src.find("<main")
+    if cut > 0:
+        src = re.sub(r'\n(?:[ \t]*\n){2,}', '\n\n', src[:cut]) + src[cut:]
+
     path.write_text(src, encoding="utf-8")
-    return f"{path}: patched ({len(src)} bytes)"
+    opened, closed = src.count("<div"), src.count("</div>")
+    warn = "" if opened == closed else f"  ⚠ div {opened}/{closed} 짝 안 맞음"
+    return f"{path}: patched ({len(src)} bytes){warn}"
 
 
 if __name__ == "__main__":

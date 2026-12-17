@@ -20,7 +20,7 @@ from build_pages import CARD, MAIL, ROOT, SITE, esc, ecosystem, footer, header, 
 from build_pages import COMMON
 import nav_shared as NAV
 
-CSS_VER = "20261217rail3"
+CSS_VER = "20261217drawer"
 JS_VER = "20261217lang"
 API_BASE = "https://api.aidodo.kr"
 SLUG = "status"
