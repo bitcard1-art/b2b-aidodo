@@ -43,35 +43,50 @@ def _end_of_div(src: str, start: int) -> int:
     return len(src)
 
 
-BLOCK_STARTS = (
-    '<aside class="b2b-rail"',
-    '<div class="rail-veil"',
-    '<div class="pk-modal" id="pickleModal"',
-    '<header class="site-header">',
-)
+def _cut(src: str, start: int, tag: str) -> int:
+    """start 가 가리키는 블록의 닫는 </tag> 뒤 위치."""
+    if tag == "aside":
+        j = src.find("</aside>", start)
+        return j + len("</aside>") if j >= 0 else len(src)
+    if tag == "nav":
+        j = src.find("</nav>", start)
+        return j + len("</nav>") if j >= 0 else len(src)
+    if tag == "header":
+        j = src.find("</header>", start)
+        return j + len("</header>") if j >= 0 else len(src)
+    if tag == "veil":
+        j = src.find(">", start)
+        return j + 1 if j >= 0 else len(src)
+    return _end_of_div(src, start)
 
 
 def _strip_shell(src: str):
-    """레일·헤더·피클 시트가 몇 벌 있든 전부 지우고 (남은 본문, 넣을 자리)를 돌려준다."""
+    """레일·헤더·피클 시트가 몇 벌 있든 전부 지우고 (남은 본문, 넣을 자리)를 돌려준다.
+
+    2026-12-17 정정: <aside> 안쪽 <div> 를 세던 예전 방식이 레일 뒤쪽을 남겨
+    페이지 본문에 메뉴 덩어리가 겹쳐 보였다. 이제 태그별로 정확히 자른다.
+    """
     pos = None
-    changed = True
-    while changed:
-        changed = False
-        hits = [(src.find(b), b) for b in BLOCK_STARTS]
+    targets = (
+        ('<aside class="b2b-rail"', "aside"),
+        ('<nav class="rail-nav">', "nav"),
+        ('<div class="rail-veil"', "veil"),
+        ('<div class="pk-modal" id="pickleModal"', "div"),
+        ('<header class="site-header">', "header"),
+    )
+    guard = 0
+    while guard < 40:
+        guard += 1
+        hits = [(src.find(b), b) for b, _ in targets]
         hits = [(i, b) for i, b in hits if i >= 0]
         if not hits:
             break
         i, b = min(hits)
-        if b == '<div class="rail-veil"':
-            end = src.find(">", i) + 1
-        elif b == '<header class="site-header">':
-            end = src.find("</header>", i) + len("</header>")
-        else:
-            end = _end_of_div(src, i)
+        tag = dict((x, y) for x, y in targets)[b]
+        end = _cut(src, i, tag)
         if pos is None:
             pos = i
         src = src[:i] + src[end:]
-        changed = True
     return src, pos
 
 
