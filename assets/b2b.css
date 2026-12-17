@@ -923,3 +923,47 @@
   .consent--safe{background:#EFF6F3;border-color:#CFE3DB;}
   .consent--safe input[type="checkbox"]{accent-color:#0F766E;}
   .consent--safe label{color:#1F4A40;}
+
+  /* ============================================================
+     Working-lead staff cards (2026-12-17) — vertical leads + specialist desk
+     ============================================================ */
+  .staff-extras{margin-top:12px;}
+  .staff-extras-h{font-size:11px;font-weight:760;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-2);margin:0 0 8px;}
+  .staff-mini-grid{display:grid;grid-template-columns:1fr;gap:8px;}
+  .staff-mini{display:flex;align-items:center;gap:11px;padding:8px 12px 8px 8px;background:#fff;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:inherit;transition:border-color .18s ease, box-shadow .18s ease;}
+  .staff-mini:hover,.staff-mini:focus-visible{border-color:#C6D1E0;box-shadow:var(--shadow-sm);outline:none;}
+  .staff-mini-photo{flex:0 0 auto;width:40px;height:52px;border-radius:7px;object-fit:cover;background:var(--soft-2);}
+  .staff-mini-body{display:flex;flex-direction:column;min-width:0;flex:1;}
+  .staff-mini-body b{font-size:13.5px;font-weight:780;color:var(--navy);line-height:1.25;}
+  .staff-mini-body b span{margin-left:5px;font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-2);}
+  .staff-mini-body small{margin-top:2px;font-size:11.2px;line-height:1.4;color:var(--slate);}
+  .staff-mini-go{flex:0 0 auto;color:var(--gold);font-size:13px;}
+
+  .staff-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;}
+  .staff-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;text-decoration:none;color:inherit;box-shadow:var(--shadow-sm);transition:border-color .18s ease, box-shadow .18s ease, transform .18s ease;}
+  .staff-card:hover,.staff-card:focus-visible{border-color:#C6D1E0;box-shadow:0 22px 44px -30px rgba(15,23,42,.45);transform:translateY(-1px);outline:none;}
+  .staff-card-photo{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--soft-2);}
+  .staff-card-body{display:flex;flex-direction:column;gap:4px;padding:14px 16px 15px;flex:1;}
+  .staff-card-kicker{font-size:10.5px;font-weight:760;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);}
+  .staff-card-name{font-size:17px;font-weight:800;letter-spacing:-.02em;color:var(--navy);line-height:1.2;}
+  .staff-card-name span{margin-left:6px;font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted-2);}
+  .staff-card-role{margin-top:2px;font-size:12.3px;line-height:1.45;color:var(--slate);}
+  .staff-card-go{margin-top:auto;padding-top:9px;font-size:11.5px;font-weight:740;letter-spacing:.05em;color:var(--slate);}
+  .staff-card:hover .staff-card-go{color:var(--navy);}
+  .staff-reg{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;}
+  .staff-reg .staff-mini{flex:1 1 230px;}
+  .staff-exec{display:flex;align-items:center;gap:13px;margin-top:18px;padding:11px 14px;background:#fff;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:inherit;max-width:620px;transition:border-color .18s ease, box-shadow .18s ease;}
+  .staff-exec:hover{border-color:#C6D1E0;box-shadow:var(--shadow-sm);}
+  .staff-exec img{flex:0 0 auto;width:46px;height:60px;border-radius:8px;object-fit:cover;background:var(--soft-2);}
+  .staff-exec div{display:flex;flex-direction:column;min-width:0;flex:1;}
+  .staff-exec b{font-size:14.5px;font-weight:800;color:var(--navy);}
+  .staff-exec small{font-size:11.6px;line-height:1.45;color:var(--slate);}
+  .staff-exec span{flex:0 0 auto;font-size:12px;font-weight:750;color:var(--gold);}
+  @media (max-width:620px){
+    .staff-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;}
+    .staff-card-body{padding:11px 12px 12px;}
+    .staff-card-name{font-size:15px;}
+    .staff-card-name span{display:block;margin-left:0;}
+    .staff-card-role{font-size:11.3px;}
+    .staff-card-kicker{font-size:9.6px;}
+  }

@@ -389,7 +389,7 @@ def build_guide():
     parts = [head(KO_G), header(KO_G, guide_page=True), hero(KO_G), model(KO_G), flow(), checklist(), faq(), start()]
     html = "".join(parts)
     # footer() registers its own keys, so it is called after the body is rendered.
-    html += footer(KO_G, guide_page=True, eco=ecosystem(KO_G, "b2b")) + js_block()
+    html += footer(KO_G, guide_page=True, card="../#desk-contacts", eco=ecosystem(KO_G, "b2b")) + js_block()
     d = ROOT / GUIDE["slug"]
     d.mkdir(exist_ok=True)
     (d / "index.html").write_text(html, encoding="utf-8")

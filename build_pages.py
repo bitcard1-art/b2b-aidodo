@@ -18,34 +18,75 @@ from vertical_content import VERTICALS, DOC_COLS
 ROOT = Path(__file__).resolve().parent
 SITE = "https://b2b.aidodo.kr"
 MAIL = "godori@aidodo.kr"
-# 2026-12-15: 운영 창구(모든 업종 전용관·허브·가이드) = 유진서 본부장(B2B 글로벌 소싱·무역 본부) 판크 명함.
-CARD = "https://panc.krsys.net/c/cmxof3c51009uds6z7w5ejdz4"
-# 업종 전용관별 '분야 전문 소싱 파트너' 명함 — 총괄 창구가 아니라 푸터 한 줄 링크로만 남긴다.
-SPECIAL_CARDS = {
-    "cosmetics": "https://panc.krsys.net/c/cmxgltk5t01c15t7gf46t05lr",
-    "semiconductor": "https://panc.krsys.net/c/cmxikjyhl001q7bppvawvxohd",
-    "ingredients": "https://panc.krsys.net/c/cmxikqxxl002m7bpph264jhzh",
+PANC = "https://panc.krsys.net/c/"
+
+# 2026-12-17: 문의 창구를 본부장 1인에서 업종별 실무 담당자 판크 명함으로 전면 교체.
+# 9대 본부 42명 실무 담당자 + 규제·인증 데스크 4인 중 이 데스크(7개 업종 전용관)에 해당하는 카드.
+STAFF = {
+    "yujinseo": dict(name="유진서", en="Jinseo Yoo", id="cmxof3c51009uds6z7w5ejdz4", photo="yujinseo.jpg",
+                     role=("Head of B2B Global Sourcing &amp; Trade", "B2B 글로벌 소싱·무역 본부장"),
+                     sub=("AIDODO · 27 yrs · general &amp; executive inquiries", "AIDODO · 27년 차 · 총괄·대표 문의")),
+    "jominseo": dict(name="조민서", en="Minseo Jo", id="cmxogffcv00hhds6z89eg4gtr", photo="jominseo.jpg",
+                     role=("K-Beauty &amp; Healthcare Sourcing Lead", "K-뷰티·헬스케어 소싱 팀장"),
+                     sub=("AIDODO Global Sourcing &amp; Trade · 22 yrs", "AIDODO 글로벌 소싱·무역 본부 · 22년 차")),
+    "hanjiho": dict(name="한지호", en="Jiho Han", id="cmxogizzz00ibds6zgaogg6ue", photo="hanjiho.jpg",
+                    role=("Semiconductor &amp; Precision Machining Sourcing Lead", "반도체·정밀가공 소싱 팀장"),
+                    sub=("AIDODO Global Sourcing &amp; Trade · 26 yrs", "AIDODO 글로벌 소싱·무역 본부 · 26년 차")),
+    "seoyujin": dict(name="서유진", en="Yujin Seo", id="cmxogmmue00j0ds6z5qgwprh0", photo="seoyujin.jpg",
+                     role=("Functional Ingredients &amp; Materials Sourcing Lead", "기능성 원료·소재 소싱 팀장"),
+                     sub=("AIDODO Global Sourcing &amp; Trade · 24 yrs", "AIDODO 글로벌 소싱·무역 본부 · 24년 차")),
+    "gangtaemin": dict(name="강태민", en="Taemin Kang", id="cmxogrkdl00kuds6zkow6iywu", photo="gangtaemin.jpg",
+                       role=("Global Logistics, Forwarding &amp; Customs Lead", "글로벌 물류·포워딩·통관 팀장"),
+                       sub=("AIDODO Global Sourcing &amp; Trade · 23 yrs", "AIDODO 글로벌 소싱·무역 본부 · 23년 차")),
+    "yunharin": dict(name="윤하린", en="Harin Yoon", id="cmxogucfr00lids6zvlkhyqww", photo="yunharin.jpg",
+                     role=("Global Buyer Matching &amp; English Offers", "해외 바이어 매칭·영문 오퍼 총괄"),
+                     sub=("AIDODO Global Sourcing &amp; Trade · 25 yrs", "AIDODO 글로벌 소싱·무역 본부 · 25년 차")),
+    "kimseohyun": dict(name="김서현", en="Seohyun Kim", id="cmxqrqzu700t4jgl1hxg6jsfx", photo="kimseohyun.jpg",
+                       role=("Vietnam Cosmetics DAV Notification &amp; Certification", "베트남 화장품 DAV 공시·인증 본부장"),
+                       sub=("AIDODO Global Regulatory &amp; Certification Desk", "AIDODO 글로벌 규제·인증 데스크")),
+    "leenagyeong": dict(name="이나경", en="Nakyung Lee", id="cmxqs29wo00ucjgl1oix1bgir", photo="leenagyeong.jpg",
+                        role=("Indonesia Cosmetics BPOM Notification &amp; Certification", "인도네시아 화장품 BPOM 통지·인증 본부장"),
+                        sub=("AIDODO Global Regulatory &amp; Certification Desk", "AIDODO 글로벌 규제·인증 데스크")),
+    "choedohyeon": dict(name="최도현", en="Dohyun Choi", id="cmxqs5wta000o9w8xu1c707iz", photo="choedohyeon.jpg",
+                        role=("Regulatory Document Review", "규제 문서 검토 담당"),
+                        sub=("AIDODO Global Regulatory &amp; Certification Desk", "AIDODO 글로벌 규제·인증 데스크")),
+    "jangminseok": dict(name="장민석", en="Minseok Jang", id="cmxqs9rgs001a9w8xwszmdnrk", photo="jangminseok.jpg",
+                        role=("Customs &amp; FTA", "관세·FTA 담당"),
+                        sub=("AIDODO Global Regulatory &amp; Certification Desk", "AIDODO 글로벌 규제·인증 데스크")),
 }
-CARDS = {}
+
+# 업종 전용관별 대표 실무 담당자 1인
+VERTICAL_LEAD = {
+    "cosmetics": "jominseo",
+    "semiconductor": "hanjiho",
+    "ingredients": "seoyujin",
+    "healthcare": "jominseo",
+    "logistics": "gangtaemin",
+    "manufacturing": "hanjiho",
+    "compliance": "choedohyeon",
+}
+# 전용관 카드 아래 함께 붙이는 전문 담당자(규제·인증 데스크 등)
+VERTICAL_EXPERTS = {
+    "cosmetics": ["kimseohyun", "leenagyeong"],
+    "logistics": ["jangminseok"],
+    "compliance": ["kimseohyun", "leenagyeong", "jangminseok"],
+}
+
+CARD = PANC + STAFF["yujinseo"]["id"]  # 허브 안내용 총괄 카드
+
+
+def staff_of(v):
+    return STAFF[VERTICAL_LEAD[v["slug"]]]
 
 
 def card_of(v):
-    """업종 전용관이 문의 창구로 쓰는 판크 명함 URL — 모든 업종이 총괄 창구(유진서 본부장)로 간다."""
-    return CARD
+    """업종 전용관이 문의 창구로 쓰는 판크 명함 URL = 그 업종 실무 담당자."""
+    return PANC + staff_of(v)["id"]
 
 
 def special_card_of(v):
-    """그 업종의 '분야 전문 소싱 파트너' 명함 (없으면 총괄 창구)."""
-    return SPECIAL_CARDS.get(v["slug"], CARD)
-
-
-# 판크 명함 카드에 적는 업종별 직함 (명함 페이지의 제목과 같은 문구)
-CARD_ROLE = {
-    "cosmetics": ("K-Beauty & Healthcare B2B Sourcing Partner", "K-뷰티·헬스케어 B2B 소싱 파트너"),
-    "healthcare": ("K-Beauty & Healthcare B2B Sourcing Partner", "K-뷰티·헬스케어 B2B 소싱 파트너"),
-    "semiconductor": ("Semiconductor Parts & Materials B2B Sourcing Partner", "반도체 부품·소재 B2B 소싱 파트너"),
-    "ingredients": ("Functional Ingredients B2B Sourcing Partner", "기능성 원료·소재 B2B 소싱 파트너"),
-}
+    """푸터 하단 링크 — 업종 담당자 명함과 같은 카드."""
+    return card_of(v)
 
 
 def esc(s: str) -> str:
@@ -74,9 +115,10 @@ COMMON = {
     "navCta": ("Send an inquiry", "문의하기"),
     "navAccount": ("Account", "내 계정"),
     "crumbHome": ("B2B sourcing desk", "B2B 소싱 데스크"),
-    "trustOp": ("Operated by <b>Jinseo Yoo</b> — Head of B2B Global Sourcing &amp; Trade (27 yrs), AIDODO",
-                "<b>유진서</b> 본부장 운영 — AIDODO B2B 글로벌 소싱·무역 본부 (27년 차)"),
-    "trustArch": ("27 years in B2B sourcing and cross-border trade", "B2B 글로벌 소싱·무역 27년 차"),
+    "trustOp": ("Operated by <b>Jinseo Yoo</b>, Head of B2B Global Sourcing &amp; Trade — each vertical has a named working lead",
+                "<b>유진서</b> 본부장 총괄 — 7개 전용관마다 실무 담당자가 직접 응대 · AIDODO B2B 글로벌 소싱·무역 본부"),
+    "trustArch": ("27 years in B2B sourcing and cross-border trade · vertical leads 22–26 yrs",
+                  "B2B 글로벌 소싱·무역 27년 차 · 업종 담당 22~26년 차"),
     "trustPat": ("Korean patent applications 10-2026-0142305 · 10-2026-0142332",
                  "국내 특허출원 10-2026-0142305 · 10-2026-0142332"),
     "trustKrsys": ("krsys.net ↗", "krsys.net ↗"),
@@ -86,8 +128,8 @@ COMMON = {
     # PANC business-card preview (photo + name + industry title + live CTA)
     "pcSub": ("Head of B2B Sourcing &amp; Trade, AIDODO", "AIDODO B2B 글로벌 소싱·무역 본부장 (27년 차)"),
     "pcCta": ("Live inquiry, 24 hours a day", "24시간 실시간 문의"),
-    # hero third button — straight to that vertical's PANC card (24/7)
-    "heroCta3": ("PANC AI 24/7 inquiry ↗", "판크 AI 24시간 문의 ↗"),
+    # hero third button — straight to that vertical's working lead PANC card (24/7)
+    "heroCta3": ("Working lead's PANC · 24/7 inquiry ↗", "담당자 PANC 24시간 문의 ↗"),
     # form
     "lblRole": ("I am writing as <span class=\"req\">*</span>", "문의 주체 <span class=\"req\">*</span>"),
     "roleBuyer": ("Global buyer / importer", "해외 바이어 / 수입사"),
@@ -121,7 +163,7 @@ COMMON = {
              "항목을 함께 적어 보냅니다."),
     "resCopy": ("Copy summary", "문의문 복사"),
     "resMail": ("Open in email", "메일로 보내기"),
-    "resCard": ("Ask on the sourcing card ↗", "소싱 명함으로 문의 ↗"),
+    "resCard": ("Ask the lead on PANC ↗", "담당자 판크 명함으로 문의 ↗"),
     "errRequired": ("Company and email are required.", "회사명과 이메일을 입력해 주십시오."),
     "errEmail": ("Please check the email address.", "이메일 주소 형식을 확인해 주십시오."),
     "copied": ("Copied", "복사되었습니다"),
@@ -141,7 +183,7 @@ COMMON = {
     "footNav": ("Desk", "데스크"),
     "footVert": ("Verticals", "업종별 전용관"),
     "footContact": ("Contact", "연락"),
-    "footCard": ("B2B sourcing card ↗", "B2B 소싱 명함 ↗"),
+    "footCard": ("Working lead PANC card ↗", "담당자 판크 명함 ↗"),
     "footLegal": ("<b>AIDODO Global Trade</b> is an independent sourcing desk run by the B2B Global Sourcing &amp; Trade "
                   "division of KRSYS Inc. (AIDODO), headed by Jinseo Yoo. It is not a manufacturer, brand owner, importer of record or registration agent, and it issues "
                   "no certificate of any kind. Product safety, formula and GMP compliance remain with the manufacturer; "
@@ -628,17 +670,20 @@ def partner(v, KO):
 
 
 def panc_card(v, KO):
-    """업종 전용관 문의 왼쪽에 놓는 판크 명함 카드(대표 사진 + 업종별 직함 + 실시간 문의)."""
-    role_en, role_ko = CARD_ROLE.get(v["slug"], ("B2B Sourcing Partner", "B2B 소싱 파트너"))
+    """업종 전용관 문의 왼쪽에 놓는 판크 명함 카드 — 그 업종 실무 담당자(사진 + 직함 + 실시간 문의)."""
+    s = staff_of(v)
+    role_en, role_ko = s["role"]
+    sub_en, sub_ko = s["sub"]
+    label = f'{s["name"]} {s["en"]} — PANC {v["slug"]} working lead card'
     return f"""
-          <a class="panc-card" href="{card_of(v)}" target="_blank" rel="noopener" aria-label="유진서 Jinseo Yoo — PANC B2B sourcing card">
+          <a class="panc-card panc-card--lead" href="{card_of(v)}" target="_blank" rel="noopener" aria-label="{label}">
             <div class="panc-card-body">
-              <img class="panc-card-photo" src="../assets/yujinseo-panc.jpg" width="92" height="123" loading="lazy" decoding="async" alt="유진서 Jinseo Yoo — PANC profile photo">
+              <img class="panc-card-photo" src="../assets/staff/{s['photo']}" width="92" height="123" loading="lazy" decoding="async" alt="{s['name']} {s['en']} — PANC profile photo">
               <div class="panc-card-id">
-                <span class="panc-card-name">유진서<span>Jinseo Yoo</span></span>
+                <span class="panc-card-name">{s['name']}<span>{s['en']}</span></span>
                 <span class="panc-card-rule" aria-hidden="true"></span>
                 <span class="panc-card-role" data-i18n="pcRole">{pair(KO, "pcRole", (role_en, role_ko))}</span>
-                <span class="panc-card-sub" data-i18n="pcSub">{pair(KO, "pcSub", COMMON["pcSub"])}</span>
+                <span class="panc-card-sub" data-i18n="pcSub">{pair(KO, "pcSub", (sub_en, sub_ko))}</span>
               </div>
             </div>
             <span class="panc-card-badge" aria-hidden="true">PANC AI</span>
@@ -646,7 +691,33 @@ def panc_card(v, KO):
               <span class="panc-card-live"><i aria-hidden="true"></i><span data-i18n="pcCta">{pair(KO, "pcCta", COMMON["pcCta"])}</span></span>
               <span class="panc-card-arrow" aria-hidden="true">↗</span>
             </div>
-          </a>"""
+          </a>{staff_extras(v, KO)}"""
+
+
+def staff_extras(v, KO):
+    """전용관 대표 담당자 카드 아래에 붙이는 전문 담당자(규제·인증 데스크 등)."""
+    keys = VERTICAL_EXPERTS.get(v["slug"], [])
+    if not keys:
+        return ""
+    items = []
+    for k in keys:
+        s = STAFF[k]
+        r_en, r_ko = s["role"]
+        items.append(f"""
+            <a class="staff-mini" href="{PANC + s['id']}" target="_blank" rel="noopener" aria-label="{s['name']} {s['en']} — PANC card">
+              <img class="staff-mini-photo" src="../assets/staff/{s['photo']}" width="40" height="52" loading="lazy" decoding="async" alt="{s['name']} {s['en']}">
+              <span class="staff-mini-body">
+                <b>{s['name']}<span>{s['en']}</span></b>
+                <small data-i18n="sm_{k}">{pair(KO, "sm_" + k, (r_en, r_ko))}</small>
+              </span>
+              <span class="staff-mini-go" aria-hidden="true">↗</span>
+            </a>""")
+    return f"""
+          <div class="staff-extras">
+            <p class="staff-extras-h" data-i18n="seH">{pair(KO, "seH", ("Specialist desk for this vertical", "이 업종 전문 담당자"))}</p>
+            <div class="staff-mini-grid">{''.join(items)}
+            </div>
+          </div>"""
 
 
 def inquiry(v, KO):
@@ -953,8 +1024,7 @@ def build_page(v):
              scope(v, KO), partner(v, KO), inquiry(v, KO), related(v, KO),
              footer(KO, card=card_of(v), eco=ecosystem(KO, "b2b"),
                     special=special_card_of(v),
-                    special_label=("분야 전문 소싱 파트너 명함 · Specialist card ↗"
-                                   if v["slug"] in SPECIAL_CARDS else "panc.krsys.net")),
+                    special_label="담당자 판크 명함 · Working lead card ↗"),
              js_block(v, KO)]
     return "".join(parts)
 
