@@ -16,7 +16,7 @@ from build_pages import COMMON, CARD, MAIL, ROOT, SITE, esc, footer, header, pai
 import nav_shared as NAV
 from guide_content import GUIDE
 
-CSS_VER = "20261217rail2"
+CSS_VER = "20261217rail3"
 JS_VER = "20261217lang"
 
 
