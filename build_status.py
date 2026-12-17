@@ -143,9 +143,18 @@ def head():
     .doc-sum > div:nth-child(2n){{border-right:0;}}
   }}
   @media (max-width:560px){{
-    /* 좁은 화면에서는 시각 열을 접어 '내려받기'가 스크롤 없이 보이게 한다. */
-    .doc-col-time{{display:none;}}
-    .doc-panel-body .tbl{{min-width:440px;font-size:12.4px;}}
+    /* 좁은 화면에서는 문서 한 건을 카드처럼 쌓는다 — 가로 스크롤 없이 '내려받기'까지 보인다. */
+    .doc-list-table{{min-width:0 !important;font-size:12.9px;}}
+    .doc-list-table thead{{display:none;}}
+    .doc-list-table tbody tr{{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;padding:13px 14px;border-bottom:1px solid var(--line-2);}}
+    .doc-list-table tbody tr:hover td{{background:transparent;}}
+    .doc-list-table tbody td{{display:block;border:0;padding:0;}}
+    .doc-list-table tbody td:nth-child(1){{grid-column:1;grid-row:1;}}
+    .doc-list-table tbody td:nth-child(2){{grid-column:2;grid-row:1;text-align:right;}}
+    .doc-list-table tbody td:nth-child(3){{grid-column:1 / -1;grid-row:2;}}
+    .doc-list-table tbody td:nth-child(4){{display:none;}}
+    .doc-list-table tbody td:nth-child(5){{grid-column:1 / -1;grid-row:3;margin-top:2px;}}
+    .doc-dl{{display:inline-block;padding:6px 0;}}
   }}
   @media (max-width:760px){{
     .doc-look{{grid-template-columns:minmax(0,1fr);}}
@@ -407,7 +416,7 @@ window.B2B_API = "{API_BASE}";
         '</tr>';
     }}).join("");
     list.innerHTML = '<div class="tbl-wrap" style="border:0;border-radius:0;box-shadow:none">' +
-      '<table class="tbl" style="min-width:640px"><thead><tr>' +
+      '<table class="tbl doc-list-table" style="min-width:640px"><thead><tr>' +
       '<th scope="col">' + esc(t("docType")) + '</th>' +
       '<th scope="col">' + esc(t("sender")) + '</th>' +
       '<th scope="col">' + esc(t("file")) + '</th>' +
