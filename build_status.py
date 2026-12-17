@@ -30,9 +30,9 @@ KO = {}
 TITLE = ("Case status & document box — AIDODO Global Trade",
          "진행 조회 & 문서함 — AIDODO 글로벌 트레이드")
 DESC = ("Look up one B2B inquiry by its request id and the email used, see its real state, and exchange "
-        "documents — NCNDA, specification, CoA, quotation, PI — with the AIDODO desk.",
-        "접수번호와 접수에 쓴 이메일로 진행 상태를 조회하고, NCNDA·사양서·CoA·견적서·PI 를 AIDODO 데스크와 "
-        "직접 주고받는 문서함입니다.")
+        "documents — NCNDA, specification, CoA, quotation, PI, commercial invoice, packing list — with the AIDODO desk.",
+        "접수번호와 접수에 쓴 이메일로 진행 상태를 조회하고, NCNDA·사양서·CoA·견적서·PI·상업송장·포장명세서를 "
+        "AIDODO 데스크와 직접 주고받는 문서함입니다.")
 
 
 def head():
@@ -187,7 +187,31 @@ def head():
 """
 
 
+# 문서 유형 옵션 — api b2bDocuments.js 의 DOC_TYPES 와 같은 순서·같은 라벨.
+# (영문이 화면 소스, 한국어는 window.B2B_KO 사전으로 들어간다.)
+DOC_TYPE_OPTIONS = [
+    ("NCNDA", "NCNDA", "비밀유지계약(NCNDA)"),
+    ("SPEC", "Specification / drawing", "사양서·도면"),
+    ("COA", "Certificate of analysis", "시험성적서(CoA)"),
+    ("QUOTE", "Quotation", "견적서"),
+    ("PI", "Proforma invoice", "Proforma Invoice"),
+    ("COMMERCIAL_INVOICE", "Commercial invoice", "상업송장 (Commercial Invoice)"),
+    ("PACKING_LIST", "Packing list", "포장명세서 (Packing List)"),
+    ("OTHER", "Other document", "기타 문서"),
+]
+
+
+def doc_type_options():
+    rows = []
+    for value, en, ko in DOC_TYPE_OPTIONS:
+        key = "dt" + value
+        KO[key] = ko
+        rows.append(f'                    <option value="{value}" data-i18n="{key}">{en}</option>')
+    return "\n".join(rows)
+
+
 def hero():
+    type_options = doc_type_options()
     return f"""
 <main id="top">
   <section class="hero hero--ind">
@@ -243,8 +267,8 @@ def hero():
             <span class="n">03</span>
             <h3 data-i18n="docS3H">{pair(KO, "docS3H", ("Exchange the papers", "서류를 주고받습니다"))}</h3>
             <p data-i18n="docS3P">{pair(KO, "docS3P", (
-                "Upload NCNDA, specification or drawing, CoA, quotation and proforma invoice up to 5MB. Files are stored on our side and the other party sees them on the same page.",
-                "NCNDA·사양서·도면·CoA·시험성적서·견적서·PI 를 5MB 까지 올립니다. 파일은 저희 쪽에 보관되고, 상대방도 같은 화면에서 봅니다."))}</p>
+                "Upload NCNDA, specification or drawing, CoA, quotation, proforma invoice, commercial invoice and packing list up to 5MB. Files are stored on our side and the other party sees them on the same page.",
+                "NCNDA·사양서·도면·CoA·시험성적서·견적서·PI·상업송장(Commercial Invoice)·포장명세서(Packing List)를 5MB 까지 올립니다. 파일은 저희 쪽에 보관되고, 상대방도 같은 화면에서 봅니다."))}</p>
           </div>
         </div>
         <p class="doc-rules" data-i18n="docRulesIntro">{pair(KO, "docRulesIntro", (
@@ -271,12 +295,7 @@ def hero():
                 <div class="field">
                   <label for="docType" data-i18n="docLblType">{pair(KO, "docLblType", ("Document type", "문서 유형"))}</label>
                   <select id="docType" name="doc_type">
-                    <option value="NCNDA" data-i18n="dtNCNDA">NCNDA</option>
-                    <option value="SPEC" data-i18n="dtSPEC">Specification / drawing</option>
-                    <option value="COA" data-i18n="dtCOA">Certificate of analysis</option>
-                    <option value="QUOTE" data-i18n="dtQUOTE">Quotation</option>
-                    <option value="PI" data-i18n="dtPI">Proforma invoice</option>
-                    <option value="OTHER" data-i18n="dtOTHER">Other document</option>
+{type_options}
                   </select>
                 </div>
                 <div class="field">

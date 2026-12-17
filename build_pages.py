@@ -102,7 +102,8 @@ COMMON = {
     # 사업자 정보 · 약관 링크 (kpn.mysoma.space 기준, AIDODO 8대 플랫폼 공통)
     "bizName": ("KRSYS Inc. · CEO Youngdo Lee",
                 "주식회사 케이알시스 (KRSYS Inc.) · 대표이사 이영도"),
-    "bizReg": ("Business registration no. 214-87-82859 · E-commerce registration 제2014-경기광명-0064호",
+    # 통신판매업 신고번호는 영문에서도 한글이 남지 않게 로마자 표기로 적는다(2026-12-17).
+    "bizReg": ("Business registration no. 214-87-82859 · E-commerce registration 2014-Gyeonggi-Gwangmyeong-0064",
                "사업자등록번호 214-87-82859 · 통신판매업신고 제2014-경기광명-0064호"),
     "bizAddr": ("B-1008, 60 Haan-ro, Gwangmyeong-si, Gyeonggi-do, Korea (Soha-dong, Gwangmyeong Technopark)",
                 "경기도 광명시 하안로 60, B동 1008호 (소하동, 광명테크노파크)"),

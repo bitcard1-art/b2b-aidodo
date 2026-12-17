@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Case status &amp; document box — AIDODO Global Trade</title>
-<meta name="description" content="Look up one B2B inquiry by its request id and the email used, see its real state, and exchange documents — NCNDA, specification, CoA, quotation, PI — with the AIDODO desk.">
+<meta name="description" content="Look up one B2B inquiry by its request id and the email used, see its real state, and exchange documents — NCNDA, specification, CoA, quotation, PI, commercial invoice, packing list — with the AIDODO desk.">
 <meta name="author" content="Youngdo Lee · KRSYS Inc.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://b2b.aidodo.kr/status/">
@@ -16,7 +16,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ko_KR">
 <meta property="og:title" content="Case status &amp; document box — AIDODO Global Trade">
-<meta property="og:description" content="Look up one B2B inquiry by its request id and the email used, see its real state, and exchange documents — NCNDA, specification, CoA, quotation, PI — with the AIDODO desk.">
+<meta property="og:description" content="Look up one B2B inquiry by its request id and the email used, see its real state, and exchange documents — NCNDA, specification, CoA, quotation, PI, commercial invoice, packing list — with the AIDODO desk.">
 <meta property="og:url" content="https://b2b.aidodo.kr/status/">
 <meta property="og:image" content="https://b2b.aidodo.kr/assets/og-b2b.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="../assets/b2b.css?v=20261217fee">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "WebPage", "name": "Case status & document box — AIDODO Global Trade", "url": "https://b2b.aidodo.kr/status/", "description": "Look up one B2B inquiry by its request id and the email used, see its real state, and exchange documents — NCNDA, specification, CoA, quotation, PI — with the AIDODO desk.", "inLanguage": ["en", "ko"], "isPartOf": {"@type": "WebSite", "name": "AIDODO Global Trade", "url": "https://b2b.aidodo.kr/"}, "publisher": {"@type": "Organization", "name": "AIDODO Global Trade", "parentOrganization": {"@type": "Organization", "name": "KRSYS Inc.", "url": "https://krsys.net"}, "founder": {"@type": "Person", "name": "Youngdo Lee", "jobTitle": "Founder and Chairman, KRSYS Inc."}, "email": "godori@aidodo.kr"}}
+{"@context": "https://schema.org", "@type": "WebPage", "name": "Case status & document box — AIDODO Global Trade", "url": "https://b2b.aidodo.kr/status/", "description": "Look up one B2B inquiry by its request id and the email used, see its real state, and exchange documents — NCNDA, specification, CoA, quotation, PI, commercial invoice, packing list — with the AIDODO desk.", "inLanguage": ["en", "ko"], "isPartOf": {"@type": "WebSite", "name": "AIDODO Global Trade", "url": "https://b2b.aidodo.kr/"}, "publisher": {"@type": "Organization", "name": "AIDODO Global Trade", "parentOrganization": {"@type": "Organization", "name": "KRSYS Inc.", "url": "https://krsys.net"}, "founder": {"@type": "Person", "name": "Youngdo Lee", "jobTitle": "Founder and Chairman, KRSYS Inc."}, "email": "godori@aidodo.kr"}}
 </script>
 <style>
   /* ---------- 진행 조회 & 문서함 (이 페이지 전용) ---------- */
@@ -202,7 +202,7 @@
           <div class="doc-step">
             <span class="n">03</span>
             <h3 data-i18n="docS3H">Exchange the papers</h3>
-            <p data-i18n="docS3P">Upload NCNDA, specification or drawing, CoA, quotation and proforma invoice up to 5MB. Files are stored on our side and the other party sees them on the same page.</p>
+            <p data-i18n="docS3P">Upload NCNDA, specification or drawing, CoA, quotation, proforma invoice, commercial invoice and packing list up to 5MB. Files are stored on our side and the other party sees them on the same page.</p>
           </div>
         </div>
         <p class="doc-rules" data-i18n="docRulesIntro"><b>What this page does not do:</b> it does not confirm a price, a lead time or a contract. Those are settled by a person at the desk in writing. Uploading a document records it; it does not accept or approve it.</p>
@@ -232,6 +232,8 @@
                     <option value="COA" data-i18n="dtCOA">Certificate of analysis</option>
                     <option value="QUOTE" data-i18n="dtQUOTE">Quotation</option>
                     <option value="PI" data-i18n="dtPI">Proforma invoice</option>
+                    <option value="COMMERCIAL_INVOICE" data-i18n="dtCOMMERCIAL_INVOICE">Commercial invoice</option>
+                    <option value="PACKING_LIST" data-i18n="dtPACKING_LIST">Packing list</option>
                     <option value="OTHER" data-i18n="dtOTHER">Other document</option>
                   </select>
                 </div>
@@ -326,7 +328,7 @@
     <!-- 사업자 정보 · 이용약관 · 개인정보처리방침 (AIDODO 공통) -->
     <div class="biz" id="biz-info" aria-label="Business information">
       <p class="biz-name" data-i18n="bizName">KRSYS Inc. · CEO Youngdo Lee</p>
-      <p class="biz-line" data-i18n="bizReg">Business registration no. 214-87-82859 · E-commerce registration 제2014-경기광명-0064호</p>
+      <p class="biz-line" data-i18n="bizReg">Business registration no. 214-87-82859 · E-commerce registration 2014-Gyeonggi-Gwangmyeong-0064</p>
       <p class="biz-line" data-i18n="bizAddr">B-1008, 60 Haan-ro, Gwangmyeong-si, Gyeonggi-do, Korea (Soha-dong, Gwangmyeong Technopark)</p>
       <p class="biz-line"><span data-i18n="bizContact">Tel +82-2-1544-7668 · ydlee@krsys.net</span> · <a href="https://www.krsys.net" target="_blank" rel="noopener">www.krsys.net</a></p>
       <p class="biz-links"><a href="/terms.html" data-i18n="bizTerms">Terms of Service</a><span class="sep" aria-hidden="true">·</span><a href="/privacy.html" data-i18n="bizPrivacy">Privacy Policy</a><span class="sep" aria-hidden="true">·</span><a href="#biz-info" data-i18n="bizInfo">Business information</a></p>
@@ -337,7 +339,7 @@
 <script>
 window.B2B_KO = {
   "metaTitle": "진행 조회 & 문서함 — AIDODO 글로벌 트레이드",
-  "metaDesc": "접수번호와 접수에 쓴 이메일로 진행 상태를 조회하고, NCNDA·사양서·CoA·견적서·PI 를 AIDODO 데스크와 직접 주고받는 문서함입니다.",
+  "metaDesc": "접수번호와 접수에 쓴 이메일로 진행 상태를 조회하고, NCNDA·사양서·CoA·견적서·PI·상업송장·포장명세서를 AIDODO 데스크와 직접 주고받는 문서함입니다.",
   "brandSub": "글로벌 트레이드 · B2B 데스크",
   "navVert": "업종별 전용관",
   "navGov": "거래 통제",
@@ -346,6 +348,14 @@ window.B2B_KO = {
   "navPrin": "거래 원칙",
   "navAccount": "내 계정",
   "navCta": "문의하기",
+  "dtNCNDA": "비밀유지계약(NCNDA)",
+  "dtSPEC": "사양서·도면",
+  "dtCOA": "시험성적서(CoA)",
+  "dtQUOTE": "견적서",
+  "dtPI": "Proforma Invoice",
+  "dtCOMMERCIAL_INVOICE": "상업송장 (Commercial Invoice)",
+  "dtPACKING_LIST": "포장명세서 (Packing List)",
+  "dtOTHER": "기타 문서",
   "crumbHome": "B2B 소싱 데스크",
   "crumbDocs": "진행 조회 &amp; 문서함",
   "docEyebrow": "진행 조회 · 문서함",
@@ -362,7 +372,7 @@ window.B2B_KO = {
   "docS2H": "실제 상태를 봅니다",
   "docS2P": "접수 · 검토중 · 견적 · 수주 · 종료 — 데스크 원장에 기록된 상태 그대로입니다. 이미 오간 문서는 유형·발신자·시각과 함께 나옵니다.",
   "docS3H": "서류를 주고받습니다",
-  "docS3P": "NCNDA·사양서·도면·CoA·시험성적서·견적서·PI 를 5MB 까지 올립니다. 파일은 저희 쪽에 보관되고, 상대방도 같은 화면에서 봅니다.",
+  "docS3P": "NCNDA·사양서·도면·CoA·시험성적서·견적서·PI·상업송장(Commercial Invoice)·포장명세서(Packing List)를 5MB 까지 올립니다. 파일은 저희 쪽에 보관되고, 상대방도 같은 화면에서 봅니다.",
   "docRulesIntro": "<b>이 화면이 하지 않는 일:</b> 가격·납기·계약을 확정하지 않습니다. 그 확정은 데스크의 사람이 서면으로 합니다. 문서를 올리는 것은 보관일 뿐, 수락·승인이 아닙니다.",
   "docListH": "이 건의 문서",
   "docUploadH": "문서 올리기",
