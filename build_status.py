@@ -127,7 +127,24 @@ def head():
   .doc-upload-msg{{font-size:12.5px;line-height:1.6;min-height:1.1em;color:var(--muted);}}
   .doc-upload-msg[data-kind="err"]{{color:#B4472F;}}
   .doc-upload-msg[data-kind="ok"]{{color:#0B4F45;}}
-  .doc-file{{font-size:12px;color:var(--muted);overflow-wrap:anywhere;}}
+  .doc-file-pick{{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;}}
+  /* 파일 입력은 화면에서만 감춘다 — 포커스·스크린리더·label for 는 그대로 살아 있고,
+     바깥 버튼(#docFileBtn)이 같은 입력을 .click() 으로 연다(브라우저 기본 문구가 언어를 따라오지 않기 때문). */
+  .doc-form .field input.doc-file-input{{
+    position:absolute;width:1px;height:1px;padding:0;margin:-1px;border:0;overflow:hidden;
+    clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;
+  }}
+  .doc-form .field input.doc-file-input:focus + .doc-file-btn{{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(15,23,42,.16);}}
+  .doc-file-btn{{
+    display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;height:40px;padding:0 15px;
+    border:1px solid #CBD5E1;border-radius:9px;background:#fff;color:var(--navy);
+    font-family:inherit;font-size:13px;font-weight:700;letter-spacing:-.01em;cursor:pointer;
+    transition:border-color .15s,background .15s,box-shadow .15s;
+  }}
+  .doc-file-btn:hover{{border-color:#9FB0C6;background:#F7F9FC;}}
+  .doc-file-btn:focus-visible{{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(15,23,42,.16);}}
+  .doc-file{{flex:1 1 auto;min-width:0;font-size:12px;line-height:1.5;color:var(--muted);overflow-wrap:anywhere;}}
+  .doc-file[data-kind="set"]{{color:var(--ink);font-weight:600;}}
   .doc-rules{{margin:14px 0 0;padding:14px 16px;border-radius:12px;background:var(--soft-2,#F4F7FB);font-size:12px;line-height:1.75;color:var(--muted);}}
   .doc-rules b{{color:var(--navy);}}
   .doc-col-time{{white-space:nowrap;}}
@@ -264,8 +281,11 @@ def hero():
                 </div>
                 <div class="field">
                   <label for="docFile" data-i18n="docLblFile">{pair(KO, "docLblFile", ("File <span class=\"req\">*</span>", "파일 <span class=\"req\">*</span>"))}</label>
-                  <input id="docFile" name="file" type="file" accept=".pdf,.hwpx,.docx,.xlsx,.csv,.png,.jpg,.jpeg,.txt,.md">
-                  <div class="doc-file" id="docFileHint"></div>
+                  <div class="doc-file-pick">
+                    <input class="doc-file-input" id="docFile" name="file" type="file" accept=".pdf,.hwpx,.docx,.xlsx,.csv,.png,.jpg,.jpeg,.txt,.md">
+                    <button class="doc-file-btn" type="button" id="docFileBtn" aria-controls="docFile" aria-describedby="docFileHint" data-i18n="docFileBtn">{pair(KO, "docFileBtn", ("Choose file", "파일 선택"))}</button>
+                    <span class="doc-file" id="docFileHint" aria-live="polite">No file chosen</span>
+                  </div>
                 </div>
                 <div class="field">
                   <label for="docNote" data-i18n="docLblNote">{pair(KO, "docLblNote", ("Note (optional)", "메모(선택)"))}</label>
@@ -319,6 +339,7 @@ window.B2B_API = "{API_BASE}";
       found: "조회했습니다. 아래에서 진행 상태와 문서를 확인하십시오.",
       none: "아직 오고 간 문서가 없습니다. 아래에서 NCNDA·사양서를 올리면 여기에 나타납니다.",
       noFile: "올릴 파일을 선택해 주십시오.",
+      noFileChosen: "선택된 파일 없음",
       uploading: "올리는 중…",
       uploaded: "보관했습니다. 아래 목록에 방금 올린 문서가 보입니다.",
       upErr: "올리지 못했습니다: ",
@@ -341,6 +362,7 @@ window.B2B_API = "{API_BASE}";
       found: "Found it. The state and the documents are below.",
       none: "No documents yet. Upload an NCNDA or a specification below and it will appear here.",
       noFile: "Choose a file to upload.",
+      noFileChosen: "No file chosen",
       uploading: "Uploading…",
       uploaded: "Stored. The document you just sent is at the top of the list.",
       upErr: "Upload failed: ",
@@ -373,6 +395,26 @@ window.B2B_API = "{API_BASE}";
     if (n < 1024) return n + " B";
     if (n < 1024 * 1024) return (n / 1024).toFixed(1) + " KB";
     return (n / (1024 * 1024)).toFixed(2) + " MB";
+  }}
+
+  function pickedFile() {{
+    var el = $("docFile");
+    return el && el.files && el.files.length ? el.files[0] : null;
+  }}
+
+  /* 파일 선택 상태를 지금 언어로 그린다 — 미선택이면 「선택된 파일 없음 / No file chosen」,
+     선택됐으면 「파일명 · 크기」. 언어 전환이든 업로드 후 초기화든 이 함수 하나를 거친다. */
+  function syncFileUi() {{
+    var hint = $("docFileHint");
+    if (!hint) return;
+    var f = pickedFile();
+    if (f) {{
+      hint.textContent = f.name + " · " + bytes(f.size);
+      hint.setAttribute("data-kind", "set");
+    }} else {{
+      hint.textContent = t("noFileChosen");
+      hint.removeAttribute("data-kind");
+    }}
   }}
 
   function when(iso) {{
@@ -490,7 +532,7 @@ window.B2B_API = "{API_BASE}";
           msg.textContent = t("uploaded");
           msg.setAttribute("data-kind", "ok");
           fileEl.value = "";
-          $("docFileHint").textContent = "";
+          syncFileUi();
           $("docNote").value = "";
           lookup();
           return;
@@ -505,10 +547,13 @@ window.B2B_API = "{API_BASE}";
 
   $("docLookup").addEventListener("submit", function (e) {{ e.preventDefault(); lookup(); }});
   $("docUploadForm").addEventListener("submit", upload);
-  $("docFile").addEventListener("change", function () {{
-    var f = $("docFile").files && $("docFile").files[0];
-    $("docFileHint").textContent = f ? (f.name + " · " + bytes(f.size)) : "";
-  }});
+  $("docFileBtn").addEventListener("click", function () {{ $("docFile").click(); }});
+  $("docFile").addEventListener("change", syncFileUi);
+  /* 언어가 바뀌면(버튼·드롭다운·해시 어느 경로든) 미선택 문구를 새 언어로 바꾼다. */
+  if (window.MutationObserver) {{
+    new MutationObserver(function () {{ syncFileUi(); }})
+      .observe(document.documentElement, {{ attributes: true, attributeFilter: ["lang"] }});
+  }}
 
   /* 언어가 바뀌면 결과 화면을 다시 그린다(문구·유형 라벨·진행 상태). */
   document.querySelectorAll(".lang-btn[data-lang]").forEach(function (b) {{
@@ -520,9 +565,11 @@ window.B2B_API = "{API_BASE}";
 
   /* 주소에 값이 실려 오면 바로 조회한다(?request_id=…&email=… · 접수 확인 메일의 링크). */
   var q = new URLSearchParams(location.search);
-  if (q.get("request_id")) $("docRequestId").value = q.get("request_id");
+  var qid = q.get("request_id") || q.get("id");
+  if (qid) $("docRequestId").value = qid;
   if (q.get("email")) $("docEmail").value = q.get("email");
-  if (q.get("request_id") && q.get("email")) lookup();
+  syncFileUi();
+  if (qid && q.get("email")) lookup();
 }})();
 </script>
 </body>
