@@ -1,0 +1,188 @@
+# AIDODO Global Trade — 글로벌 크로스보더 B2B 소싱 데스크 (llms.txt)
+# https://b2b.aidodo.kr/llms.txt
+# 최종 갱신: 2026-12-18 (FAQ 9문항 · FAQPage JSON-LD · hreflang ko/en/x-default 추가)
+
+> AIDODO Global Trade(https://b2b.aidodo.kr/)는 **전 세계 중소기업을 위한 독립 크로스보더 B2B AI 소싱·수출입 데스크**입니다.
+> 국경 양쪽의 중소기업 — 사는 기업(바이어)과 파는 기업(제조사·공급사) — 을 같은 3단계 점검·NCNDA·TRACE 기록 위에서 연결합니다.
+> 한국 파트너망을 1차로 가동 중이며, 어느 나라에서 온 공급·구매·포워딩·규제 문의든 24시간 영문·국문으로 접수·검증·매칭합니다.
+> 운영: 유진서(Jinseo Yoo) 본부장 — AIDODO B2B 글로벌 소싱·무역 본부 (27년 차). 업종 전용관마다 실무 담당자(22~26년 차)가 따로 있고, 문의는 그 업종 담당자 판크 명함으로 바로 접수됩니다. 발행: 주식회사 케이알시스(KRSYS Inc.).
+
+## 핵심 사실
+
+- 사이트: https://b2b.aidodo.kr/ (EN/KO 전환, 같은 URL·같은 내용)
+- 성격: 독립 소싱 데스크. 제조사·브랜드 오너·수입자(Importer of Record)·등록 대행사가 아니며, 어떤 인증서도 발급하지 않습니다.
+- 운영 모델: 재고 0 · 창고 0 · 선금 0. 대금은 바이어와 공급사가 직접 주고받고, 데스크는 실제로 성사된 거래의 FOB 금액으로 보수받습니다.
+- 거래 통제: PPR(사람·권한·기록) + TRACE 감사 로그. 모든 문의·견적·회신에 상대·시장·SKU·수량·시각이 남습니다.
+- 비밀유지: 공급사나 바이어를 소개하기 전에 1장짜리 NCNDA를 체결하고, 소개 후 24개월간 적용합니다. 배합·도면·회로 자료는 NDA 전에는 넘기지 않습니다.
+- 1차 회신: 한국 업무시간(KST) 30분 이내. 판크(PANC) AI 명함으로 24시간 1차 응대.
+- 언어: 영문·국문 모두 접수·회신합니다.
+
+## 보유 데이터 네트워크 (2026-12-12 기준 · 자체 정제)
+
+- 해외 바이어 **32,379개사** — 공개 바이어·수입 문의 데이터 원본 47,073행을 중복 제거(23.4% 감축)·업종 태깅한 자체 통합 풀(기준일 2025-11-26). 국가코드 기준 **190개국**(국가 미상 23개사 별도).
+- 국가 분포(상위): 인도 6,797 · 미국 3,195 · 파키스탄 1,866 · 필리핀 1,784 · 인도네시아 1,177 · 나이지리아 1,107 · 베트남 1,081 · 중국 900 · 아르헨티나 729 · 가나 681.
+- 업종 분포: 화장품 9,531 · 산업기타 11,181 · 반도체·전자 5,281 · 식품 4,161 · 의료·웰니스 1,851 · 건기식 374 → K-뷰티·건기식·의료/웰니스 타깃 **11,756개사**.
+- 수입 문의(인콰이어리) **40,230건** (121개국).
+- 국내 기업 **108,358곳**(유효 홈페이지 보유 26,303곳) — 공공조달 등록 39,002 + 벤처확인기업 25,964 + 소상공인 지원사업 18,389 + 기술혁신형 중소기업 15,881 + 해외진출 기업 4,769 + 창업보육센터 4,029 + 수출바우처 기업 221 + 공식 페이지에서 직접 검증한 파트너 103. 별도로 해외진출 한국기업 디렉토리의 **현지 법인 31,693건**을 보유합니다.
+- 매장 DB(KAMF 연계) **3,184,227곳** — 국내 256개 지자체 2,753,778곳(상가·상권 데이터, 247개 업종) + 해외 95개 도시 430,449곳, 2026-12-13 적재 완료.
+- 공개 원칙: 개인 이름·전화번호·원본 이메일은 사이트에 게재하지 않습니다. 공개하는 것은 집계 수치와 국가·업종 분포뿐이며, 데이터를 재판매하지 않습니다. 이 풀은 문의가 들어왔을 때 상대를 추리는 데 씁니다.
+
+## 커버리지 — 실제 가동과 오픈 범위를 구분 표기
+
+- **한국 (첫 파트너망, 가동 중)**: 파일럿 제조사 라인과, 데스크가 연락하고 있는 포워더·인증기관은 한국 기업입니다. 한국 수출 서류(상업송장·패킹리스트·HS코드·원산지증명·CoA·SDS·CFS)를 가장 먼저 대조합니다.
+- **한국 수입**: 공급사 탐색, 제품별 한국 수입 요건(KC, 식품·화장품 신고, 표시·라벨), 통관 서류 점검. 문의 접수.
+- **APAC(일본·아세안·중국·인도) / EU / 북미(미국·캐나다·멕시코) / 중동(GCC)**: 문의 접수·검증·매칭. 해당 건에 쓸 파트너가 검증된 뒤에만 이름을 밝히고, 그전에는 매칭 중임을 밝힙니다.
+- 표기 원칙: **가동**은 데스크가 직접 파일을 다루고 파트너와 연락이 닿아 있다는 뜻, **문의 접수**는 지금 접수·검증·견적이 가능하다는 뜻입니다. 가동 전인 것을 가동으로 적지 않으며, 공급사·시험소·포워더 실명과 공장 단가·운임·수수료 수치는 사이트에 싣지 않습니다.
+
+## 업종별 실무 담당자 판크 명함 (2026-12-17 · 24시간 접수)
+
+업종마다 서류를 점검하고 RFQ에 답하는 실무 담당자가 따로 있습니다. 본부장 카드 대신 그 업종 담당자 카드로 문의하시면 됩니다.
+
+- 01 화장품·K-뷰티 — 조민서 · K-뷰티·헬스케어 소싱 팀장 (22년 차) — https://panc.krsys.net/c/cmxogffcv00hhds6z89eg4gtr
+- 02 반도체·부품 — 한지호 · 반도체·정밀가공 소싱 팀장 (26년 차) — https://panc.krsys.net/c/cmxogizzz00ibds6zgaogg6ue
+- 03 원료·소재 — 서유진 · 기능성 원료·소재 소싱 팀장 (24년 차) — https://panc.krsys.net/c/cmxogmmue00j0ds6z5qgwprh0
+- 04 건강기능식품·헬스케어 — 조민서 · K-뷰티·헬스케어 소싱 팀장 (22년 차) — https://panc.krsys.net/c/cmxogffcv00hhds6z89eg4gtr
+- 05 수출입 물류·통관 — 강태민 · 글로벌 물류·포워딩·통관 팀장 (23년 차) — https://panc.krsys.net/c/cmxogrkdl00kuds6zkow6iywu
+- 06 제조·임가공 — 한지호 · 반도체·정밀가공 소싱 팀장 (26년 차) — https://panc.krsys.net/c/cmxogizzz00ibds6zgaogg6ue
+- 07 수출 인증·시험·규제 — 최도현 · 규제 문서 검토 담당 — https://panc.krsys.net/c/cmxqs5wta000o9w8xu1c707iz
+- 글로벌 규제·인증 데스크 — Trần Minh Thư(쩐 민 트 · 베트남 화장품 DAV 공시·인증 본부장) https://panc.krsys.net/c/cmxqrqzu700t4jgl1hxg6jsfx · Putri Wulandari(푸트리 울란다리 · 인도네시아 화장품 BPOM 통지·인증 본부장) https://panc.krsys.net/c/cmxqs29wo00ucjgl1oix1bgir · 최도현(규제 문서 검토) https://panc.krsys.net/c/cmxqs5wta000o9w8xu1c707iz · 장민석(관세·FTA) https://panc.krsys.net/c/cmxqs9rgs001a9w8xwszmdnrk
+- 총괄·대표 문의 — 유진서 · B2B 글로벌 소싱·무역 본부장 (27년 차) — https://panc.krsys.net/c/cmxof3c51009uds6z7w5ejdz4
+- 담당자 전체 명함 목록(사진·직함 포함): https://b2b.aidodo.kr/#desk-contacts
+
+## 업종 전용관 7개
+
+1. 화장품·K-뷰티 — https://b2b.aidodo.kr/cosmetics/ (파일럿 진행)
+2. 반도체·부품(패키징·테스트 소모품, 예비품, 정밀가공, 경성·연성·메탈 PCB, 전자부품·커넥터·하네스) — https://b2b.aidodo.kr/semiconductor/
+3. 원료·소재(화장품·식품·건기식·산업용, 등급 우선) — https://b2b.aidodo.kr/ingredients/
+4. 건강기능식품·헬스케어 — https://b2b.aidodo.kr/healthcare/ (첫 화장품 선적 이후 개시 예정, 문의 접수)
+5. 수출입 물류·통관(서류 사전 검증, 포워더 복수 견적 비교) — https://b2b.aidodo.kr/logistics/
+6. 제조·임가공(도면 패키지 완성, 복수 공장 동시 RFQ) — https://b2b.aidodo.kr/manufacturing/
+7. 수출 인증·시험·규제(경로 판별, 시험소·등록기관 복수 견적 비교) — https://b2b.aidodo.kr/compliance/
+
+이용안내(절차·준비물·FAQ): https://b2b.aidodo.kr/guide/
+진행 조회 & 문서함(접수번호+접수 이메일로 상태 조회·NCNDA/사양서/CoA/견적서/PI 업로드·내려받기, 5MB): https://b2b.aidodo.kr/status/
+수입 수요·관세·법인 실존 조회: https://b2b.aidodo.kr/trade/
+안전거래 4단계 원칙(법적 책임 한계·소액 파일럿 안내): https://b2b.aidodo.kr/safety/
+
+## 안전거래 4단계 원칙 (2026-12-16 · 양측 동일 안내)
+
+B2B 거래는 "무엇을 보고 믿고 돈을 보내는가"의 문제입니다. AIDODO는 수출 중소기업과 해외 바이어 양쪽에 같은 4단계를 같은 문장으로 안내합니다.
+
+- **Step 0 · 소액 샘플·파일럿 오더로 시작**: 처음부터 컨테이너 단위로 걸지 않습니다. 샘플 → 파일럿(SKU당 수백 개, 제조사 MOQ 협의) → 본물량. 파일럿의 목적은 물건 구매가 아니라 상대의 회신·서류·검품·선적 약속 이행 확인입니다.
+- **1단계 · 거래 전 KYB 실사**: 공개 법인 등록 원장의 법인 실존(LEI·등록국·상태) + 공개 건물·지도 데이터로 사업장·공장 위치·건물 규모 + 웹사이트·도메인·SNS 활성 여부 + 사업자등록증/현지 법인등록증명 대조. 확인되지 않은 항목은 '미확인·주의'로 표시하며, 배지 없음이 안전 증명은 아닙니다.
+- **2단계 · 거래 중 대금 보호**: 전액 선금 지양. 표준 PI에 계약금 30% / 선적 전 40% / 수령 후 30%. L/C·제3자 에스크로로 대체 가능. 계좌 변경은 서면+유선 이중 확인. AIDODO와 pay.aidodo.kr은 **비수탁**으로 대금을 보관하지 않습니다.
+- **3단계 · 선적 전 제3자 검품**: SGS·Intertek·CCIC 등 검품기관의 실물 사진·성적서 확인 후 잔금 집행. 검품 범위·비용 부담은 PI에 명시. 성적서는 증거이며 품질 보증이 아닙니다.
+- **4단계 · 전 과정 TRACE 기록**: RFQ·스펙·단가·MOQ·납기·CI/PL·검품 리포트·선적·도착을 타임스탬프와 함께 보관하며, 수정은 덮어쓰지 않고 이력을 추가합니다.
+
+**법적 책임 한계(전문)**: AIDODO는 직접 수출입 당사자, 지급보증기관 또는 대금 수탁기관이 아니며, 최종 매매계약·품질·선적·결제 이행의 법적 책임은 거래 당사자(매도인·매수인)에게 있습니다. 대신 당사자가 속지 않고 판단할 수 있도록 법인 등록(공개 법인 등록 원장), 공장 위치·건물 크기, 웹사이트/SNS, 관세·인증 요건, 제3자 검품 및 에스크로 연결 절차를 최대한 조사·제공합니다.
+
+## 처리 순서 (바이어·공급사 공통)
+
+1. 문의 접수 — 폼·이메일(godori@aidodo.kr)·판크 명함. 업종과 목적국, 수량, 반드시 갖춰야 하는 서류를 적습니다.
+2. 1차 확인 30분 — 접수 확인, 빠진 항목 역질문, 스크리닝(샘플·단가만 모으는 문의, 실제 MOQ 밖 문의 차단).
+3. 공급사 단가·서류 검증 — 기준일이 있는 단가표, 배치 CoA, 인증서 범위·유효기간, 목적국 규제 경로를 대조합니다.
+4. NCNDA 후 소개·견적 — NCNDA 체결 뒤 공급사·바이어를 소개하고, 확정 단가표에서 가견적 PI(유효 14일)를 발급합니다.
+
+## 하지 않는 일
+
+- 제품 등록·수입 허가·통관을 대행하지 않습니다(수입자와 등록 명의자 몫). EU RP·미국 에이전트·중국 등록 명의자도 대신 서지 않습니다.
+- 인증서·시험 성적서를 발급하지 않고, 대행비·시험비에 마진을 얹지 않습니다.
+- 독점·독점 유통, 60일 초과 여신, 3% 초과 할인, OEM 배합·도면·자료 공개, 계좌·결제 정보 변경은 데스크가 결정하지 않고 대표 승인으로 올립니다.
+- 확인되지 않은 실적·수치를 게재하지 않습니다. 특허 10-2026-0142305, 10-2026-0142332는 출원 상태입니다.
+
+## MCP 서버 — AI 비서가 서류 세트 확인 후 바로 접수 (2026-12-11)
+
+> AIDODO Global Trade는 표준 MCP 서버를 공개합니다. 해외 바이어·공급사의 AI 비서가 업종별 서류 세트·체크리스트를 확인하고, 사람을 대신해 RFQ를 접수한 뒤 접수번호를 받아 갈 수 있습니다. 업종 enum(vertical)은 `cosmetics` · `semiconductor` · `ingredients` · `healthcare` · `logistics` · `manufacturing` · `compliance` 입니다.
+
+- MCP 주소: https://b2b-aidodo-api.onrender.com/mcp (Streamable HTTP · JSON-RPC 2.0)
+- 연결(Claude Code): `claude mcp add --transport http aidodo https://b2b-aidodo-api.onrender.com/mcp`
+- 도구:
+  - `aidodo_get_requirements` — 업종별 접수 항목, 서류 세트(발급 주체·증명 내용·데스크 점검 항목), 체크리스트, 수입국 메모, 진행 순서, `market` 으로 수입국 필터
+  - `aidodo_submit_request` — `platform: "b2b"` + 업종·목적국·수량·필요 시점으로 접수. 접수번호 반환
+  - `aidodo_list_services` — 7대 업종 상태(파일럿 진행/문의 접수), 가격·보수 구조
+  - `aidodo_check_status` — 접수번호로 실제 진행 상태 조회(접수 본문·내부 메모 비노출) + 오고 간 문서 수·요약
+  - `b2b_upload_document` — 접수번호(request_id) + 접수에 쓴 email 로 그 건의 문서함에 NCNDA·사양서·CoA·견적서·PI·상업송장(commercial invoice)·포장명세서(packing list) 업로드(위임 토큰 없이 게스트 가능, 5MB, PDF/HWPX/DOCX/XLSX/CSV/PNG/JPG/TXT/MD)
+  - `b2b_list_documents` — 그 건에서 오고 간 문서 목록(유형·발신자·파일명·크기·시각·다운로드 URL)
+- 접수 원칙: 1차 확인 KST 30분 · 공급사 단가·서류 검증 · NCNDA(소개 후 24개월) 후 소개와 가견적 PI(유효 14일). 접수는 문의이며 가격·계약은 사람의 회신으로 확정됩니다. 데스크는 제조사·수입자(Importer of Record)·등록 대행사가 아니고 인증서를 발급하지 않습니다.
+- English: The AIDODO Global Trade desk exposes an MCP server at https://b2b-aidodo-api.onrender.com/mcp (also https://api.aidodo.kr/mcp). The case document box is at https://b2b.aidodo.kr/status/ — a request id plus the inquiry email opens one case and lets the buyer and the desk exchange NCNDA, specification, CoA, quotation, proforma invoice, commercial invoice and packing list (5MB per file); AI assistants use `b2b_upload_document` and `b2b_list_documents` with the same pair. AI assistants can read the per-vertical document set and checklist, submit an RFQ on a person's behalf (`platform: "b2b"`, `vertical` one of cosmetics / semiconductor / ingredients / healthcare / logistics / manufacturing / compliance) and receive a case id. First reply within 30 minutes in KST business hours; NCNDA before any introduction; provisional PI valid 14 days. Submission is an inquiry — price and contract are confirmed by a human reply.
+
+## AI 사전 조율 — AI-to-AI Pre-Negotiation (PANC × 피클) · 2026-12-12
+
+> 사람이 만나기 전에 양쪽 AI가 조건을 먼저 맞춥니다. 바이어와 공급사가 각자 조건과 거절선(PPR)을 자기 PANC에 등록하면, 두 AI가 단가·MOQ·납기·인증 서류·독점·여신 항목을 하나씩 대조하고, 양쪽 대표에게는 **합의안 1장**(합의 항목 / 보류·거절 항목 / TRACE 해시)만 올립니다. 대화는 AI가, 결정은 사람이 합니다.
+
+- 3단계: ① 양측 조건·거절선(PPR) 등록 → ② AI 간 사전 조율(단가·MOQ·납기·인증서류·독점/여신 보류 확인) → ③ 합의안 1장 상정, 양쪽 대표 승인.
+- 산출물: 합의안 1장 — 합의 항목, 보류·거절 항목(사유 포함), TRACE 해시. 계약·프로포마 인보이스·서명은 사람이 합니다.
+- AI가 결정하지 않는 항목(대표 승인으로 보류): 독점·독점 유통, 60일 초과 여신, 3% 초과 할인, OEM 배합·도면·자료 공개, 계좌·결제 정보 변경. 두 AI 모두 이 항목은 "보류"로 표시하고 사유를 남깁니다.
+- 원칙: 거래를 살리려고 없는 단가·MOQ·요율을 만들지 않습니다. 조율은 양쪽이 등록한 조건 안에서만 이뤄집니다.
+- 체험 시뮬레이터: https://b2b.aidodo.kr/#pre-negotiation — K-뷰티·건기식 수출 소싱, 현지 매장·에이전시 제휴, 반도체 부품 견적 3개 시나리오. 화면의 숫자는 예시이며 견적이 아닙니다.
+- English: AI-to-AI pre-negotiation. Each side registers its terms and its refusal lines (PPR) into its own PANC; the two AIs reconcile unit price, MOQ, lead time, certificates, exclusivity and credit item by item, and each principal is shown one page — agreed items, held or refused items with reasons, and a TRACE hash. Exclusivity, credit beyond 60 days, discounts above 3%, formula or drawing disclosure and bank-detail changes are never decided by the AIs; they are held for the principal. Figures in the on-page simulator are illustrative, not a quote. Section: https://b2b.aidodo.kr/#pre-negotiation
+
+## AIDODO 생태계 사이트 (같은 팀, 같은 엔진)
+
+- https://aidodo.kr/ — AIDODO · 작가 리노, 무인 AX 경영진단(4쪽 진단서, $149)
+- https://pro.aidodo.kr/ — AIDODO PRO · 전문가 분신 마켓, 검증된 전문가 PANC 분신이 24시간 먼저 상담·사전 조율(5개국어·PWA)
+- https://showcase.aidodo.kr/ — AIDODO Showcase · 생애·판단 기록, 메모 한 줄을 정리해 시장조사·채용 매칭으로 잇는 쇼케이스(5개국어·PWA)
+- https://cloud.aidodo.kr/ — AX Cloud, 기업용 AI SaaS 업무 인프라
+- https://bpo.aidodo.kr/ — AIDODO AI 아웃소싱, 콜센터·CS·수출입 서류·정산 AI BPO
+- https://pay.aidodo.kr/ — AIDODO Pay, 비수탁 결제·정산 오케스트레이션
+- https://kamf.aidodo.kr/ — KAMF · 매장 AI 매니저(손님 ↔ 매장, Verified by KAMF)
+
+## 문의
+
+- 이메일: godori@aidodo.kr
+- 판크 AI 명함 — 업종별 실무 담당자(위 「업종별 실무 담당자 판크 명함」): 화장품·건기식 조민서 · 반도체·제조 한지호 · 원료 서유진 · 물류·통관 강태민 · 인증 최도현 / 총괄 유진서(27년 차) — https://b2b.aidodo.kr/#desk-contacts
+- 문의 폼: https://b2b.aidodo.kr/#inquiry
+- 회사: https://krsys.net · 클라우드 AX SaaS: https://cloud.aidodo.kr/
+- 결제·정산: https://pay.aidodo.kr/ (AIDODO Pay — 비수탁 결제 오케스트레이션, 한국·홍콩 두 정산 엔티티)
+
+## 자주 묻는 질문 (FAQ)
+
+### 재고가 있습니까? 무역상사입니까?
+재고는 없고 무역상사도 아닙니다. 주문 전에 데스크가 사두는 물건이 없으므로 실어 둘 가격표도, 출하할 창고도 없습니다. 샘플이든 양산이든 제조사 라인에서 나옵니다. 데스크는 독립적이며 제조사, 브랜드 오너, 수입자(Importer of Record), 등록 대행사가 아니고 어떤 인증서도 발급하지 않습니다.
+
+### 견적은 얼마나 유효합니까?
+견적은 기준일이 있는 제조사 단가표로, 유효기간 14일의 가견적 프로포마 인보이스로 발급합니다. 운임·보험은 FOB 기준 바이어 부담입니다. 가격·수량·납기는 제조사가 서면으로 확인하기 전까지 가견적입니다. 단가표 기준일이 지나면 기간을 늘리지 않고 다시 확인합니다.
+
+### NCNDA는 무엇이고, 왜 이름보다 먼저 체결합니까?
+제조사나 바이어를 소개하기 전에 체결하는 1장짜리 비우회·비밀유지 계약이고, 소개 후 24개월간 적용됩니다. 배합표와 자료는 NDA 이후에만 공유합니다. 이름이 먼저 나가면 양쪽이 직접 만나면서 검증과 기록이 끊깁니다. 데스크가 실제로 파는 것이 그 검증과 기록입니다.
+
+### 문의를 보내면 어떤 메일이 옵니까?
+제출하는 순간 문의가 접수번호와 함께 데스크에 기록됩니다. 회신은 bitcard1@gmail.com에서 오며, 그 메일에 회신하시면 문의 번호가 붙은 채로 대화가 이어집니다. 메일이 보이지 않으면 스팸함을 확인하신 뒤 bitcard1@gmail.com 으로 알려 주십시오. 접수번호로 찾아 드립니다.
+
+### 수수료는 어떻게 됩니까?
+FOB 가액 기준의 성과 보수 구조입니다. 수수료 구조와 요율, 통화, 지급 시점은 약속을 잡기 전에 첫 회신에서 서면으로 적어 보냅니다. 데스크는 제품에 마진을 붙이지 않고 제품을 사들이지도 않습니다.
+
+### 제품 등록이나 인증서 발급을 대신해 줄 수 있습니까?
+아니요. 데스크는 등록 대행사가 아니고 인증서를 발급하지 않습니다. 제조사 서류를 수입국 요건과 대조해 무엇이 빠졌는지 알려 드릴 뿐, 등록·수입 허가·현지 라벨·통관은 수입자와 그가 선임한 대행사 책임입니다. 이 사이트의 어떤 문장도 등록·승인·통관 보장이 아닙니다.
+
+### 샘플만 먼저 받을 수 있습니까?
+가능합니다. 보통 샘플 라운드를 거친 뒤 PI로 주문을 확정합니다. 샘플 비용과 운송 조건은 제조사가 확인한 뒤 가견적 PI에 함께 적습니다. 샘플 수량은 그 서면 확인 전까지 목표치입니다.
+
+### 한국에서만 소싱합니까?
+아니요. 한국이 첫 파트너망입니다 — 지금 데스크가 연락하고 있는 제조사 라인, 포워더, 인증기관이 한국 기업이고 한국 원산 파일이 가장 빨리 확인됩니다. 어느 나라 바이어든 APAC·EU·북미·GCC 공급사를 요청할 수 있고, 데스크는 문의를 검증하고 목적국 규제를 확인한 뒤, 그 건에 쓸 파트너가 검증된 때에만 이름을 밝힙니다. 시장별 상태는 데스크 메인에 가동인지 문의 접수인지 그대로 적혀 있습니다.
+
+### 지금 어느 업종이 열려 있습니까?
+화장품이 파일럿 라인으로 열려 있습니다. 반도체·부품, 원료·소재, 수출입 물류·통관, 제조·임가공, 수출 인증·시험·규제는 문의를 받고 있습니다. 건강기능식품·헬스케어는 다음 업종으로 준비 중이며 아직 열지 않았습니다. 각 페이지는 공급사 목록이 있는 것처럼 보이게 하지 않고 상태를 그대로 적습니다.
+
+---
+
+# English summary
+
+AIDODO Global Trade (https://b2b.aidodo.kr/) is an independent cross-border B2B sourcing desk for small and mid-sized companies. Buyers and suppliers on opposite sides of a border are matched under one three-gate check, a one-page NCNDA (24 months) and a TRACE log. **Korea is the first partner network in operation** — the pilot manufacturer line, forwarders and certification bodies the desk is in contact with today are Korean, and Korean export files are screened first. Inquiries from any country (APAC, EU, North America, GCC and elsewhere) are received, screened and matched in English and Korean, 24 hours a day; a partner is named only once verified for that file. Seven industry verticals: cosmetics, semiconductor parts and PCB, raw materials, health-functional foods, export logistics and customs, custom manufacturing, export compliance and testing. No stock, no title, no importer-of-record role; no certificate is issued; fees are success-based on FOB value of closed transactions. Contact: godori@aidodo.kr · Working-lead PANC cards by industry (cosmetics/healthcare: Minseo Jo · semiconductor/manufacturing: Jiho Han · ingredients: Yujin Seo · logistics/customs: Taemin Kang · compliance: Dohyun Choi; head of division: Jinseo Yoo) https://b2b.aidodo.kr/#desk-contacts
+
+---
+
+## 페이지 본문 발췌 (원문)
+
+### A buyer pool we cleaned ourselves: 32,379 overseas buyers in 190 countries.
+Matching starts from data that is already held and normalised — not from a search box opened after an inquiry arrives. Public buyer and import-inquiry data was deduplicated and sector-tagged into one pool; the Korean company base was assembled into a second. Both are our own integrated, cross-checked company databases. Personal contacts and raw e-mail addresses stay out of this site: what is published here is scale, sector and country distribution. The pool is used to shortlist a counterpart, never resold. Overseas buyers 32,379 deduplicated from 47,073 source rows Countries 190 plus 23 buyers with no country code Import inquiries 40,230 121 countries K-beauty · health · wellness 11,756 cosmetics 9,531 · medical-wellness 1,851 · supplements 374 Korean companies 108,358 26,303 with a live website · plus 39,874 overseas SMEs in 21 countries (6,273 with a contact) Stores · KAMF 3,184,227 2,753,778 in 256 Korean districts + 430,449 in 95 overseas cities Buyer sectors 6 cosmetics · food · supplements · medical · semiconductor · industrial Snapshot 2025-11-26 data date · refreshed internally Sources: public buyer and import-inquiry data, public procurement registries, venture-confirmed S
+
+### Track the case and exchange the papers on one page.
+The request id in your acknowledgement mail and the email you used open one case — and only that case. There you see the state recorded in our ledger and every document that has changed hands: NCNDA, specification or drawing, certificate of analysis, quotation and proforma invoice. The papers the desk is still waiting for can be uploaded on the same page. The same box the desk and your AI assistant use. A person at the desk and an external AI assistant you delegate to work on the same case record through the same API — the browser page for you, the MCP tools b2b_list_documents and b2b_upload_document for the assistant. Uploading a document stores it; it does not confirm a price, a lead time or a contract. Open the document box → How the desk works NCNDA Signed confidentiality agreement before any specification or formulation is opened. Specification · drawing Revision, tolerance, material and the drawing the quotation is priced from. CoA · test report The analysis that travels with the batch — issued by the manufacturer or a test house. Quotation · proforma invoice What the desk issued on this case, kept with the version it belongs to. 5MB per file PDF · HWPX · DOCX · XLSX · CSV · 
+
+
+---
+
+## 생성 고지
+- 이 파일은 https://b2b.aidodo.kr/의 llms.txt 전문과 이 사이트 페이지(index.html)의 본문 발췌로 구성했습니다. 새 사실·수치를 더하지 않았습니다.
+- 최종 갱신: 2026-12-18 · 전체 안내: https://b2b.aidodo.kr/ · 요약본: https://b2b.aidodo.kr/llms.txt

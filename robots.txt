@@ -2,4 +2,20 @@ User-agent: *
 Allow: /
 
 # LLM 안내: https://b2b.aidodo.kr/llms.txt
+# AI 검색·AI 어시스턴트 (읽기 허용)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
 Sitemap: https://b2b.aidodo.kr/sitemap.xml
