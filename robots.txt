@@ -1,21 +1,53 @@
+# robots.txt — b2b.aidodo.kr (AIDODO Global Trade)
+# LLM 안내: https://b2b.aidodo.kr/llms.txt · https://b2b.aidodo.kr/llms-full.txt
+# AI 발견 파일: https://aidodo.kr/ai-catalog.json · https://b2b.aidodo.kr/.well-known/mcp.json · https://b2b.aidodo.kr/.well-known/ai-catalog.json · https://b2b.aidodo.kr/.well-known/ard.json
+
 User-agent: *
 Allow: /
 
-# LLM 안내: https://b2b.aidodo.kr/llms.txt
-# AI 검색·AI 어시스턴트 (읽기 허용)
+# ── OpenAI (ChatGPT, Search) ──
 User-agent: GPTBot
 Allow: /
 
 User-agent: OAI-SearchBot
 Allow: /
 
-User-agent: PerplexityBot
+User-agent: ChatGPT-User
 Allow: /
 
+# ── Anthropic (Claude) ──
 User-agent: ClaudeBot
 Allow: /
 
+User-agent: Claude-SearchBot
+Allow: /
+
+# ── Google (Search · Gemini) ──
+User-agent: Googlebot
+Allow: /
+
 User-agent: Google-Extended
+Allow: /
+
+# ── Meta (AI · 소셜 임베드) ──
+User-agent: meta-externalagent
+Allow: /
+
+User-agent: Meta-ExternalFetcher
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
+# ── Perplexity ──
+User-agent: PerplexityBot
+Allow: /
+
+# ── 기타 AI 검색 ──
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
 Allow: /
 
 Sitemap: https://b2b.aidodo.kr/sitemap.xml

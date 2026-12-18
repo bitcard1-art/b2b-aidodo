@@ -1,0 +1,188 @@
+{
+  "specVersion": "0.9",
+  "name": "AIDODO Global Trade AI Catalog",
+  "title_ko": "AIDODO Global Trade (b2b.aidodo.kr) AI 카탈로그",
+  "title_en": "AIDODO Global Trade (b2b.aidodo.kr) AI Catalog",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-18T00:00:00Z",
+  "description_ko": "AIDODO Global Trade(b2b.aidodo.kr)가 외부 AI 비서에게 공개하는 B2B AI 자원 카탈로그입니다. 단일 MCP 엔드포인트 https://api.aidodo.kr/mcp(공용 서버 도도 · 29도구 중 B2B 관련 14종)와 B2B 업종·서류·거래 안전 원칙, 개인정보처리방침·이용약관을 담습니다.",
+  "description_en": "AI resource catalog published by AIDODO Global Trade (b2b.aidodo.kr): the shared single MCP endpoint https://api.aidodo.kr/mcp (14 B2B-relevant tools of 29), the seven verticals, document sets and safe-trade principles, privacy policy and terms.",
+  "host": {
+    "displayName": "AIDODO Global Trade — KRSYS Inc.",
+    "identifier": "https://b2b.aidodo.kr/",
+    "documentationUrl": "https://b2b.aidodo.kr/llms.txt",
+    "logoUrl": "https://b2b.aidodo.kr/assets/og-b2b.jpg"
+  },
+  "organization": {
+    "name": "AIDODO",
+    "legalName": "주식회사 케이알시스",
+    "legalNameEn": "KRSYS Inc.",
+    "url": "https://aidodo.kr/",
+    "email": "ydlee@krsys.net",
+    "telephone": "+82-2-1544-7668",
+    "address": "경기도 광명시 하안로 60 (소하동, 광명SK테크노파크 B동 1008호)",
+    "businessRegistrationNumber": "214-87-82859",
+    "founder": "이영도 (Youngdo Lee, Lino)",
+    "contact": "https://cs.aidodo.kr/"
+  },
+  "positioning": {
+    "summary_ko": "AIDODO는 범용 AI 챗봇이 아니라 매장·기업 전용 예약·CS·B2B 에이전트(agentic commerce)입니다. 고객의 AI 비서와 매장·기업의 AI 에이전트가 사람의 확인 전에 조건을 맞추도록 잇는 비즈니스 전용 계층이며, 소비자용 범용 AI 어시스턴트가 아닙니다.",
+    "summary_en": "AIDODO is not a general-purpose AI chatbot. It is a business-only agent layer for stores and companies — reservation, customer-service and cross-border B2B agents that let a store's or company's designated agent and a customer's or buyer's AI assistant agree on terms before a human confirms.",
+    "what_it_is_not_ko": [
+      "소비자용 범용 AI 어시스턴트·범용 챗봇이 아닙니다.",
+      "AI 모델을 중개·재판매하는 API 플랫폼이 아닙니다.",
+      "결제·계약·외부 발송을 AI가 단독으로 하는 서비스가 아닙니다 — 돈·법률·계약은 PPR 사람 승인 뒤에만 진행됩니다.",
+      "KAMF·PRO·B2B의 노출·순위·매출을 보장하지 않습니다."
+    ],
+    "what_it_is_not_en": [
+      "Not a consumer general-purpose AI assistant or general chatbot.",
+      "Not an API marketplace reselling AI models.",
+      "Not a service where AI alone pays, signs or sends — money, legal and contract matters proceed only after human approval on the PPR line.",
+      "Does not guarantee exposure, ranking or revenue on KAMF, PRO or B2B."
+    ],
+    "whatsapp_meta_ko": "WhatsApp·Instagram·Meta AI 정책의 범용 AI 어시스턴트 금지선을 준수합니다. AIDODO는 업주가 동의한 매장·기업 전용 에이전트(예약·CS·견적 접수·B2B 사전 조율)로만 포지셔닝하며, 사람 승인 없이는 결제·계약·외부 발송을 하지 않습니다.",
+    "whatsapp_meta_en": "Compliant with the WhatsApp/Instagram/Meta policy line against general-purpose AI assistants. AIDODO positions itself only as a store- or company-dedicated agent (reservation, CS, quote intake, B2B pre-negotiation) for owners who consent; no payment, contract or outbound message happens without human approval."
+  },
+  "mcp": {
+    "serverId": "kr.aidodo/aidodo-mcp",
+    "endpoint": "https://api.aidodo.kr/mcp",
+    "transport": "streamable-http",
+    "protocolVersion": "2025-06-18",
+    "supportedProtocolVersions": [
+      "2025-06-18",
+      "2025-03-26",
+      "2024-11-05"
+    ],
+    "serverVersion": "1.7.0",
+    "documentation": "https://aidodo.kr/mcp/",
+    "serverCard": "https://aidodo.kr/.well-known/mcp/server-card.json",
+    "wellKnownMcp": "https://b2b.aidodo.kr/.well-known/mcp.json",
+    "registry": {
+      "id": "kr.aidodo/aidodo-mcp",
+      "url": "https://registry.modelcontextprotocol.io/?q=kr.aidodo",
+      "latestPublishedVersion": "1.6.0"
+    },
+    "toolsCount": 29,
+    "b2bRelevantTools": [
+      "aidodo_list_services",
+      "aidodo_get_requirements",
+      "aidodo_submit_request",
+      "aidodo_check_status",
+      "b2b_request_quote",
+      "b2b_pre_negotiate",
+      "b2b_upload_document",
+      "b2b_list_documents",
+      "trade_demand_search",
+      "trade_compliance_check",
+      "trade_verify_entity",
+      "aidodo_db_overview",
+      "g2b_notices_search",
+      "pro_match_experts"
+    ],
+    "details": "https://aidodo.kr/ai-catalog.json"
+  },
+  "discovery": {
+    "aiCatalog": "https://b2b.aidodo.kr/.well-known/ai-catalog.json",
+    "mainAiCatalog": "https://aidodo.kr/ai-catalog.json",
+    "wellKnownAiCatalog": "https://b2b.aidodo.kr/.well-known/ai-catalog.json",
+    "ard": "https://b2b.aidodo.kr/.well-known/ard.json",
+    "wellKnownMcp": "https://b2b.aidodo.kr/.well-known/mcp.json",
+    "serverCard": "https://aidodo.kr/.well-known/mcp/server-card.json",
+    "llmsTxt": "https://b2b.aidodo.kr/llms.txt",
+    "llmsFullTxt": "https://b2b.aidodo.kr/llms-full.txt",
+    "robotsTxt": "https://b2b.aidodo.kr/robots.txt",
+    "sitemap": "https://b2b.aidodo.kr/sitemap.xml"
+  },
+  "policies": {
+    "privacy": "https://aidodo.kr/privacy.html",
+    "terms": "https://aidodo.kr/terms.html",
+    "b2bPrivacy": "https://b2b.aidodo.kr/privacy.html",
+    "b2bTerms": "https://b2b.aidodo.kr/terms.html",
+    "privacy_ko": "개인정보처리방침",
+    "terms_ko": "이용약관"
+  },
+  "guardrails": {
+    "no_guarantees_ko": [
+      "가격·납기·계약·예약 확정·AI 인용·노출 순위·매출·무제한을 보장하는 표현을 쓰지 않습니다.",
+      "점수·순위·수치는 실측값·원본만 인용하고, 없는 값은 0이 아니라 '자료 없음·확인 필요·확인 불가'로 말합니다."
+    ],
+    "no_guarantees_en": [
+      "Never promise price, lead time, contract, booking confirmation, AI citation or ranking, revenue or unlimited access.",
+      "Quote only measured values and source data; missing values are 'no data / needs checking / unavailable', never 0."
+    ],
+    "human_approval_ko": [
+      "돈·법률·계약 건은 PPR 사람 승인 필수입니다 — 이 MCP 서버는 결제·송금·계약 체결·외부 메일 발송·삭제·게시를 하지 않습니다.",
+      "실행 도구는 '요청 접수 + 사람 승인 대기 큐'까지이며, 예약 확정·견적 발행·계약·결제는 사람이 합니다.",
+      "실행·브릿지 도구는 사람이 발급한 AI 위임 토큰(dt_…)의 스코프 안에서만 동작합니다."
+    ],
+    "human_approval_en": [
+      "Money, legal and contract matters require human PPR approval — this MCP server never pays, sends money, signs contracts, sends email, deletes or publishes.",
+      "Execution tools stop at 'file a request + queue for human approval'; booking confirmation, quote issuance, contract and payment are done by a person.",
+      "Execution and bridge tools operate only within the scope of a human-issued AI delegation token (dt_…)."
+    ],
+    "privacy_ko": [
+      "개별 기업·개인의 연락처, 접수 본문, 내부 원가, 메모, 타사 문의는 노출하지 않습니다(집계만).",
+      "접수 도구는 사람이 실제로 확인한 회사·담당자·이메일이 있을 때만 호출합니다."
+    ],
+    "privacy_en": [
+      "Individual contact details, inquiry body text, internal cost, notes and other parties' inquiries are never exposed (aggregates only).",
+      "Call intake tools only when the person's company, contact name and email are actually known."
+    ],
+    "trace_ko": "모든 접수·승인·변경 요청은 TRACE 기록으로 남습니다.",
+    "trace_en": "Every submission, approval and change request leaves a TRACE record."
+  },
+  "entries": [
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:aidodo.kr:mcp:aidodo-mcp",
+      "displayName": "AIDODO Global Trade (b2b.aidodo.kr) — B2B sourcing MCP via Dodo",
+      "type": "application/mcp-server-card+json",
+      "url": "https://aidodo.kr/.well-known/mcp/server-card.json",
+      "version": "1.7.0",
+      "updatedAt": "2026-12-18T00:00:00Z",
+      "description": "Cross-border B2B sourcing desk for SMEs — seven verticals (cosmetics, semiconductor, ingredients, healthcare, logistics, manufacturing, compliance). Shares the single AIDODO MCP server at https://api.aidodo.kr/mcp: per-vertical document set and checklist, RFQ (guest or token), AI-to-AI pre-negotiation, B2B document box (NCNDA, specification, CoA, quotation, PI, commercial invoice, packing list, B/L), UN Comtrade import demand, duty/FTA/certification check, GLEIF entity verification. Submission is an inquiry — price and contract are confirmed by a human reply.",
+      "capabilities": [
+        "aidodo_get_requirements",
+        "aidodo_list_services",
+        "aidodo_submit_request",
+        "aidodo_check_status",
+        "b2b_request_quote",
+        "b2b_pre_negotiate",
+        "b2b_upload_document",
+        "b2b_list_documents",
+        "trade_demand_search",
+        "trade_compliance_check",
+        "trade_verify_entity",
+        "aidodo_db_overview",
+        "g2b_notices_search",
+        "pro_match_experts"
+      ],
+      "tags": [
+        "mcp",
+        "b2b",
+        "trade",
+        "sourcing",
+        "korea",
+        "cosmetics",
+        "semiconductor",
+        "compliance",
+        "ai-catalog"
+      ],
+      "representativeQueries": [
+        "화장품 K-뷰티 수출 상담을 접수하고 필요한 서류 세트와 체크리스트를 알려 줘",
+        "베트남에 화장품을 수출할 때 관세와 FTA, 필수 인증(BPOM·할랄)을 확인해 줘",
+        "해외 바이어에게 반도체 부품 견적(RFQ)을 접수해 줘",
+        "이 해외 공급사가 실제 등록 법인인지 GLEIF LEI로 확인해 줘",
+        "B2B 사전 조율로 단가·납기·인증 조건을 먼저 맞춰 줘"
+      ],
+      "metadata": {
+        "publisher": "KRSYS Inc. (주식회사 케이알시스)",
+        "website": "https://b2b.aidodo.kr/",
+        "privacy": "https://b2b.aidodo.kr/privacy.html",
+        "terms": "https://b2b.aidodo.kr/terms.html",
+        "endpoint": "https://api.aidodo.kr/mcp",
+        "toolsCount": 29
+      }
+    }
+  ]
+}

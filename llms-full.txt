@@ -1,6 +1,6 @@
 # AIDODO Global Trade — 글로벌 크로스보더 B2B 소싱 데스크 (llms.txt)
 # https://b2b.aidodo.kr/llms.txt
-# 최종 갱신: 2026-12-18 (FAQ 9문항 · FAQPage JSON-LD · hreflang ko/en/x-default 추가)
+# 최종 갱신: 2026-12-18 (FAQ 9문항 · FAQPage JSON-LD · hreflang ko/en/x-default 추가 · MCP 주소 https://api.aidodo.kr/mcp 통일 · 발견 파일·정책 링크)
 
 > AIDODO Global Trade(https://b2b.aidodo.kr/)는 **전 세계 중소기업을 위한 독립 크로스보더 B2B AI 소싱·수출입 데스크**입니다.
 > 국경 양쪽의 중소기업 — 사는 기업(바이어)과 파는 기업(제조사·공급사) — 을 같은 3단계 점검·NCNDA·TRACE 기록 위에서 연결합니다.
@@ -92,10 +92,12 @@ B2B 거래는 "무엇을 보고 믿고 돈을 보내는가"의 문제입니다. 
 
 ## MCP 서버 — AI 비서가 서류 세트 확인 후 바로 접수 (2026-12-11)
 
-> AIDODO Global Trade는 표준 MCP 서버를 공개합니다. 해외 바이어·공급사의 AI 비서가 업종별 서류 세트·체크리스트를 확인하고, 사람을 대신해 RFQ를 접수한 뒤 접수번호를 받아 갈 수 있습니다. 업종 enum(vertical)은 `cosmetics` · `semiconductor` · `ingredients` · `healthcare` · `logistics` · `manufacturing` · `compliance` 입니다.
+> AIDODO Global Trade는 AI 비서 연결 창구 **도도(Dodo)** 를 표준 MCP 서버로 공개합니다. 해외 바이어·공급사의 AI 비서가 업종별 서류 세트·체크리스트를 확인하고, 사람을 대신해 RFQ를 접수한 뒤 접수번호를 받아 갈 수 있습니다. 업종 enum(vertical)은 `cosmetics` · `semiconductor` · `ingredients` · `healthcare` · `logistics` · `manufacturing` · `compliance` 입니다.
 
-- MCP 주소: https://b2b-aidodo-api.onrender.com/mcp (Streamable HTTP · JSON-RPC 2.0)
-- 연결(Claude Code): `claude mcp add --transport http aidodo https://b2b-aidodo-api.onrender.com/mcp`
+- MCP 주소(단일): https://api.aidodo.kr/mcp (Streamable HTTP · JSON-RPC 2.0 · 서버 1.7.0 · 도구 29개)
+- 연결(Claude Code): `claude mcp add --transport http aidodo https://api.aidodo.kr/mcp`
+- 발견 파일: https://aidodo.kr/ai-catalog.json · https://b2b.aidodo.kr/.well-known/mcp.json · https://b2b.aidodo.kr/.well-known/ai-catalog.json · https://aidodo.kr/.well-known/mcp/server-card.json · MCP 안내 https://aidodo.kr/mcp/
+- 정책: 개인정보처리방침 https://b2b.aidodo.kr/privacy.html · 이용약관 https://b2b.aidodo.kr/terms.html (통합 허브: https://aidodo.kr/privacy.html · https://aidodo.kr/terms.html)
 - 도구:
   - `aidodo_get_requirements` — 업종별 접수 항목, 서류 세트(발급 주체·증명 내용·데스크 점검 항목), 체크리스트, 수입국 메모, 진행 순서, `market` 으로 수입국 필터
   - `aidodo_submit_request` — `platform: "b2b"` + 업종·목적국·수량·필요 시점으로 접수. 접수번호 반환
@@ -104,7 +106,7 @@ B2B 거래는 "무엇을 보고 믿고 돈을 보내는가"의 문제입니다. 
   - `b2b_upload_document` — 접수번호(request_id) + 접수에 쓴 email 로 그 건의 문서함에 NCNDA·사양서·CoA·견적서·PI·상업송장(commercial invoice)·포장명세서(packing list) 업로드(위임 토큰 없이 게스트 가능, 5MB, PDF/HWPX/DOCX/XLSX/CSV/PNG/JPG/TXT/MD)
   - `b2b_list_documents` — 그 건에서 오고 간 문서 목록(유형·발신자·파일명·크기·시각·다운로드 URL)
 - 접수 원칙: 1차 확인 KST 30분 · 공급사 단가·서류 검증 · NCNDA(소개 후 24개월) 후 소개와 가견적 PI(유효 14일). 접수는 문의이며 가격·계약은 사람의 회신으로 확정됩니다. 데스크는 제조사·수입자(Importer of Record)·등록 대행사가 아니고 인증서를 발급하지 않습니다.
-- English: The AIDODO Global Trade desk exposes an MCP server at https://b2b-aidodo-api.onrender.com/mcp (also https://api.aidodo.kr/mcp). The case document box is at https://b2b.aidodo.kr/status/ — a request id plus the inquiry email opens one case and lets the buyer and the desk exchange NCNDA, specification, CoA, quotation, proforma invoice, commercial invoice and packing list (5MB per file); AI assistants use `b2b_upload_document` and `b2b_list_documents` with the same pair. AI assistants can read the per-vertical document set and checklist, submit an RFQ on a person's behalf (`platform: "b2b"`, `vertical` one of cosmetics / semiconductor / ingredients / healthcare / logistics / manufacturing / compliance) and receive a case id. First reply within 30 minutes in KST business hours; NCNDA before any introduction; provisional PI valid 14 days. Submission is an inquiry — price and contract are confirmed by a human reply.
+- English: The AIDODO Global Trade desk uses the single AIDODO MCP server at https://api.aidodo.kr/mcp (Streamable HTTP · server 1.7.0 · 29 tools; discovery: https://b2b.aidodo.kr/.well-known/mcp.json and https://aidodo.kr/ai-catalog.json). The case document box is at https://b2b.aidodo.kr/status/ — a request id plus the inquiry email opens one case and lets the buyer and the desk exchange NCNDA, specification, CoA, quotation, proforma invoice, commercial invoice and packing list (5MB per file); AI assistants use `b2b_upload_document` and `b2b_list_documents` with the same pair. AI assistants can read the per-vertical document set and checklist, submit an RFQ on a person's behalf (`platform: "b2b"`, `vertical` one of cosmetics / semiconductor / ingredients / healthcare / logistics / manufacturing / compliance) and receive a case id. First reply within 30 minutes in KST business hours; NCNDA before any introduction; provisional PI valid 14 days. Submission is an inquiry — price and contract are confirmed by a human reply. Privacy: https://b2b.aidodo.kr/privacy.html · Terms: https://b2b.aidodo.kr/terms.html.
 
 ## AI 사전 조율 — AI-to-AI Pre-Negotiation (PANC × 피클) · 2026-12-12
 

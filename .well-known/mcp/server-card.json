@@ -1,0 +1,146 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "kr.aidodo/aidodo-mcp",
+  "title": "AIDODO — 9개 플랫폼 통합 MCP 서버 (도도 · Dodo)",
+  "description": "AIDODO by KRSYS Inc. — one Streamable HTTP MCP server for the nine AIDODO platforms (AXC, Cloud, BPO, B2B, PRO, Showcase, KAMF, Pay, GEO): read-only service/price lookup, real GEO citation tests, KAMF store search, UN Comtrade trade demand, duty/FTA/certification checks, GLEIF entity verification, Korea G2B tenders, database totals, and human-approved intake tools for store booking, B2B RFQ/pre-negotiation/documents, BPO tasks and company CS. Business-only store & company agents — not a general-purpose AI chatbot. No payment, contract or outbound message; money, legal and contract matters need a person's PPR approval.",
+  "version": "1.7.0",
+  "websiteUrl": "https://aidodo.kr/mcp/",
+  "documentationUrl": "https://aidodo.kr/mcp/",
+  "iconUrl": "https://aidodo.kr/assets/og-aidodo.jpg",
+  "icons": [
+    {
+      "src": "https://aidodo.kr/assets/og-aidodo.jpg",
+      "mimeType": "image/jpeg",
+      "sizes": [
+        "1200x630"
+      ]
+    }
+  ],
+  "protocolVersion": "2025-06-18",
+  "supportedProtocolVersions": [
+    "2025-06-18",
+    "2025-03-26",
+    "2024-11-05"
+  ],
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    }
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.aidodo.kr/mcp"
+    }
+  ],
+  "authentication": {
+    "required": false,
+    "schemes": [
+      "none",
+      "bearer"
+    ],
+    "note": "15 public tools need no token. 2 B2B intake tools accept guest access or a delegation token. 2 document-box tools use request_id + inquiry email. 9 bridge tools and 1 admin tool need a human-issued delegation token (dt_…) with a scope. No OAuth 2.0 authorization server is offered yet."
+  },
+  "policies": {
+    "privacy": "https://aidodo.kr/privacy.html",
+    "terms": "https://aidodo.kr/terms.html"
+  },
+  "discovery": {
+    "aiCatalog": "https://aidodo.kr/ai-catalog.json",
+    "wellKnownAiCatalog": "https://aidodo.kr/.well-known/ai-catalog.json",
+    "ard": "https://aidodo.kr/.well-known/ard.json",
+    "wellKnownMcp": "https://aidodo.kr/.well-known/mcp.json",
+    "serverCard": "https://aidodo.kr/.well-known/mcp/server-card.json",
+    "llmsTxt": "https://aidodo.kr/llms.txt",
+    "llmsFullTxt": "https://aidodo.kr/llms-full.txt",
+    "robotsTxt": "https://aidodo.kr/robots.txt",
+    "sitemap": "https://aidodo.kr/sitemap.xml",
+    "mcpGuide": "https://aidodo.kr/mcp/",
+    "b2bLlmsTxt": "https://b2b.aidodo.kr/llms.txt",
+    "b2bWellKnownMcp": "https://b2b.aidodo.kr/.well-known/mcp.json"
+  },
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "publisher": {
+        "name": "KRSYS Co., Ltd. (주식회사 케이알시스)",
+        "url": "https://aidodo.kr/"
+      },
+      "contact": "ydlee@krsys.net",
+      "languages": [
+        "ko",
+        "en"
+      ],
+      "toolsCount": 29,
+      "tools": [
+        "aidodo_list_services",
+        "aidodo_get_requirements",
+        "aidodo_submit_request",
+        "aidodo_check_status",
+        "geo_audit_site",
+        "geo_visibility_check",
+        "kamf_search_stores",
+        "kamf_book",
+        "b2b_request_quote",
+        "b2b_pre_negotiate",
+        "bpo_submit_task",
+        "showcase_memo_list",
+        "showcase_memo_save",
+        "pro_avatar_list",
+        "pro_sync_from_showcase",
+        "pro_match_experts",
+        "kamf_store_upsert",
+        "sales_pipeline_summary",
+        "sales_draft_opportunity",
+        "admin_overview",
+        "company_cs_inquire",
+        "company_sales_talk",
+        "trade_demand_search",
+        "trade_compliance_check",
+        "trade_verify_entity",
+        "g2b_notices_search",
+        "aidodo_db_overview",
+        "b2b_upload_document",
+        "b2b_list_documents"
+      ],
+      "categories": {
+        "platform_catalog": 2,
+        "intake_status": 2,
+        "geo": 2,
+        "kamf": 3,
+        "b2b": 4,
+        "bpo": 1,
+        "showcase": 2,
+        "pro": 3,
+        "sales_admin": 4,
+        "company_cs": 1,
+        "trade_procurement_db": 5
+      },
+      "readOnlyTools": 17,
+      "writeTools": 12,
+      "serverVersion": "1.7.0",
+      "registryId": "kr.aidodo/aidodo-mcp",
+      "source": "b2b-aidodo-api/src/mcp-server",
+      "positioning": {
+        "ko": "AIDODO는 범용 AI 챗봇이 아니라 매장·기업 전용 예약·CS·B2B 에이전트(agentic commerce)입니다. 고객의 AI 비서와 매장·기업의 AI 에이전트가 사람의 확인 전에 조건을 맞추도록 잇는 비즈니스 전용 계층이며, 소비자용 범용 AI 어시스턴트가 아닙니다.",
+        "en": "AIDODO is not a general-purpose AI chatbot. It is a business-only agent layer for stores and companies — reservation, customer-service and cross-border B2B agents that let a store's or company's designated agent and a customer's or buyer's AI assistant agree on terms before a human confirms."
+      },
+      "guardrails": {
+        "ko": [
+          "가격·납기·계약·예약 확정·AI 인용·노출 순위·매출·무제한을 보장하는 표현을 쓰지 않습니다.",
+          "점수·순위·수치는 실측값·원본만 인용하고, 없는 값은 0이 아니라 '자료 없음·확인 필요·확인 불가'로 말합니다.",
+          "돈·법률·계약 건은 PPR 사람 승인 필수입니다 — 이 MCP 서버는 결제·송금·계약 체결·외부 메일 발송·삭제·게시를 하지 않습니다.",
+          "실행 도구는 '요청 접수 + 사람 승인 대기 큐'까지이며, 예약 확정·견적 발행·계약·결제는 사람이 합니다.",
+          "실행·브릿지 도구는 사람이 발급한 AI 위임 토큰(dt_…)의 스코프 안에서만 동작합니다."
+        ],
+        "en": [
+          "Never promise price, lead time, contract, booking confirmation, AI citation or ranking, revenue or unlimited access.",
+          "Quote only measured values and source data; missing values are 'no data / needs checking / unavailable', never 0.",
+          "Money, legal and contract matters require human PPR approval — this MCP server never pays, sends money, signs contracts, sends email, deletes or publishes.",
+          "Execution tools stop at 'file a request + queue for human approval'; booking confirmation, quote issuance, contract and payment are done by a person.",
+          "Execution and bridge tools operate only within the scope of a human-issued AI delegation token (dt_…)."
+        ]
+      },
+      "updated": "2026-12-18"
+    }
+  }
+}
