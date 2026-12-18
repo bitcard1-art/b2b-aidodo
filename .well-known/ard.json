@@ -122,14 +122,16 @@
     ],
     "privacy_ko": [
       "개별 기업·개인의 연락처, 접수 본문, 내부 원가, 메모, 타사 문의는 노출하지 않습니다(집계만).",
-      "접수 도구는 사람이 실제로 확인한 회사·담당자·이메일이 있을 때만 호출합니다."
+      "접수 도구는 사람이 실제로 확인한 회사·담당자·이메일이 있을 때만 호출합니다.",
+      "익명(무토큰) 호출 응답은 이메일·휴대전화·개인 전화번호를 마스킹하고 has_contact / contact_channel(\"aidodo_cs_or_panc\")로 가립니다. 원문은 허용된 위임 토큰 스코프나 관리자(admin:read)에게만 돌려줍니다."
     ],
     "privacy_en": [
       "Individual contact details, inquiry body text, internal cost, notes and other parties' inquiries are never exposed (aggregates only).",
-      "Call intake tools only when the person's company, contact name and email are actually known."
+      "Call intake tools only when the person's company, contact name and email are actually known.",
+      "Anonymous responses mask personal email addresses and phone numbers and expose only has_contact / contact_channel (\"aidodo_cs_or_panc\"); raw contacts are returned only to an authorised delegation-token scope or an admin token."
     ],
-    "trace_ko": "모든 접수·승인·변경 요청은 TRACE 기록으로 남습니다.",
-    "trace_en": "Every submission, approval and change request leaves a TRACE record."
+    "trace_ko": "모든 접수·승인·변경 요청은 TRACE 기록으로 남습니다. /mcp 차단(IP·세션 한도·이상 호출·과대 배치)도 TRACE(mcp_tool_calls)에 남습니다.",
+    "trace_en": "Every submission, approval and change request leaves a TRACE record. Rate-limit and abuse-guard blocks on /mcp are also recorded in TRACE (mcp_tool_calls)."
   },
   "entries": [
     {

@@ -39,7 +39,7 @@
       "none",
       "bearer"
     ],
-    "note": "15 public tools need no token. 2 B2B intake tools accept guest access or a delegation token. 2 document-box tools use request_id + inquiry email. 9 bridge tools and 1 admin tool need a human-issued delegation token (dt_…) with a scope. No OAuth 2.0 authorization server is offered yet."
+    "note": "14 public tools need no token. 2 B2B intake tools accept guest access or a delegation token. 2 document-box tools use request_id + inquiry email. 10 delegation-token tools (incl. company_sales_talk, scope sales:draft) and 1 admin tool need a human-issued delegation token (dt_…) with a scope. Anonymous responses mask personal email addresses and phone numbers (has_contact / contact_channel = aidodo_cs_or_panc); raw contacts need an authorised delegation token or admin token. Money, legal, contract and outbound-send execution is refused with forbidden_action and needs human PPR approval. /mcp has per-IP/per-session rate limits and an abuse guard recorded in TRACE (mcp_tool_calls). No OAuth 2.0 authorization server is offered yet."
   },
   "policies": {
     "privacy": "https://aidodo.kr/privacy.html",
