@@ -3,7 +3,7 @@
   "name": "kr.aidodo/aidodo-mcp",
   "title": "AIDODO — 9개 플랫폼 통합 MCP 서버 (도도 · Dodo)",
   "description": "AIDODO by KRSYS Inc. — one Streamable HTTP MCP server for the nine AIDODO platforms (AXC, Cloud, BPO, B2B, PRO, Showcase, KAMF, Pay, GEO): read-only service/price lookup, real GEO citation tests, KAMF store search, UN Comtrade trade demand, duty/FTA/certification checks, GLEIF entity verification, Korea G2B tenders, database totals, and human-approved intake tools for store booking, B2B RFQ/pre-negotiation/documents, BPO tasks and company CS. Business-only store & company agents — not a general-purpose AI chatbot. No payment, contract or outbound message; money, legal and contract matters need a person's PPR approval.",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "websiteUrl": "https://aidodo.kr/mcp/",
   "documentationUrl": "https://aidodo.kr/mcp/",
   "iconUrl": "https://aidodo.kr/assets/og-aidodo.jpg",
@@ -39,7 +39,7 @@
       "none",
       "bearer"
     ],
-    "note": "14 public tools need no token. 2 B2B intake tools accept guest access or a delegation token. 2 document-box tools use request_id + inquiry email. 10 delegation-token tools (incl. company_sales_talk, scope sales:draft) and 1 admin tool need a human-issued delegation token (dt_…) with a scope. Anonymous responses mask personal email addresses and phone numbers (has_contact / contact_channel = aidodo_cs_or_panc); raw contacts need an authorised delegation token or admin token. Money, legal, contract and outbound-send execution is refused with forbidden_action and needs human PPR approval. /mcp has per-IP/per-session rate limits and an abuse guard recorded in TRACE (mcp_tool_calls). No OAuth 2.0 authorization server is offered yet."
+    "note": "19 public tools (incl. 5 PANC) need no token. 2 B2B intake tools accept guest access or a delegation token. 2 document-box tools use request_id + inquiry email. 10 delegation-token tools (incl. company_sales_talk, scope sales:draft) and 1 admin tool need a human-issued delegation token (dt_…) with a scope. Anonymous responses mask personal email addresses and phone numbers (has_contact / contact_channel = aidodo_cs_or_panc); raw contacts need an authorised delegation token or admin token. Money, legal, contract and outbound-send execution is refused with forbidden_action and needs human PPR approval. /mcp has per-IP/per-session rate limits and an abuse guard recorded in TRACE (mcp_tool_calls). No OAuth 2.0 authorization server is offered yet."
   },
   "policies": {
     "privacy": "https://aidodo.kr/privacy.html",
@@ -70,7 +70,7 @@
         "ko",
         "en"
       ],
-      "toolsCount": 29,
+      "toolsCount": 34,
       "tools": [
         "aidodo_list_services",
         "aidodo_get_requirements",
@@ -100,7 +100,12 @@
         "g2b_notices_search",
         "aidodo_db_overview",
         "b2b_upload_document",
-        "b2b_list_documents"
+        "b2b_list_documents",
+        "panc_card_lookup",
+        "panc_consult",
+        "panc_pre_negotiate",
+        "panc_meeting_request",
+        "panc_check_status"
       ],
       "categories": {
         "platform_catalog": 2,
@@ -117,7 +122,7 @@
       },
       "readOnlyTools": 17,
       "writeTools": 12,
-      "serverVersion": "1.7.0",
+      "serverVersion": "1.8.0",
       "registryId": "kr.aidodo/aidodo-mcp",
       "source": "b2b-aidodo-api/src/mcp-server",
       "positioning": {

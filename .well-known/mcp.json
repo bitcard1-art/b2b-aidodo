@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "kr.aidodo/aidodo-mcp",
   "title": "AIDODO Global Trade — B2B 소싱·수출입 MCP (공용 서버 도도 · Dodo)",
-  "description": "AIDODO Global Trade (b2b.aidodo.kr) uses the same single AIDODO MCP server at https://api.aidodo.kr/mcp. For B2B buyers and suppliers: aidodo_get_requirements (per-vertical document set and checklist), b2b_request_quote (RFQ; guest or delegation token), b2b_pre_negotiate (AI-to-AI pre-negotiation), b2b_upload_document and b2b_list_documents (document box by request id + email), trade_demand_search (UN Comtrade), trade_compliance_check (duty/FTA/certifications), trade_verify_entity (GLEIF LEI), aidodo_check_status. 29 tools in total. Submission is an inquiry — price and contract are confirmed by a human reply. Not a general-purpose AI chatbot.",
-  "version": "1.7.0",
+  "description": "AIDODO Global Trade (b2b.aidodo.kr) uses the same single AIDODO MCP server at https://api.aidodo.kr/mcp. For B2B buyers and suppliers: aidodo_get_requirements (per-vertical document set and checklist), b2b_request_quote (RFQ; guest or delegation token), b2b_pre_negotiate (AI-to-AI pre-negotiation), b2b_upload_document and b2b_list_documents (document box by request id + email), trade_demand_search (UN Comtrade), trade_compliance_check (duty/FTA/certifications), trade_verify_entity (GLEIF LEI), aidodo_check_status. 34 tools in total. Submission is an inquiry — price and contract are confirmed by a human reply. Not a general-purpose AI chatbot.",
+  "version": "1.8.0",
   "protocolVersion": "2025-06-18",
   "supportedProtocolVersions": [
     "2025-06-18",
@@ -30,7 +30,7 @@
   "llmsTxt": "https://b2b.aidodo.kr/llms.txt",
   "llmsFullTxt": "https://b2b.aidodo.kr/llms-full.txt",
   "tools": {
-    "count": 29,
+    "count": 34,
     "countVerifiedAt": "2026-12-18",
     "list": [
       "aidodo_list_services",
@@ -61,7 +61,12 @@
       "g2b_notices_search",
       "aidodo_db_overview",
       "b2b_upload_document",
-      "b2b_list_documents"
+      "b2b_list_documents",
+      "panc_card_lookup",
+      "panc_consult",
+      "panc_pre_negotiate",
+      "panc_meeting_request",
+      "panc_check_status"
     ],
     "b2b_relevant": [
       "aidodo_list_services",
@@ -79,7 +84,9 @@
       "g2b_notices_search",
       "pro_match_experts"
     ],
-    "details": "https://b2b.aidodo.kr/ai-catalog.json"
+    "details": "https://b2b.aidodo.kr/ai-catalog.json",
+    "readOnly": 19,
+    "write": 15
   },
   "authentication": {
     "required": false,
@@ -101,11 +108,17 @@
       "trade_compliance_check",
       "trade_verify_entity",
       "g2b_notices_search",
-      "aidodo_db_overview"
+      "aidodo_db_overview",
+      "panc_card_lookup",
+      "panc_consult",
+      "panc_pre_negotiate",
+      "panc_meeting_request",
+      "panc_check_status"
     ],
     "guest_tools": [
       "b2b_request_quote",
-      "b2b_pre_negotiate"
+      "b2b_pre_negotiate",
+      "panc_pre_negotiate"
     ],
     "case_key_tools": [
       "b2b_upload_document",
@@ -140,7 +153,7 @@
     "ko": "AIDODO는 범용 AI 챗봇이 아니라 매장·기업 전용 예약·CS·B2B 에이전트(agentic commerce)입니다. 고객의 AI 비서와 매장·기업의 AI 에이전트가 사람의 확인 전에 조건을 맞추도록 잇는 비즈니스 전용 계층이며, 소비자용 범용 AI 어시스턴트가 아닙니다.",
     "en": "AIDODO is not a general-purpose AI chatbot. It is a business-only agent layer for stores and companies — reservation, customer-service and cross-border B2B agents that let a store's or company's designated agent and a customer's or buyer's AI assistant agree on terms before a human confirms."
   },
-  "updatedAt": "2026-12-18T00:00:00Z",
+  "updatedAt": "2026-12-18",
   "hubCatalog": "https://aidodo.kr/ai-catalog.json",
   "wellKnownAiCatalog": "https://b2b.aidodo.kr/.well-known/ai-catalog.json",
   "ard": "https://b2b.aidodo.kr/.well-known/ard.json",
