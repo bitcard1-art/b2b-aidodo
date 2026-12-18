@@ -26,7 +26,7 @@
   "websiteUrl": "https://b2b.aidodo.kr/",
   "documentationUrl": "https://aidodo.kr/mcp/",
   "serverCard": "https://aidodo.kr/.well-known/mcp/server-card.json",
-  "aiCatalog": "https://aidodo.kr/ai-catalog.json",
+  "aiCatalog": "https://b2b.aidodo.kr/ai-catalog.json",
   "llmsTxt": "https://b2b.aidodo.kr/llms.txt",
   "llmsFullTxt": "https://b2b.aidodo.kr/llms-full.txt",
   "tools": {
@@ -79,7 +79,7 @@
       "g2b_notices_search",
       "pro_match_experts"
     ],
-    "details": "https://aidodo.kr/ai-catalog.json"
+    "details": "https://b2b.aidodo.kr/ai-catalog.json"
   },
   "authentication": {
     "required": false,
@@ -87,24 +87,48 @@
       "none",
       "bearer"
     ],
-    "contact_privacy": "Anonymous responses mask personal email addresses and phone numbers and expose only has_contact / contact_channel (aidodo_cs_or_panc); raw contacts require an authorised delegation-token scope or an admin token.",
-    "forbidden_execution": "Arguments requesting direct payment, approval, signing, sending or publishing are refused with forbidden_action; money, legal and contract matters need human PPR approval.",
-    "abuse_guard": "Per-IP and per-session rate limits plus an abuse guard for unknown-tool probes, oversized batches and malformed payloads; blocks are recorded in TRACE (mcp_tool_calls).",
+    "public_tools": [
+      "aidodo_list_services",
+      "aidodo_get_requirements",
+      "aidodo_submit_request",
+      "aidodo_check_status",
+      "geo_audit_site",
+      "geo_visibility_check",
+      "kamf_search_stores",
+      "pro_match_experts",
+      "company_cs_inquire",
+      "trade_demand_search",
+      "trade_compliance_check",
+      "trade_verify_entity",
+      "g2b_notices_search",
+      "aidodo_db_overview"
+    ],
+    "guest_tools": [
+      "b2b_request_quote",
+      "b2b_pre_negotiate"
+    ],
+    "case_key_tools": [
+      "b2b_upload_document",
+      "b2b_list_documents"
+    ],
     "delegation_token_tools": [
       "kamf_book",
       "bpo_submit_task",
-      "company_sales_talk",
       "showcase_memo_list",
       "showcase_memo_save",
       "pro_avatar_list",
       "pro_sync_from_showcase",
       "kamf_store_upsert",
       "sales_pipeline_summary",
-      "sales_draft_opportunity"
+      "sales_draft_opportunity",
+      "company_sales_talk"
     ],
     "admin_token_tools": [
       "admin_overview"
-    ]
+    ],
+    "contact_privacy": "Anonymous responses mask personal email addresses and phone numbers and expose only has_contact / contact_channel (aidodo_cs_or_panc); raw contacts require an authorised delegation-token scope or an admin token.",
+    "forbidden_execution": "Arguments requesting direct payment, approval, signing, sending or publishing are refused with forbidden_action; money, legal and contract matters need human PPR approval.",
+    "abuse_guard": "Per-IP and per-session rate limits plus an abuse guard for unknown-tool probes, oversized batches and malformed payloads; blocks are recorded in TRACE (mcp_tool_calls)."
   },
   "policies": {
     "privacy": "https://b2b.aidodo.kr/privacy.html",
@@ -116,5 +140,14 @@
     "ko": "AIDODO는 범용 AI 챗봇이 아니라 매장·기업 전용 예약·CS·B2B 에이전트(agentic commerce)입니다. 고객의 AI 비서와 매장·기업의 AI 에이전트가 사람의 확인 전에 조건을 맞추도록 잇는 비즈니스 전용 계층이며, 소비자용 범용 AI 어시스턴트가 아닙니다.",
     "en": "AIDODO is not a general-purpose AI chatbot. It is a business-only agent layer for stores and companies — reservation, customer-service and cross-border B2B agents that let a store's or company's designated agent and a customer's or buyer's AI assistant agree on terms before a human confirms."
   },
-  "updatedAt": "2026-12-18T00:00:00Z"
+  "updatedAt": "2026-12-18T00:00:00Z",
+  "hubCatalog": "https://aidodo.kr/ai-catalog.json",
+  "wellKnownAiCatalog": "https://b2b.aidodo.kr/.well-known/ai-catalog.json",
+  "ard": "https://b2b.aidodo.kr/.well-known/ard.json",
+  "site": {
+    "host": "b2b.aidodo.kr",
+    "url": "https://b2b.aidodo.kr/",
+    "role_ko": "AIDODO Global Trade — 전 세계 중소기업을 위한 크로스보더 B2B 소싱·수출입 데스크. 7대 업종(화장품·반도체·원료·헬스케어·물류·제조·인증), RFQ·AI 사전 협상·문서함·무역 데이터·인증 조회.",
+    "role_en": "AIDODO Global Trade — cross-border B2B sourcing desk for SMEs worldwide: seven verticals (cosmetics, semiconductor, ingredients, healthcare, logistics, manufacturing, compliance), RFQ, AI-to-AI pre-negotiation, document box, trade data and certification checks."
+  }
 }
