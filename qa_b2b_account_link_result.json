@@ -104,6 +104,21 @@
    "name": "C4 저장 선택 en → EN 유지",
    "ok": true,
    "detail": "en"
+  },
+  {
+   "name": "E1 비관리자 로그인 → 위젯 버튼 'B2B MY'",
+   "ok": true,
+   "detail": "김공김공급B2B MYB2B 공급(판매)"
+  },
+  {
+   "name": "E2 비관리자 위젯 메뉴 — B2B MY·계정 설정·전체 서비스 보기·로그아웃",
+   "ok": true,
+   "detail": "['B2B MY', '계정 설정', '전체 서비스 보기 →', '로그아웃']"
+  },
+  {
+   "name": "E3 서비스 MY 나열·역할 그리드 없음",
+   "ok": true,
+   "detail": "[]"
   }
  ],
  "fail": [],

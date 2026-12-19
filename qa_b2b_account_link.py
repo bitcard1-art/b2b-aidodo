@@ -54,15 +54,17 @@ def main():
     with sync_playwright() as p:
         browser = p.chromium.launch(executable_path=CHROME, args=["--no-sandbox", "--disable-dev-shm-usage"])
 
-        def new_page(authed, vp=None, locale="ko-KR"):
+        def new_page(authed, vp=None, locale="ko-KR", admin=True):
             ctx = browser.new_context(viewport=vp or {"width": 1440, "height": 900}, device_scale_factor=1, locale=locale)
             page = ctx.new_page()
             page.on("console", lambda m: res["console_errors"].append(m.text[:200]) if (m.type == "error" and "status of 401" not in m.text) else None)
             page.on("pageerror", lambda e: res["page_errors"].append(str(e)[:200]))
             page.route("**/assets/account-widget.js*", lambda r, q=None: r.fulfill(status=200, content_type="application/javascript", body=WIDGET))
             page.route("**/v1/account/session*", lambda r, q=None: r.fulfill(status=200, content_type="application/json", body=json.dumps(
-                {"authenticated": True, "user": {"name": "이영도", "email": "bitcard1@gmail.com", "isAdmin": True, "role": "admin"},
-                 "roles": ["admin", "supplier", "buyer"], "canTestAllRoles": True} if authed else {"authenticated": False})))
+                ({"authenticated": True, "user": {"name": "이영도", "email": "bitcard1@gmail.com", "isAdmin": True, "role": "admin"},
+                  "roles": ["admin", "supplier", "buyer"], "canTestAllRoles": True} if admin else
+                 {"authenticated": True, "user": {"name": "김공급", "email": "supply@example.com", "isAdmin": False, "role": "supplier"},
+                  "roles": ["supplier"], "activeRole": "supplier"}) if authed else {"authenticated": False})))
             page.route("**/v1/account/config*", lambda r, q=None: r.fulfill(status=200, content_type="application/json", body=json.dumps({"site": "aidodo"})))
             page.route("**/v1/account/tax-profile*", lambda r, q=None: r.fulfill(status=200, content_type="application/json", body=json.dumps({"ok": True, "profile": None})))
             page.route("**/v1/b2b/pre-negotiation/**", lambda r, q=None: r.fulfill(status=200, content_type="application/json", body=json.dumps({"ok": True, "presets": [], "items": []})))
@@ -124,6 +126,21 @@ def main():
         page.goto(f"http://127.0.0.1:{PORT}/cosmetics/index.html", wait_until="domcontentloaded", timeout=60000)
         page.wait_for_timeout(1200)
         check("C4 저장 선택 en → EN 유지", page.evaluate("document.documentElement.lang") == "en", page.evaluate("document.documentElement.lang"))
+        ctx.close()
+
+        # ── E. 일반 회원(비관리자) — 위젯 단순 메뉴 + B2B MY 표기 ──
+        ctx, page = new_page(True, locale="ko-KR", admin=False)
+        page.goto(f"http://127.0.0.1:{PORT}/index.html", wait_until="domcontentloaded", timeout=60000)
+        page.wait_for_timeout(1700)
+        wbtn = page.evaluate("() => { const r=document.getElementById('aidodoAccount').shadowRoot; const b=r && r.querySelector('.aw-btn'); return b ? b.textContent.trim() : null; }")
+        check("E1 비관리자 로그인 → 위젯 버튼 'B2B MY'", wbtn is not None and "B2B MY" in wbtn, wbtn)
+        page.evaluate("() => { const r=document.getElementById('aidodoAccount').shadowRoot; r.querySelector('.aw-btn').click(); }")
+        page.wait_for_timeout(350)
+        menu = page.evaluate("""() => { const p=document.querySelector('[data-aidodo-account-portal]'); const r=p && p.shadowRoot; const m=r && r.querySelector('.aw-menu'); if(!m||m.hidden) return null;
+            return {items:[...m.querySelectorAll('a.aw-item, button.aw-item')].map(x=>x.textContent.trim()), text:m.innerText, secs:[...m.querySelectorAll('.aw-sec')].map(x=>x.textContent.trim())}; }""")
+        check("E2 비관리자 위젯 메뉴 — B2B MY·계정 설정·전체 서비스 보기·로그아웃", menu is not None and menu["items"] == ["B2B MY", "계정 설정", "전체 서비스 보기 →", "로그아웃"], menu["items"] if menu else None)
+        check("E3 서비스 MY 나열·역할 그리드 없음", menu is not None and not menu["secs"] and "서비스 MY" not in menu["text"], menu["secs"] if menu else None)
+        page.screenshot(path=os.path.join(OUT, "b2b-widget-member-1440.png"))
         ctx.close()
 
         browser.close()
