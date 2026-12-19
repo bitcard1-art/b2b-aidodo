@@ -1,0 +1,158 @@
+{
+ "checks": [
+  {
+   "name": "A1 /my/ 통합 제목·칩",
+   "ok": true,
+   "detail": "AIDODO\nB2B · My B2B MY\n공급 + 바이어 통합\n김대표\nKO\nEN\n계정\nB2B 홈\n내 B2B MY\n\n한 계정으로 공급(판매·단가표·견적 제출·수주)과 바이어(구매·견적 요청·견적 수신·발주)를 한 화면에서 함께 봅니다.\n\n새로고침\n통합 현황\n공급 · 판매\n1\n바이어 · 구매\n1\n공급 · 판매\n\n내 제품·MOQ·내부 하한가, 내 업종 바이어 R"
+  },
+  {
+   "name": "A2 탭 3개",
+   "ok": true,
+   "detail": "['통합 현황', '공급 · 판매\\n1', '바이어 · 구매\\n1']"
+  },
+  {
+   "name": "A3 통합 현황 — 공급·바이어 두 카드",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A4 공급 카드 수치(단가표 1 · 맞는 RFQ 2)",
+   "ok": true,
+   "detail": "공급 · 판매\n\n내 제품·MOQ·내부 하한가, 내 업종 바이어 RFQ, 견적 제출·수주 상태\n\n내 단가표\n1\n등록된 SKU\n맞는 바이어 RFQ\n2\n내 업종 기준\n새 RFQ\n1\n아직 응답 전\nK-Beauty & Cosmetics · VN\n바**** · 5000 개 · 내용 있음\n접수\n2026-12-17\n연락처 비공개\nK-Beauty & Cosmetics · "
+  },
+  {
+   "name": "A5 바이어 카드 수치(내 RFQ 1)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A6 진행 상태 — 공급·바이어 모두",
+   "ok": true,
+   "detail": "공급 · 판매\n\n내 제품·MOQ·내부 하한가, 내 업종 바이어 RFQ, 견적 제출·수주 상태\n\n내 단가표\n1\n등록된 SKU\n맞는 바이어 RFQ\n2\n내 업종 기준\n새 RFQ\n1\n아직 응답 전\nK-Beauty & Cosmetics · VN\n바**** · 5000 개 · 내용 있음\n접수\n2026-12-17\n연락처 비공개\nK-Beauty & Cosmetics · ID\n수**** · 2000 개\n검토 중\n2026-12-16\n연락처 비공개\n공급 화면 열기 →\n바이어 · 구매\n\n내 견적 요청(RFQ), 견적 수신·진행 상태, 공개 단가 밴드, "
+  },
+  {
+   "name": "A7 b2b 데스크 바로가기 링크",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A8 1440 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 1440, 'iw': 1440}"
+  },
+  {
+   "name": "B1 공급 탭 — 단가표·하한가(내부)·RFQ",
+   "ok": true,
+   "detail": "내 단가표\n1\n등록된 SKU\n맞는 바이어 RFQ\n2\n내 업종 기준\n새 RFQ\n1\n아직 응답 전\n응답 검토\n1\n1차 검토 중\n내 단가표 (내부 하한가 포함)\n공급사 전용\n하한가·목표마진은 공급사에게만 표시됩니다\nSKU\t제품\tMOQ\t공개 단가(FOB)\t내부 하한가\t리드타임\t비고\n\nQA-COS-001 DEMO\n\t\n수분 크림 50ml\nMoisture Barrier Cream 50ml\n\t\n3,000\n\t\n3,000 → $2.40 · 10,000 → $1."
+  },
+  {
+   "name": "B2 tab 전환 URL ?section=supply",
+   "ok": true,
+   "detail": "http://127.0.0.1:8132/my/?section=supply"
+  },
+  {
+   "name": "B3 1440 공급 탭 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 1440, 'iw': 1440}"
+  },
+  {
+   "name": "C1 바이어 탭 — 내 RFQ·진행 단계",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "C2 공개 단가 밴드·하한가 없음",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "C3 1440 바이어 탭 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 1440, 'iw': 1440}"
+  },
+  {
+   "name": "D1 /supplier/ → 통합 데스크 열림(공급 기본)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "D2 /supplier/ 에서도 바이어 탭 존재",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "D3 /buyer/ → 통합 데스크 열림(바이어 기본)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "D4 /buyer/ 에서도 공급 탭 존재",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "E1 비로그인 → 로그인 게이트",
+   "ok": true,
+   "detail": "🔒\n로그인이 필요합니다\n\nAIDODO 통합 계정으로 로그인하면 내 B2B MY(공급+바이어 통합)가 열립니다. 로그인 후 이 화면으로 바로 돌아옵니다.\n\n로그인하고 내 B2B MY 열기"
+  },
+  {
+   "name": "F1 바이어 역할 없음 → 추가 버튼",
+   "ok": true,
+   "detail": "공급 · 판매\n\n내 제품·MOQ·내부 하한가, 내 업종 바이어 RFQ, 견적 제출·수주 상태\n\n내 단가표\n1\n등록된 SKU\n맞는 바이어 RFQ\n2\n내 업종 기준\n새 RFQ\n1\n아직 응답 전\nK-Beauty & Cosmetics · VN\n바**** · 5000 개 · 내용 있음\n접수\n2026-12-17\n연락처 비공개\nK-Beauty & Cosmetics · ID\n수**** · 2000 개\n검토 중\n2026-12-16\n연락처 비공개\n공급 화면 열기"
+  },
+  {
+   "name": "F2 역할 추가 후 바이어 카드 열림",
+   "ok": true,
+   "detail": "바이어 · 구매\n\n내 견적 요청(RFQ), 견적 수신·진행 상태, 공개 단가 밴드, 샘플·선적\n\n내 견적 요청\n1\n내가 접수한 RFQ\n회신 받은 견적\n1\n견적·성사\n샘플\n0\n요청·발송\nK-Beauty & Cosmetics · 베트남\n1000 개 · 세럼 견적 요청합니다.\n견적 회신\n2026-12-18\n바이어 화면 열기 →"
+  },
+  {
+   "name": "G1 관리자 미리보기 배지",
+   "ok": true,
+   "detail": "내 B2B MY 관리자 미리보기\n\n한 계정으로 공급(판매·단가표·견적 제출·수주)과 바이어(구매·견적 요청·견적 수신·발주)를 한 화면에서 함께 봅니다.\n\n새로고침"
+  },
+  {
+   "name": "G2 EN 제목·탭",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "H 390 overview 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 390, 'iw': 390}"
+  },
+  {
+   "name": "H 390 overview 배지 카드 경계 넘침 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "H 390 supply 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 390, 'iw': 390}"
+  },
+  {
+   "name": "H 390 supply 배지 카드 경계 넘침 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "H 390 buy 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 390, 'iw': 390}"
+  },
+  {
+   "name": "H 390 buy 배지 카드 경계 넘침 0",
+   "ok": true,
+   "detail": "[]"
+  }
+ ],
+ "fail": [],
+ "console_errors": [],
+ "expected_console": [
+  "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+  "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+  "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+ ],
+ "page_errors": [],
+ "ok": true
+}

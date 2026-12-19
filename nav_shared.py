@@ -28,6 +28,7 @@ VERTICALS = [
 ]
 
 DESK = [
+    ("my", "/my/", "내 B2B MY · 공급+바이어", "My B2B MY · supply + buy"),
     ("pre-negotiation", "/#pre-negotiation", "AI 사전 조율", "AI pre-negotiation"),
     ("safety", "/safety/", "안전거래 표준", "Safe-trade standard"),
     ("guide", "/guide/", "이용안내", "How it works"),

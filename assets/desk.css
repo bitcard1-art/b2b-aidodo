@@ -154,3 +154,61 @@ footer.site .inner{max-width:1180px;margin:0 auto;display:flex;gap:12px;flex-wra
   .chip{font-size:10px;padding:3px 7px}
   .brand .bn{font-size:14px}
 }
+
+/* ══ 내 B2B MY — 공급 + 바이어 통합 데스크 ═══════════════════ */
+.um-tabs{display:flex;gap:4px;background:#eef2f8;border-radius:12px;padding:4px;margin:0 0 16px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;max-width:100%}
+.um-tabs::-webkit-scrollbar{display:none}
+.um-tabs button{flex:1 0 auto;border:0;background:transparent;border-radius:9px;padding:9px 12px;font-size:12.5px;font-weight:750;color:#4b5b76;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.um-tabs button.on{background:#fff;color:var(--navy);box-shadow:0 1px 2px rgba(16,30,56,.10)}
+.um-tabs button .umtab-n{font-size:10.5px;font-weight:800;background:#dfe7f4;color:#33415c;border-radius:6px;padding:1px 6px;flex:none}
+.um-tabs button.on .umtab-n{background:var(--acc);color:#fff}
+.um-tabs button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.um-panel{min-width:0}
+.um-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:14px}
+.um-side{display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.um-side-head{padding:14px 16px 10px;border-bottom:1px solid var(--line-2)}
+.um-side-tag{display:inline-flex;align-items:center;font-size:11px;font-weight:800;letter-spacing:.03em;border-radius:999px;padding:3px 9px;border:1px solid var(--line)}
+.um-side-tag.supply{background:#fff7ea;color:#8a5a10;border-color:#f0dcc0}
+.um-side-tag.buy{background:var(--acc-soft);color:#1e4ba8;border-color:#cfe0ff}
+.um-side-head p{margin:6px 0 0;font-size:11.8px;color:var(--muted);line-height:1.55}
+.um-mini-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px 14px 4px}
+.um-mini-kpis .kpi{padding:10px 11px;box-shadow:none}
+.um-mini-kpis .kpi .k{font-size:10.8px}
+.um-mini-kpis .kpi .v{font-size:19px}
+.um-mini-kpis .kpi .s{font-size:10.5px}
+.um-mini-list{border-top:1px solid var(--line-2)}
+.um-side .row{padding:11px 14px;gap:10px}
+.um-side .empty{padding:18px 14px}
+.um-side-foot{margin-top:auto;padding:12px 14px 14px;display:flex;gap:8px;flex-wrap:wrap}
+.um-side .gate{margin:12px;max-width:none}
+.um-role-gate.compact{margin:12px;padding:16px 14px}
+.um-role-gate.compact .icon{width:40px;height:40px;font-size:17px;margin-bottom:8px}
+.um-role-gate.compact h1{font-size:16px;margin-bottom:4px}
+.um-role-gate.compact p{font-size:12.2px;margin-bottom:10px}
+.um-role-gate.compact .btn{font-size:12px;padding:8px 12px}
+.um-steps{display:flex;gap:4px;flex-wrap:wrap;margin-top:7px}
+.um-step{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:750;color:#95a1b5;border:1px solid var(--line);border-radius:999px;padding:2px 7px 2px 3px;line-height:1.3}
+.um-step i{width:14px;height:14px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:9px;font-weight:800;background:#eef2f8;color:#7a88a0}
+.um-step.on{color:#1e4ba8;border-color:#cfe0ff;background:var(--acc-soft)}
+.um-step.on i{background:var(--acc);color:#fff}
+.um-side-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.um-side-dot.supply{background:#d98a1f}
+.um-side-dot.buy{background:var(--acc)}
+.um-rfq-note{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--line-2);font-size:11.8px;color:var(--muted);line-height:1.55}
+.um-quick{display:flex;gap:8px;flex-wrap:wrap;padding:14px 16px 16px}
+@media (max-width:860px){
+  .um-grid{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  header.site .chip.who-chip{display:none}
+  .um-mini-kpis{grid-template-columns:1fr 1fr 1fr;gap:6px;padding:10px 10px 2px}
+  .um-mini-kpis .kpi{padding:8px 8px}
+  .um-mini-kpis .kpi .k{font-size:10px;line-height:1.3}
+  .um-mini-kpis .kpi .v{font-size:17px}
+  .um-mini-kpis .kpi .s{display:none}
+  .um-side .row{padding:10px 12px}
+  .um-side-foot{padding:10px 12px 12px}
+  .um-rfq-note{padding:10px 12px}
+  .um-quick{padding:12px}
+  .um-tabs button{padding:8px 9px;font-size:12px}
+}
