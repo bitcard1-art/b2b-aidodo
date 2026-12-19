@@ -61,12 +61,46 @@
     if (dd) dd.setAttribute("title", T("언어 선택", "Language"));
     var ddSel = document.querySelector("[data-lang-select]");
     if (ddSel) ddSel.setAttribute("aria-label", T("언어 선택", "Language"));
+    if (typeof applyAccountLinks === "function") applyAccountLinks();
   }
   try {
     new MutationObserver(syncLangLabels).observe(document.documentElement,
       { attributes: true, attributeFilter: ["lang"] });
   } catch (e) {}
   document.addEventListener("b2b:lang", syncLangLabels);
+
+  /* ---------- 계정 링크 — 로그인 전 "로그인" / 로그인 후 "B2B MY" ----------
+     정적 HTML 의 <a data-b2b-acc href=".../account/?site=b2b&next=..."> 를 공통 계정 위젯의
+     세션 상태(aidodo:account 이벤트·/v1/account/session probe)에 맞춰 바꾼다. */
+  var ACCOUNT_LOGIN = "https://cloud.aidodo.kr/account/?site=b2b&next=" + encodeURIComponent(location.origin + "/my/");
+  var ACCOUNT_MY = "https://cloud.aidodo.kr/account/?site=b2b&stay=1";
+  var accMember = false;
+  function applyAccountLinks() {
+    var l = lang();
+    var links = document.querySelectorAll("[data-b2b-acc]");
+    for (var i = 0; i < links.length; i++) {
+      var a = links[i];
+      a.setAttribute("href", accMember ? ACCOUNT_MY : ACCOUNT_LOGIN);
+      var ko = a.querySelector("[data-b2b-acc-ko]");
+      var en = a.querySelector("[data-b2b-acc-en]");
+      if (ko && en) {
+        ko.textContent = accMember ? "B2B MY" : "로그인";
+        en.textContent = accMember ? "B2B MY" : "Log in";
+      } else {
+        a.textContent = accMember ? "B2B MY" : (l === "en" ? "Log in" : "로그인");
+      }
+    }
+  }
+  document.addEventListener("aidodo:account", function (e) {
+    accMember = !!(e && e.detail && e.detail.status === "member");
+    applyAccountLinks();
+  });
+  try {
+    fetch("https://api.aidodo.kr/v1/account/session?probe=1", { credentials: "include", cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { if (d && typeof d.authenticated === "boolean") { accMember = !!d.authenticated; applyAccountLinks(); } })
+      .catch(function () {});
+  } catch (e) {}
   syncLangLabels();
 
   /* 창을 넓히거나 좁혀도 접힘이 기본값이다 — 넓은 화면에서 자동으로 펴지 않는다. */

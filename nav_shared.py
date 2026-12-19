@@ -86,6 +86,10 @@ def rail_html(active=""):
                    + "".join(f'<a href="{h}">{n}</a>' for h, n in links)
                    + '</span></div>\n')
     out.append('    </div>\n')
+    out.append('    <div class="rail-grp">\n')
+    out.append('      <p class="rail-h"><span class="rail-ko">내 계정</span><i class="rail-en">Account</i></p>\n')
+    out.append('      <a class="rail-a" data-b2b-acc href="https://cloud.aidodo.kr/account/?site=b2b&amp;next=https%3A%2F%2Fb2b.aidodo.kr%2Fmy%2F"><span class="rail-ko" data-b2b-acc-ko>로그인</span><i class="rail-en" data-b2b-acc-en>Log in</i></a>\n')
+    out.append('    </div>\n')
     out.append('    <a class="rail-cta" href="/#inquiry"><span>'
                '<span class="rail-ko">문의하기</span><i class="rail-en">Send an inquiry</i>'
                '</span><b aria-hidden="true">→</b></a>\n')

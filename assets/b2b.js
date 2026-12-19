@@ -84,10 +84,12 @@
   var hashLang = /^#(ko|en)$/.test(location.hash) ? location.hash.slice(1) : "";
   var navLang = "";
   try { navLang = String((navigator.languages && navigator.languages[0]) || navigator.language || "").toLowerCase(); } catch (e) {}
+  /* 기본 언어는 한국어 — ?lang= → #ko/#en → 저장된 선택 → 한국어.
+     다른 사이트(trade·kamf·bpo)와 같이 명시적 선택이 없으면 KO 로 연다(브라우저 언어로 EN 을 기본으로 열던 것 정정). */
   var initial = (qLang === "ko" || qLang === "en") ? qLang
               : hashLang ? hashLang
               : (stored === "ko" || stored === "en") ? stored
-              : (navLang.indexOf("ko") === 0 ? "ko" : "en");
+              : "ko";
   apply(initial);
   /* 같은 문서에서 #ko/#en 으로 들어오는 경우에도 언어를 맞춘다. */
   window.addEventListener("hashchange", function () {

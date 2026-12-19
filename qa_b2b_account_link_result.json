@@ -1,0 +1,113 @@
+{
+ "checks": [
+  {
+   "name": "S1 index.html 정적 HTML 에 account/?site=b2b&next= 링크",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "S2 정적 링크 기본 표기 '로그인'",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "S3 업종 페이지 레일에도 정적 계정 링크",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A1 비로그인 → 레일 계정 링크 '로그인'",
+   "ok": true,
+   "detail": "로그인\nLog in"
+  },
+  {
+   "name": "A2 비로그인 → href ?site=b2b&next=...(/my/)",
+   "ok": true,
+   "detail": "https://cloud.aidodo.kr/account/?site=b2b&next=http%3A%2F%2F127.0.0.1%3A8137%2Fmy%2F"
+  },
+  {
+   "name": "A3 비로그인 → 푸터 계정 링크 '로그인'",
+   "ok": true,
+   "detail": "로그인"
+  },
+  {
+   "name": "A4 위젯 비로그인 버튼 '로그인'",
+   "ok": true,
+   "detail": "로그인"
+  },
+  {
+   "name": "B 1440 로그인 → 레일 표기 'B2B MY'",
+   "ok": true,
+   "detail": "B2B MY\nB2B MY"
+  },
+  {
+   "name": "B 1440 로그인 → href ?site=b2b&stay=1",
+   "ok": true,
+   "detail": "https://cloud.aidodo.kr/account/?site=b2b&stay=1"
+  },
+  {
+   "name": "B 1440 로그인 → 푸터 표기 'B2B MY'",
+   "ok": true,
+   "detail": "B2B MY"
+  },
+  {
+   "name": "B 1440 위젯 로그인 상태 'B2B MY' 표기",
+   "ok": true,
+   "detail": "이영이영도B2B MY관리자"
+  },
+  {
+   "name": "B 1440 홈 390/1440 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 1440, 'iw': 1440}"
+  },
+  {
+   "name": "B 390 로그인 → 레일 표기 'B2B MY'",
+   "ok": true,
+   "detail": "B2B MY\nB2B MY"
+  },
+  {
+   "name": "B 390 로그인 → href ?site=b2b&stay=1",
+   "ok": true,
+   "detail": "https://cloud.aidodo.kr/account/?site=b2b&stay=1"
+  },
+  {
+   "name": "B 390 로그인 → 푸터 표기 'B2B MY'",
+   "ok": true,
+   "detail": "B2B MY"
+  },
+  {
+   "name": "B 390 위젯 로그인 상태 'B2B MY' 표기",
+   "ok": true,
+   "detail": "이영이영도B2B MY관리자"
+  },
+  {
+   "name": "B 390 홈 390/1440 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 390, 'iw': 390}"
+  },
+  {
+   "name": "C1 브라우저 en-US 여도 기본 언어 KO",
+   "ok": true,
+   "detail": "ko"
+  },
+  {
+   "name": "C2 기본 화면 문구 KO",
+   "ok": true,
+   "detail": "AIDODO\n글로벌 트레이드 · B2B 데스크\n🥒\n피클 연동\nPICKLE\nKO\n한국어 (KO)\nEnglish (EN)\n\nB2B 소싱 데스크\n/\n화장품 · K-뷰티\n\n업종 01 · 화장품 · K-뷰티\n\n제품 트랙 하나"
+  },
+  {
+   "name": "C3 ?lang=en → EN",
+   "ok": true,
+   "detail": "en"
+  },
+  {
+   "name": "C4 저장 선택 en → EN 유지",
+   "ok": true,
+   "detail": "en"
+  }
+ ],
+ "fail": [],
+ "console_errors": [],
+ "page_errors": [],
+ "ok": true
+}
