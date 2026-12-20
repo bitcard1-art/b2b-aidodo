@@ -674,6 +674,7 @@ def fee(v, KO):
         </div>
       </div>
       <p class="fee-note" data-i18n="feeNote">{pair(KO, "feeNote", FEE_NOTE)}</p>
+      <p class="fee-note" data-i18n="feePayHub">{pair(KO, "feePayHub", ("<a href=\"https://pay.aidodo.kr/#payhub\" target=\"_blank\" rel=\"noopener\"><b>AIDODO Pay Hub · 12-platform settlement links ↗</b></a>", "<a href=\"https://pay.aidodo.kr/#payhub\" target=\"_blank\" rel=\"noopener\"><b>AIDODO Pay Hub · 12개 플랫폼 정산 연결 현황 ↗</b></a>"))}</p>
     </div>
   </section>
 """)
