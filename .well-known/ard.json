@@ -5,8 +5,8 @@
   "title_en": "AIDODO Global Trade (b2b.aidodo.kr) AI Catalog",
   "version": "1.0.0",
   "updatedAt": "2026-12-21T00:00:00Z",
-  "description_ko": "AIDODO Global Trade(b2b.aidodo.kr)가 외부 AI 비서·AI 에이전트에게 공개하는 B2B AI 자원 카탈로그입니다. 단일 MCP 엔드포인트 https://api.aidodo.kr/mcp (서버 1.9.0 · 도구 44개 — B2B 관련 14종 + PANC 5종)와 7대 업종·문서함·무역 데이터, 호출 조건, 금지선, 개인정보처리방침·이용약관을 담습니다.",
-  "description_en": "AI resource catalog published by AIDODO Global Trade (b2b.aidodo.kr) for external AI assistants and agents: the single AIDODO MCP endpoint https://api.aidodo.kr/mcp (server 1.9.0, 44 tools — 14 B2B-relevant + 5 PANC), the seven verticals, document box, trade data, calling conditions, guardrails, privacy policy and terms.",
+  "description_ko": "AIDODO Global Trade(b2b.aidodo.kr)가 외부 AI 비서·AI 에이전트에게 공개하는 B2B AI 자원 카탈로그입니다. 단일 MCP 엔드포인트 https://api.aidodo.kr/mcp (서버 1.9.1 · 도구 44개 — B2B 관련 14종 + PANC 5종)와 7대 업종·문서함·무역 데이터, 호출 조건, 금지선, 개인정보처리방침·이용약관을 담습니다.",
+  "description_en": "AI resource catalog published by AIDODO Global Trade (b2b.aidodo.kr) for external AI assistants and agents: the single AIDODO MCP endpoint https://api.aidodo.kr/mcp (server 1.9.1, 44 tools — 14 B2B-relevant + 5 PANC), the seven verticals, document box, trade data, calling conditions, guardrails, privacy policy and terms.",
   "host": {
     "displayName": "AIDODO Global Trade — KRSYS Inc.",
     "identifier": "https://b2b.aidodo.kr/",
@@ -55,10 +55,10 @@
       "2025-03-26",
       "2024-11-05"
     ],
-    "serverVersion": "1.9.0",
+    "serverVersion": "1.9.1",
     "serverInfo": {
       "name": "aidodo-mcp-server",
-      "version": "1.9.0"
+      "version": "1.9.1"
     },
     "documentation": "https://aidodo.kr/mcp/",
     "serverCard": "https://aidodo.kr/.well-known/mcp/server-card.json",
@@ -67,12 +67,12 @@
       "id": "kr.aidodo/aidodo-mcp",
       "url": "https://registry.modelcontextprotocol.io/?q=kr.aidodo",
       "status": "active",
-      "latestPublishedVersion": "1.9.0",
+      "latestPublishedVersion": "1.9.1",
       "latestPublishedAt": "2026-12-21",
-      "note": "Official MCP Registry latest is 1.9.0 (published 2026-12-21); the live server is 1.9.0 with 44 tools (29 public read-only incl. 5 PANC + 3 Job + 3 Pay + AXC/Cloud/BPO/CS 4, 2 guest, 2 case-key, 10 delegation-token, 1 admin)."
+      "note": "Official MCP Registry latest is 1.9.1 (published 2026-12-21); the live server is 1.9.1 with 44 tools (29 public read-only incl. 5 PANC + 3 Job + 3 Pay + AXC/Cloud/BPO/CS 4, 2 guest, 2 case-key, 10 delegation-token, 1 admin)."
     },
     "toolsCount": 44,
-    "toolsCountVerifiedFrom": "live tools/list at 2026-12-21 (serverInfo.version 1.9.0)",
+    "toolsCountVerifiedFrom": "live tools/list at 2026-12-21 (serverInfo.version 1.9.1)",
     "categories": {
       "platform_catalog": 2,
       "intake_status": 2,
@@ -4153,7 +4153,28 @@
           }
         }
       }
-    ]
+    ],
+    "slimEndpoints": {
+      "public": {
+        "url": "https://api.aidodo.kr/mcp/public",
+        "tools": 10,
+        "tokenFree": true,
+        "purpose": "Claude Connectors · ChatGPT Plugin Directory public submission"
+      },
+      "playmcp_desk": {
+        "url": "https://api.aidodo.kr/mcp/playmcp/desk",
+        "tools": 7,
+        "tokenFree": true,
+        "purpose": "PlayMCP 상담·B2B 데스크"
+      },
+      "playmcp_kamf": {
+        "url": "https://api.aidodo.kr/mcp/playmcp/kamf",
+        "tools": 1,
+        "tokenFree": true,
+        "purpose": "PlayMCP KAMF 매장"
+      }
+    },
+    "supportUrl": "https://aidodo.kr/support"
   },
   "discovery": {
     "aiCatalog": "https://b2b.aidodo.kr/ai-catalog.json",
@@ -4178,7 +4199,8 @@
     "privacy_ko": "개인정보처리방침",
     "terms_ko": "이용약관",
     "b2bPrivacy": "https://b2b.aidodo.kr/privacy.html",
-    "b2bTerms": "https://b2b.aidodo.kr/terms.html"
+    "b2bTerms": "https://b2b.aidodo.kr/terms.html",
+    "support": "https://aidodo.kr/support"
   },
   "guardrails": {
     "no_guarantees_ko": [
@@ -4219,7 +4241,7 @@
     "panc": "https://panc.krsys.net/"
   },
   "tools_count": 44,
-  "tools_count_note": "Verified from the live MCP tools/list on 2026-12-21 (serverInfo.version 1.9.0). 44 tools = the 34 tools of 2026-12-18 plus 10 platform tools added 2026-12-21 (Job 3, Pay 3, AXC 1, Cloud 1, BPO 1, CS 1), incl. 5 PANC tools. No placeholder futures are counted.",
+  "tools_count_note": "Verified from the live MCP tools/list on 2026-12-21 (serverInfo.version 1.9.1). 44 tools = the 34 tools of 2026-12-18 plus 10 platform tools added 2026-12-21 (Job 3, Pay 3, AXC 1, Cloud 1, BPO 1, CS 1), incl. 5 PANC tools. No placeholder futures are counted.",
   "tools": [
     {
       "name": "aidodo_list_services",
@@ -8191,7 +8213,7 @@
       "displayName": "AIDODO Global Trade (b2b.aidodo.kr) — B2B sourcing MCP via Dodo",
       "type": "application/mcp-server-card+json",
       "url": "https://aidodo.kr/.well-known/mcp/server-card.json",
-      "version": "1.9.0",
+      "version": "1.9.1",
       "updatedAt": "2026-12-21T00:00:00Z",
       "description": "Cross-border B2B sourcing desk for SMEs — seven verticals (cosmetics, semiconductor, ingredients, healthcare, logistics, manufacturing, compliance). Shares the single AIDODO MCP server at https://api.aidodo.kr/mcp: per-vertical document set and checklist, RFQ (guest or token), AI-to-AI pre-negotiation, B2B document box (NCNDA, specification, CoA, quotation, PI, commercial invoice, packing list, B/L), UN Comtrade import demand, duty/FTA/certification check, GLEIF entity verification. Submission is an inquiry — price and contract are confirmed by a human reply.",
       "capabilities": [
