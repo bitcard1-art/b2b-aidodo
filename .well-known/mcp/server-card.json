@@ -3,11 +3,18 @@
   "name": "kr.aidodo/aidodo-mcp",
   "title": "AIDODO — 13개 도메인 통합 MCP 서버 (도도 · Dodo)",
   "description": "AIDODO by KRSYS Inc. — one Streamable HTTP MCP server for the 13 AIDODO domains (11 core platforms + hub + CS) (AXC, Cloud, BPO, B2B, PRO, Showcase, KAMF, Pay, GEO): read-only service/price lookup, real GEO citation tests, KAMF store search, UN Comtrade trade demand, duty/FTA/certification checks, GLEIF entity verification, Korea G2B tenders, database totals, and human-approved intake tools for store booking, B2B RFQ/pre-negotiation/documents, BPO tasks and company CS. Business-only store & company agents — not a general-purpose AI chatbot. No payment, contract or outbound message; money, legal and contract matters need a person's PPR approval.",
-  "version": "1.9.0",
+  "version": "1.9.1",
   "websiteUrl": "https://aidodo.kr/mcp/",
   "documentationUrl": "https://aidodo.kr/mcp/",
-  "iconUrl": "https://aidodo.kr/assets/og-aidodo.jpg",
+  "iconUrl": "https://aidodo.kr/assets/aidodo-icon-512.png",
   "icons": [
+    {
+      "src": "https://aidodo.kr/assets/aidodo-icon-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    },
     {
       "src": "https://aidodo.kr/assets/og-aidodo.jpg",
       "mimeType": "image/jpeg",
@@ -45,7 +52,8 @@
   },
   "policies": {
     "privacy": "https://aidodo.kr/privacy.html",
-    "terms": "https://aidodo.kr/terms.html"
+    "terms": "https://aidodo.kr/terms.html",
+    "support": "https://aidodo.kr/support"
   },
   "discovery": {
     "aiCatalog": "https://aidodo.kr/ai-catalog.json",
@@ -140,7 +148,7 @@
       },
       "readOnlyTools": 29,
       "writeTools": 15,
-      "serverVersion": "1.9.0",
+      "serverVersion": "1.9.1",
       "registryId": "kr.aidodo/aidodo-mcp",
       "source": "b2b-aidodo-api/src/mcp-server",
       "positioning": {
@@ -165,5 +173,6 @@
       },
       "updated": "2026-12-21"
     }
-  }
+  },
+  "supportUrl": "https://aidodo.kr/support"
 }
