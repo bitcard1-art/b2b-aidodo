@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "kr.aidodo/aidodo-mcp",
-  "title": "AIDODO — 9개 플랫폼 통합 MCP 서버 (도도 · Dodo)",
-  "description": "AIDODO by KRSYS Inc. — one Streamable HTTP MCP server for the nine AIDODO platforms (AXC, Cloud, BPO, B2B, PRO, Showcase, KAMF, Pay, GEO): read-only service/price lookup, real GEO citation tests, KAMF store search, UN Comtrade trade demand, duty/FTA/certification checks, GLEIF entity verification, Korea G2B tenders, database totals, and human-approved intake tools for store booking, B2B RFQ/pre-negotiation/documents, BPO tasks and company CS. Business-only store & company agents — not a general-purpose AI chatbot. No payment, contract or outbound message; money, legal and contract matters need a person's PPR approval.",
-  "version": "1.8.0",
+  "title": "AIDODO — 13개 도메인 통합 MCP 서버 (도도 · Dodo)",
+  "description": "AIDODO by KRSYS Inc. — one Streamable HTTP MCP server for the 13 AIDODO domains (11 core platforms + hub + CS) (AXC, Cloud, BPO, B2B, PRO, Showcase, KAMF, Pay, GEO): read-only service/price lookup, real GEO citation tests, KAMF store search, UN Comtrade trade demand, duty/FTA/certification checks, GLEIF entity verification, Korea G2B tenders, database totals, and human-approved intake tools for store booking, B2B RFQ/pre-negotiation/documents, BPO tasks and company CS. Business-only store & company agents — not a general-purpose AI chatbot. No payment, contract or outbound message; money, legal and contract matters need a person's PPR approval.",
+  "version": "1.9.0",
   "websiteUrl": "https://aidodo.kr/mcp/",
   "documentationUrl": "https://aidodo.kr/mcp/",
   "iconUrl": "https://aidodo.kr/assets/og-aidodo.jpg",
@@ -16,8 +16,10 @@
       ]
     }
   ],
-  "protocolVersion": "2025-06-18",
+  "protocolVersion": "2026-07-28",
   "supportedProtocolVersions": [
+    "2026-07-28",
+    "2025-11-25",
     "2025-06-18",
     "2025-03-26",
     "2024-11-05"
@@ -39,7 +41,7 @@
       "none",
       "bearer"
     ],
-    "note": "19 public tools (incl. 5 PANC) need no token. 2 B2B intake tools accept guest access or a delegation token. 2 document-box tools use request_id + inquiry email. 10 delegation-token tools (incl. company_sales_talk, scope sales:draft) and 1 admin tool need a human-issued delegation token (dt_…) with a scope. Anonymous responses mask personal email addresses and phone numbers (has_contact / contact_channel = aidodo_cs_or_panc); raw contacts need an authorised delegation token or admin token. Money, legal, contract and outbound-send execution is refused with forbidden_action and needs human PPR approval. /mcp has per-IP/per-session rate limits and an abuse guard recorded in TRACE (mcp_tool_calls). No OAuth 2.0 authorization server is offered yet."
+    "note": "29 public read-only tools (incl. 5 PANC, 3 Job, 3 Pay, AXC/Cloud/BPO/CS 4) need no token. 2 B2B intake tools accept guest access or a delegation token. 2 document-box tools use request_id + inquiry email. 10 delegation-token tools (incl. company_sales_talk, scope sales:draft) and 1 admin tool need a human-issued delegation token (dt_…) with a scope. Anonymous responses mask personal email addresses and phone numbers (has_contact / contact_channel = aidodo_cs_or_panc); raw contacts need an authorised delegation token or admin token. Money, legal, contract and outbound-send execution is refused with forbidden_action and needs human PPR approval. /mcp has per-IP/per-session rate limits and an abuse guard recorded in TRACE (mcp_tool_calls). No OAuth 2.0 authorization server is offered yet."
   },
   "policies": {
     "privacy": "https://aidodo.kr/privacy.html",
@@ -70,7 +72,7 @@
         "ko",
         "en"
       ],
-      "toolsCount": 34,
+      "toolsCount": 44,
       "tools": [
         "aidodo_list_services",
         "aidodo_get_requirements",
@@ -105,7 +107,17 @@
         "panc_consult",
         "panc_pre_negotiate",
         "panc_meeting_request",
-        "panc_check_status"
+        "panc_check_status",
+        "job_search_cases",
+        "job_get_country_guide",
+        "job_list_reviews",
+        "pay_get_guardrails",
+        "pay_x402_catalog",
+        "pay_x402_quote",
+        "axc_get_packages",
+        "cloud_get_plans",
+        "bpo_list_services",
+        "cs_list_agents"
       ],
       "categories": {
         "platform_catalog": 2,
@@ -113,16 +125,22 @@
         "geo": 2,
         "kamf": 3,
         "b2b": 4,
-        "bpo": 1,
+        "bpo": 2,
         "showcase": 2,
         "pro": 3,
         "sales_admin": 4,
         "company_cs": 1,
-        "trade_procurement_db": 5
+        "trade_procurement_db": 5,
+        "panc": 5,
+        "job": 3,
+        "pay": 3,
+        "axc": 1,
+        "cloud": 1,
+        "cs": 1
       },
-      "readOnlyTools": 17,
-      "writeTools": 12,
-      "serverVersion": "1.8.0",
+      "readOnlyTools": 29,
+      "writeTools": 15,
+      "serverVersion": "1.9.0",
       "registryId": "kr.aidodo/aidodo-mcp",
       "source": "b2b-aidodo-api/src/mcp-server",
       "positioning": {
@@ -145,7 +163,7 @@
           "Execution and bridge tools operate only within the scope of a human-issued AI delegation token (dt_…)."
         ]
       },
-      "updated": "2026-12-18"
+      "updated": "2026-12-21"
     }
   }
 }
