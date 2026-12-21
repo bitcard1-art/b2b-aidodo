@@ -258,7 +258,7 @@
     var who = session && session.user ? (session.user.name || session.user.email) : "";
     return '' +
       '<header class="site"><div class="inner">' +
-        '<a class="brand" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="13" fill="#0F172A"/><path d="M18 45 32 18l14 27" stroke="#fff" stroke-width="4.2" fill="none"/><rect x="42" y="43" width="8" height="8" fill="#B08344"/></svg>' +
+        '<a class="brand" href="/"><img class="aidodo-brand-img" src="/assets/aidodo-logo-mark.png" alt="" width="512" height="269" style="height:26px;width:auto;max-width:none;display:inline-block;vertical-align:middle;background:transparent;border-radius:0" loading="eager">' +
           '<span class="bn">AIDODO<span class="bs">B2B · My B2B MY</span></span></a>' +
         '<span class="chip gold">' + esc(t("chipBoth")) + "</span>" +
         '<span class="head-right">' +
