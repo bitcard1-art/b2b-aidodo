@@ -1154,7 +1154,7 @@ def build_stub(v):
 
 
 def build_sitemap():
-    urls = [f"{SITE}/"] + [f"{SITE}/{v['slug']}/" for v in VERTICALS] + [f"{SITE}/guide/", f"{SITE}/guide/vietnam-cosmetics-oem/", f"{SITE}/guide/k-beauty-global-oem/", f"{SITE}/status/"]
+    urls = [f"{SITE}/"] + [f"{SITE}/{v['slug']}/" for v in VERTICALS] + [f"{SITE}/guide/", f"{SITE}/guide/vietnam-cosmetics-oem/", f"{SITE}/guide/k-beauty-global-oem/", f"{SITE}/ai-sales-guide/", f"{SITE}/status/"]
     items = []
     for u in urls:
         pri = "1.0" if u == f"{SITE}/" else "0.9"

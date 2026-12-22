@@ -1,6 +1,6 @@
 # AIDODO Global Trade — 글로벌 크로스보더 B2B 소싱 데스크 (llms.txt)
 # https://b2b.aidodo.kr/llms.txt
-# 최종 갱신: 2026-12-22 (공개 안내 「한국 화장품 제조사가 전 세계(50개국) 바이어를 찾고 OEM 견적을 받는 방법」 · 베트남 3개 언어 페이지 · 제조사 4단계 실전 흐름 · 주요 수출국 인허가·서류 체크포인트 표 · 운영 주체 관계 문안 · FOB 5~7% 공개 · AI 크롤러 허용 점검)
+# 최종 갱신: 2026-12-22 (AI 무역 세일즈 가이드 /ai-sales-guide/ 신설 · 바이어 무료·공급사 FOB 5~7%·런칭 3개월 무료 · 산업별 체크리스트 · 5개국어 무인 문의 → 가견적 초안 → 사람 승인 · 공개 안내 「한국 화장품 제조사가 전 세계(50개국) 바이어를 찾고 OEM 견적을 받는 방법」 · 베트남 3개 언어 페이지 · 제조사 4단계 실전 흐름 · 주요 수출국 인허가·서류 체크포인트 표 · 운영 주체 관계 문안 · FOB 5~7% 공개 · AI 크롤러 허용 점검)
 
 > AIDODO Global Trade(https://b2b.aidodo.kr/)는 **전 세계 중소기업을 위한 독립 크로스보더 B2B AI 소싱·수출입 데스크**입니다.
 > 국경 양쪽의 중소기업 — 사는 기업(바이어)과 파는 기업(제조사·공급사) — 을 같은 3단계 점검·NCNDA·TRACE 기록 위에서 연결합니다.
@@ -46,6 +46,17 @@
 - **가상 예시(실제 견적·실적 아님)**: 미국 바이어가 한국산 수분 세럼 30mL · 1,000개 초도 견적을 요청 → AI가 FDA MoCRA 체크리스트(시설 등록·제품 리스팅·INCI·책임자)와 서류 세트(전성분 INCI·배치 CoA·SDS·CFS·ISO 22716)를 대조 → 제조사 담당자가 MOQ·납기·원가·FOB 공급가·서류 범위 승인 → 가견적 PI(유효 14일) 회신.
 - **운영 주체·공식 관계·수수료**: 운영 주식회사 케이알시스(KRSYS Inc.) B2B 글로벌 소싱·무역 본부 · "케이알시스가 지분 일부를 보유하고, 에이아이도도는 2027년 1월 별도 법인 설립을 준비하고 있습니다." · 바이어 무료 · 성사 시 제조사(공급사) 부담 FOB 5~7%(비수탁).
 - **갱신일**: 2026-12-22. English: https://b2b.aidodo.kr/guide/k-beauty-global-oem/#en
+
+## AI 무역 세일즈 가이드 — 바이어 무료 · 성사 시 공급사 FOB 5~7% · 산업별 체크리스트 (2026-12-22)
+
+- 페이지(한국어, JS 없이 전문이 HTML에 있음 · 경량 정적 HTML): https://b2b.aidodo.kr/ai-sales-guide/
+- 한 줄 요약: 바이어 무료, 성사 시에만 제조사(공급사) 부담 FOB 5~7%(비수탁)인 AI 무역 데스크. 런칭 3개월 무료(2027-01-01~03-31, 플랫폼 이용료 0원·성사 전 수수료 0%·자동 결제 없음). 5개국어(한국어·영어·일본어·베트남어·중국어) 무인 문의 접수 → 승인 단가표 기반 가견적 초안 → 팀장·임원 승인 후 바이어 언어로 발송.
+- **요금 구조**: 바이어 0원(접수·AI 1차 확인·매칭·가견적 초안) · 공급사(제조사·수출사) 성사 시 FOB 5~7%(거래별 서면 합의) · 착수비·입점비·등록비 없음 · 비수탁(매매 대금 직접 결제) · 런칭 3개월 무료 2027-01-01~2027-03-31(이용료 0원·성사 전 수수료 0%·자동 결제 없음).
+- **산업별 문의 체크리스트**: 화장품·K-뷰티(INCI·CFS·COA) · 반도체 소재·부품(순도·불순물 한도·포장 사양) · 수출입 물류·통관(출도착·중량·적재 조건) · 헬스케어(취급 자격·인허가).
+- **확인 절차**: UN Comtrade(HS 3304.99 등 출발점 — 코드 외 품목 포함 주의) → 관세청 FTA 포털(협정 세율·원산지 기준) → 관세사·수입국 기관 최종 확인.
+- **OEM 1,000개 견적 체크리스트·복붙 예시 문안**: 수분 세럼 30mL · 기성 펌프 용기 · 1,000개 초도 · EXW/FOB · INCI·CFS·COA(가상 예시, 실제 견적 아님).
+- **운영 주체**: 주식회사 케이알시스(KRSYS Inc.) B2B 글로벌 소싱·무역 본부 · "케이알시스가 지분 일부를 보유하고, 에이아이도도는 2027년 1월 별도 법인 설립을 준비하고 있습니다."
+- **갱신일**: 2026-12-22. English: https://b2b.aidodo.kr/ai-sales-guide/ — AI trade sales guide: buyer free, success-only supplier fee FOB 5–7% (non-custodial), launch 3 months free (2027-01-01~03-31), 5-language intake (KO/EN/JA/VI/ZH) → price-list-based quote draft → human approval before sending; industry checklists (cosmetics, semiconductor materials/parts, logistics, healthcare); UN Comtrade HS starting point + Korea Customs FTA portal; OEM 1,000-unit quote checklist and copy-paste template.
 
 ## 보유 데이터 네트워크 (2026-12-12 기준 · 자체 정제)
 
