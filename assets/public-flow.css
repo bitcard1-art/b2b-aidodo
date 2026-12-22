@@ -1,0 +1,178 @@
+/* AIDODO Global Trade — public manufacturer flow (2026-12-22)
+   index.html 첫 화면의 정적 공개 안내 섹션(#manufacturer-flow)과
+   /guide/vietnam-cosmetics-oem/ 공개 시연 페이지(3개 언어)가 함께 사용한다.
+   JS 없이도 모든 문장이 HTML 에 그대로 들어 있고, 색·레이아웃만 이 파일이 맡는다. */
+
+/* ---------- index: 언어별 정적 블록 (KO/EN) ---------- */
+.pf-i18n .pf-lang--ko{display:block;}
+.pf-i18n .pf-lang--en{display:none;}
+html[lang="en"] .pf-i18n .pf-lang--ko{display:none;}
+html[lang="en"] .pf-i18n .pf-lang--en{display:block;}
+
+/* ---------- dark section (index) ---------- */
+.pf-section{
+  position:relative;color:#fff;overflow:hidden;padding:76px 0;
+  border-top:1px solid rgba(255,255,255,.06);
+  border-bottom:1px solid rgba(255,255,255,.08);
+  background:
+    radial-gradient(920px 480px at 94% -18%, rgba(249,115,22,.24) 0%, rgba(11,18,32,0) 62%),
+    radial-gradient(680px 420px at 0% 112%, rgba(249,115,22,.11) 0%, rgba(11,18,32,0) 60%),
+    linear-gradient(180deg,#0B1220 0%,#111C31 100%);
+}
+.pf-section .sec-head{max-width:820px;}
+.pf-section .eyebrow{color:#FDBA74;}
+.pf-section .eyebrow::before{background:#FDBA74;}
+.pf-section h2{color:#fff;font-size:clamp(25px,3.1vw,36px);letter-spacing:-.03em;}
+.pf-section .lead{color:#C3CEDF;max-width:52em;}
+.pf-section .lead b{color:#fff;}
+
+/* ---------- shared typography / grids ---------- */
+.pf-grid{display:grid;gap:14px;}
+.pf-steps{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:6px;}
+.pf-cols{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:14px;}
+.pf-meta{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:18px;}
+
+.pf-step{position:relative;min-width:0;border-radius:16px;padding:22px 20px 20px;overflow-wrap:anywhere;}
+.pf-step .pf-n{
+  display:inline-flex;align-items:center;justify-content:center;min-width:32px;height:30px;padding:0 8px;
+  border-radius:9px;font-size:12px;font-weight:800;letter-spacing:.07em;
+  background:#F97316;color:#0B1220;
+}
+.pf-step h3{margin:13px 0 8px;font-size:17.5px;line-height:1.32;letter-spacing:-.02em;}
+.pf-step p{font-size:14px;line-height:1.68;}
+
+.pf-section .pf-step{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.13);}
+.pf-section .pf-step:hover{border-color:rgba(253,186,116,.48);}
+.pf-section .pf-step h3{color:#fff;}
+.pf-section .pf-step p{color:#C8D2E1;}
+.pf-section .pf-step p b{color:#fff;font-weight:700;}
+
+.pf-card{min-width:0;border-radius:16px;padding:22px;overflow-wrap:anywhere;}
+.pf-section .pf-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);}
+.pf-section .pf-card h3{color:#fff;}
+.pf-section .pf-card p{color:#C8D2E1;}
+.pf-section .pf-card p b{color:#fff;}
+
+.pf-badge{
+  display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.09em;
+  text-transform:uppercase;padding:5px 10px;border-radius:999px;
+  background:rgba(249,115,22,.16);color:#FDBA74;border:1px solid rgba(249,115,22,.48);
+  white-space:normal;line-height:1.35;
+}
+.pf-scen-title{margin:12px 0 0;font-size:19px;line-height:1.4;letter-spacing:-.02em;}
+.pf-section .pf-scen-title{color:#fff;}
+.pf-col-k{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:13.5px;font-weight:800;letter-spacing:-.01em;}
+.pf-section .pf-col-k{color:#FDBA74;}
+.pf-col-k--human{color:#FDBA74;}
+
+.pf-list{margin:0;padding:0;list-style:none;}
+.pf-list li{position:relative;padding-left:17px;font-size:14px;line-height:1.66;}
+.pf-list li + li{margin-top:7px;}
+.pf-list li::before{content:"";position:absolute;left:0;top:.66em;width:6px;height:6px;border-radius:50%;background:#F97316;}
+.pf-section .pf-list li{color:#C8D2E1;}
+.pf-section .pf-list li b{color:#fff;}
+.pf-list li b{font-weight:700;}
+
+.pf-k{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin:0 0 7px;}
+.pf-section .pf-k{color:#FDBA74;}
+.pf-meta p{font-size:13.8px;line-height:1.72;}
+.pf-section .pf-meta p{color:#C8D2E1;}
+.pf-section .pf-meta p b{color:#fff;}
+.pf-exact{font-weight:700;}
+.pf-section .pf-exact{color:#fff;}
+
+.pf-links{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px;}
+.pf-links a{
+  display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:13.5px;font-weight:650;
+  padding:9px 13px;border-radius:999px;border:1px solid transparent;line-height:1.3;
+  transition:border-color .15s,background .15s,color .15s;
+  overflow-wrap:anywhere;max-width:100%;
+}
+.pf-section .pf-links a{border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.05);color:#fff;}
+.pf-section .pf-links a:hover{border-color:#FDBA74;color:#FDBA74;}
+.pf-section .pf-links a.pf-primary{background:#F97316;border-color:#F97316;color:#0B1220;font-weight:800;}
+.pf-section .pf-links a.pf-primary:hover{background:#FDBA74;border-color:#FDBA74;color:#0B1220;}
+
+.pf-updated{margin-top:16px;font-size:12.5px;line-height:1.6;letter-spacing:.005em;}
+.pf-section .pf-updated{color:#93A1B8;}
+.pf-updated b{font-weight:700;}
+.pf-section .pf-updated b{color:#D9BE93;}
+
+.pf-note{margin-top:14px;font-size:12.5px;line-height:1.65;}
+.pf-section .pf-note{color:#93A1B8;}
+.pf-section .pf-note b{color:#C8D2E1;}
+
+/* ---------- guide/vietnam-cosmetics-oem page ---------- */
+.pf-page-hero .hero-in{padding-bottom:44px;}
+.pf-page-hero h1{max-width:22em;}
+.pf-langbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;}
+.pf-langbar a{
+  display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:13px;font-weight:750;
+  padding:8px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.28);
+  background:rgba(255,255,255,.06);color:#fff;line-height:1.3;
+}
+.pf-langbar a:hover{border-color:#FDBA74;color:#FDBA74;}
+.pf-langbar a.pf-lang-current{border-color:#F97316;background:rgba(249,115,22,.18);color:#FFD9B8;}
+.pf-hero-meta{margin-top:18px;font-size:12.5px;line-height:1.7;color:#93A1B8;}
+.pf-hero-meta b{color:#D9BE93;font-weight:700;}
+
+.pf-doc-sec{padding:56px 0;border-top:1px solid var(--line);scroll-margin-top:78px;}
+.pf-doc-sec--soft{background:var(--soft);}
+.pf-doc-sec .container{max-width:980px;}
+.pf-langtag{
+  display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:800;letter-spacing:.14em;
+  text-transform:uppercase;color:#C2410C;background:#FFF1E6;border:1px solid #FDBA74;
+  border-radius:999px;padding:5px 11px;margin-bottom:12px;
+}
+.pf-h1{font-size:clamp(23px,3vw,33px);line-height:1.3;color:var(--navy);letter-spacing:-.03em;margin:0 0 14px;}
+.pf-lead{font-size:16px;line-height:1.78;color:var(--muted);max-width:50em;}
+.pf-lead b{color:var(--slate);font-weight:640;}
+.pf-sub{margin:36px 0 12px;font-size:19.5px;line-height:1.34;color:var(--navy);letter-spacing:-.02em;}
+.pf-sub:first-of-type{margin-top:30px;}
+.pf-doc .pf-step{background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-sm);}
+.pf-doc .pf-step h3{color:var(--navy);}
+.pf-doc .pf-step p{color:var(--muted);}
+.pf-doc .pf-step p b{color:var(--slate);font-weight:640;}
+.pf-doc .pf-card{background:var(--soft);border:1px solid var(--line);}
+.pf-doc .pf-card h3,.pf-doc .pf-scen-title{color:var(--navy);}
+.pf-doc .pf-card p{color:var(--slate);}
+.pf-doc .pf-card p b{color:var(--navy);}
+.pf-doc .pf-badge{color:#C2410C;background:#FFF1E6;border-color:#FDBA74;}
+.pf-doc .pf-col-k{color:#C2410C;}
+.pf-doc .pf-col-k--human{color:#0F766E;}
+.pf-doc .pf-list li{color:var(--slate);}
+.pf-doc .pf-list li b{color:var(--navy);}
+.pf-doc .pf-k{color:#C2410C;}
+.pf-doc .pf-meta p{color:var(--slate);}
+.pf-doc .pf-meta p b{color:var(--navy);}
+.pf-doc .pf-exact{color:var(--navy);}
+.pf-doc .pf-links a{border-color:var(--line);background:#fff;color:var(--navy);}
+.pf-doc .pf-links a:hover{border-color:var(--navy);}
+.pf-doc .pf-links a.pf-primary{background:#F97316;border-color:#F97316;color:#0B1220;font-weight:800;}
+.pf-doc .pf-links a.pf-primary:hover{background:#FDBA74;border-color:#FDBA74;}
+.pf-doc .pf-updated{color:var(--muted-2);}
+.pf-doc .pf-updated b{color:var(--muted);}
+.pf-doc .pf-note{color:var(--muted-2);}
+.pf-doc .pf-note b{color:var(--muted);}
+.pf-doc .pf-warn{
+  margin-top:16px;padding:14px 16px;border-radius:12px;background:#FFF8EC;border:1px solid #EBD9B8;
+  font-size:13.5px;line-height:1.68;color:#5B4A2C;
+}
+.pf-doc .pf-warn b{color:#3F3218;}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  .pf-steps{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .pf-section{padding:62px 0;}
+}
+@media (max-width:640px){
+  .pf-section{padding:52px 0;}
+  .pf-steps,.pf-cols,.pf-meta{grid-template-columns:minmax(0,1fr);}
+  .pf-step{padding:18px 16px 16px;}
+  .pf-card{padding:18px 16px;}
+  .pf-doc-sec{padding:42px 0;}
+  .pf-links a{font-size:13px;padding:9px 12px;}
+  .pf-h1{font-size:22px;}
+  .pf-sub{font-size:18px;}
+  .pf-lead{font-size:15.2px;}
+}

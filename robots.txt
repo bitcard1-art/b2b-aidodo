@@ -1,3 +1,4 @@
+# 최종 점검: 2026-12-22 — GPTBot·OAI-SearchBot·ChatGPT-User·PerplexityBot·Perplexity-User·ClaudeBot·Claude-SearchBot·Claude-User 등 AI 크롤러 허용 확인 (차단 규칙은 /admin/ 뿐)
 # robots.txt — b2b.aidodo.kr (AIDODO Global Trade)
 # LLM 안내: https://b2b.aidodo.kr/llms.txt · https://b2b.aidodo.kr/llms-full.txt
 # AI 발견 파일: https://aidodo.kr/ai-catalog.json · https://b2b.aidodo.kr/.well-known/mcp.json · https://b2b.aidodo.kr/.well-known/ai-catalog.json · https://b2b.aidodo.kr/.well-known/ard.json
@@ -22,6 +23,9 @@ Allow: /
 User-agent: Claude-SearchBot
 Allow: /
 
+User-agent: Claude-User
+Allow: /
+
 # ── Google (Search · Gemini) ──
 User-agent: Googlebot
 Allow: /
@@ -41,6 +45,9 @@ Allow: /
 
 # ── Perplexity ──
 User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
 Allow: /
 
 # ── 기타 AI 검색 ──

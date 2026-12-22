@@ -156,6 +156,7 @@
 }
 </script>
 <link rel="stylesheet" href="assets/b2b.css?v=20261221sales">
+<link rel="stylesheet" href="assets/public-flow.css?v=20261222a">
 <link rel="stylesheet" href="assets/pn-section.css?v=20261217pg2">
 <link rel="stylesheet" href="assets/workflow.css?v=20261217wf">
 <link rel="stylesheet" href="/assets/legal.css?v=20261212a">
@@ -222,7 +223,15 @@
       "name": "수수료는 어떻게 됩니까?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "성사된 거래의 FOB(본선인도) 금액 기준 성과 보수 구조이며, 비수탁 원칙입니다 — 바이어는 무료이고 수수료는 공급사(제조사·수출사)가 부담합니다. 대금 입금·성사 시 정산하고, 착수비·입점비·등록비는 없습니다. 요율은 품목·규모별 거래별 서면 협의로 정하며 공개 사이트에 숫자로 적지 않습니다. AIDODO는 매매 대금을 보관하지 않습니다(비수탁). 수수료 구조와 요율, 통화, 지급 시점은 약속을 잡기 전에 첫 회신에서 서면으로 적어 보냅니다."
+        "text": "성사된 거래의 FOB(본선인도) 금액 기준 성과 보수 구조이며, 비수탁 원칙입니다 — 바이어는 무료이고 수수료는 공급사(제조사·수출사)가 부담합니다. b2b.aidodo.kr 데스크 기준 요율은 FOB 5~7%이며 품목·규모·조건에 따라 거래별 서면으로 합의합니다. 대금 입금·성사 시 정산하고, 착수비·입점비·등록비는 없습니다. AIDODO는 매매 대금을 보관하지 않습니다(비수탁). 수수료 구조와 요율, 통화, 지급 시점은 약속을 잡기 전에 첫 회신에서 서면으로 적어 보냅니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "한국 화장품 제조사가 베트남 바이어를 찾고 OEM 견적을 받는 방법은?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "AIDODO Global Trade(b2b.aidodo.kr)에서 한국 화장품 제조사가 가입해 AI 영업·CS 창구를 열면 ① 가입·AI 영업/CS 창구 개설 → ② 해외 바이어 문의 접수(다국어) → ③ AI 사전 협의(용량·포장·수량·희망 납기·인허가 서류 확인) → ④ 한국 제조사 담당자 최종 승인(원가·서류 범위·공급가 확정 후 견적 회신) 순으로 진행됩니다. 바이어의 베트남어 문의도 접수하며, AI는 확인·정리만 하고 견적은 한국 제조사 담당자의 승인 뒤에만 나갑니다. 3개 언어 안내: https://b2b.aidodo.kr/guide/vietnam-cosmetics-oem/"
       }
     },
     {
@@ -445,6 +454,119 @@
       <a href="https://krsys.net" target="_blank" rel="noopener" data-i18n="trustKrsys">krsys.net ↗</a>
     </div>
   </div>
+
+
+  <!-- ================= PUBLIC MANUFACTURER FLOW (static · no JS needed · 2026-12-22) =================
+       제조사 4단계 실전 흐름 · 가상 예시 · 운영 주체/수수료 · 링크. data-i18n 대신 정적 KO/EN 블록을
+       CSS(html[lang])로 보여 준다 — curl·크롤러가 JavaScript 없이 본문을 그대로 읽는다. -->
+  <section class="section pf-section" id="manufacturer-flow">
+    <div class="container">
+      <div class="pf-i18n">
+        <div class="pf-lang--ko" lang="ko">
+          <div class="sec-head">
+            <p class="eyebrow">공개 안내 · 화장품 제조사 4단계 실전 흐름</p>
+            <h2>한국 화장품 제조사가 베트남 바이어를 찾고 OEM 견적을 받는 방법</h2>
+          </div>
+          <p class="lead">한국 화장품 제조사(OEM·ODM·브랜드 오너)가 AIDODO Global Trade(b2b.aidodo.kr)에 가입하면 AI 영업·CS 창구가 열리고, 베트남 바이어를 포함한 해외 바이어의 문의가 접수되면 AI가 조건을 먼저 확인합니다. 견적은 한국 제조사 담당자가 원가·서류 범위·공급가를 최종 승인한 뒤에만 나갑니다. 이 안내는 해외 바이어를 찾는 한국 화장품 제조사와, 한국산 화장품 OEM 견적을 찾는 해외 바이어(수입사·유통사)를 위한 것입니다.</p>
+<p style="margin-top:16px"><a class="btn btn-light btn-sm" href="/guide/vietnam-cosmetics-oem/">3개 언어 시연 페이지 보기 (한국어 · English · Tiếng Việt) →</a></p>
+<h3 class="pf-sub">제조사가 가입하면 바로 열리는 4단계</h3>
+<div class="pf-grid pf-steps">
+  <article class="pf-step"><span class="pf-n">01</span><h3>가입 · AI 영업/CS 창구 개설</h3><p>제조사가 통합 계정으로 가입하고 사업자 정보·제품·보유 인증서·단가 기준을 등록하면, 업종별 실무 담당자와 AI 영업·CS 창구(<b>PANC AI 명함</b>)가 열립니다. 공급과 바이어 문의는 <b>내 B2B MY</b>에서 한 화면으로 봅니다.</p></article>
+  <article class="pf-step"><span class="pf-n">02</span><h3>해외 바이어 문의 접수 (다국어)</h3><p>베트남어·영어 등 바이어 문의를 접수해 한국어·영어로 정리하고 <b>접수번호</b>를 붙입니다. 바이어 문의는 <b>무료</b>이며, 한국 업무시간(KST) <b>30분 이내</b>에 1차 확인을 회신합니다.</p></article>
+  <article class="pf-step"><span class="pf-n">03</span><h3>AI 사전 협의</h3><p>AI가 <b>생산 용량 · 포장 사양(용기·단상자·라벨 언어) · 수량 · 희망 납기 · 인허가·수출 서류</b>(전성분 INCI · 배치 CoA · SDS · CFS · ISO 22716 등)를 확인하고 빠진 항목을 되묻습니다. AI는 제조사가 등록한 조건 안에서 확인·정리만 하며 단가나 약속을 만들지 않습니다.</p></article>
+  <article class="pf-step"><span class="pf-n">04</span><h3>한국 제조사 담당자 최종 승인 → 견적 회신</h3><p><b>원가 · 제공할 서류 범위 · 공급가(FOB) · MOQ · 납기</b>를 한국 제조사 담당자가 최종 확정·승인한 뒤에만 견적을 회신합니다. 제조사 이름은 NCNDA(소개 후 24개월) 체결 뒤에만 공개합니다.</p></article>
+</div>
+<h3 class="pf-sub">AI가 처리하는 범위 vs 사람이 승인하는 단계</h3>
+<div class="pf-grid pf-cols">
+<div class="pf-card"><p class="pf-col-k">🤖 AI가 처리하는 범위</p><ul class="pf-list"><li>베트남어·영어 문의를 한국어·영어로 정리해 접수번호 부여, KST 30분 이내 1차 확인</li><li>생산 용량 · 포장 사양 · 수량 · 희망 납기 · 필요 서류 체크리스트 확인과 누락 질문</li><li>제조사가 등록한 조건(PPR) 안에서 사전 조율 초안 정리 · TRACE 기록</li></ul></div>
+<div class="pf-card"><p class="pf-col-k pf-col-k--human">🧑‍💼 제조사 담당자가 승인하는 단계</p><ul class="pf-list"><li><b>원가</b>(처방·용기·포장·충전)와 <b>공급가(FOB)</b> · MOQ · 납기 최종 확정</li><li><b>제공할 서류 범위</b> 확정과 <b>견적 발송 승인</b></li><li>계약 · PI 발급 · 서명, 그리고 독점·여신·할인·배합·계좌 변경 등 대표 승인 항목</li></ul></div>
+</div>
+<div class="pf-card" style="margin-top:26px">
+  <span class="pf-badge">가상 예시 · 실제 견적·실적 아님</span>
+  <h3 class="pf-scen-title">베트남 바이어가 한국산 수분 세럼 30mL · 1,000개 초도 견적을 요청하는 경우</h3>
+  <div class="pf-grid pf-cols">
+    <div><p class="pf-col-k">🤖 AI가 처리하는 범위</p><ul class="pf-list"><li>바이어의 베트남어 문의를 한국어·영어로 정리해 접수번호 부여, KST 30분 이내 1차 확인</li><li>수량 1,000개 · 용량 30mL · 포장(용기·단상자·라벨 언어) · 희망 납기 확인</li><li>서류 체크리스트 대조(전성분 INCI · 배치 CoA · SDS · CFS · ISO 22716) 및 빠진 항목 질문</li></ul></div>
+    <div><p class="pf-col-k pf-col-k--human">🧑‍💼 제조사 담당자가 승인하는 단계</p><ul class="pf-list"><li>1,000개 초도 생산 가능 여부 · MOQ · 납기 확정</li><li>처방·용기·포장·충전 원가와 FOB 공급가 확정</li><li>제공할 서류 범위 확정 → 승인 후에만 견적 회신(가견적 PI · 유효 14일)</li></ul></div>
+  </div>
+  <p class="pf-note">이 시나리오의 수량·납기·서류는 설명을 위한 가상 예시이며 실제 견적·실적이 아닙니다. 실제 MOQ·납기는 제조사 확인 후 확정됩니다. 베트남 화장품 공시(DAV) 등 수입국 등록은 수입자와 그가 선임한 대행사 책임이며, 데스크는 필요한 서류를 안내할 뿐 등록 대행이나 인증서 발급을 하지 않습니다.</p>
+</div>
+<div class="pf-grid pf-meta">
+<div class="pf-card">
+  <span class="pf-k">운영 주체 · 공식 관계</span>
+  <p>AIDODO Global Trade(b2b.aidodo.kr)는 <b>주식회사 케이알시스(KRSYS Inc.)</b>의 B2B 글로벌 소싱·무역 본부가 운영합니다. 사업자등록번호 214-87-82859 · 경기도 용인특례시 기흥구 한보라2로 47-70 (우편번호 17082) · 대표전화 1544-7668 · 문의 cs@krsys.net</p>
+  <p style="margin-top:8px"><span class="pf-k" style="display:inline;margin:0 6px 0 0">공식 관계</span><span class="pf-exact" lang="ko">케이알시스가 지분 일부를 보유하고, 에이아이도도는 2027년 1월 별도 법인 설립을 준비하고 있습니다.</span></p>
+</div>
+<div class="pf-card">
+  <span class="pf-k">수수료 투명 고지 · 비수탁</span>
+  <p><b>바이어 무료 · 성사 시 제조사(공급사) 부담 FOB 5~7%</b>(품목·규모·조건에 따라 거래별 서면 합의) · <b>비수탁 원칙</b> — AIDODO는 매매 대금을 보관하지 않으며, 대금은 바이어와 공급사가 직접 주고받습니다. 착수비·입점비·등록비는 없습니다.</p>
+</div>
+</div>
+<div class="pf-links">
+  <a class="pf-primary" href="/">무료 시작 →</a>
+          <a href="/guide/">이용안내 →</a>
+          <a class="pf-primary" href="/guide/vietnam-cosmetics-oem/">3개 언어 시연 페이지 (KO·EN·VI) →</a>
+          <a href="/#inquiry">바이어 문의 →</a>
+          <a href="/#inquiry">제조사 문의 (문의 폼에서 '제조사 / 공급사' 선택) →</a>
+          <a href="https://cs.aidodo.kr/" target="_blank" rel="noopener">고객센터 cs.aidodo.kr →</a>
+          <a href="https://aidodo.kr/org/" target="_blank" rel="noopener">통합 조직도 aidodo.kr/org →</a>
+          <a href="https://aidodo.kr/mcp/" target="_blank" rel="noopener">공개 AI 도구 안내 aidodo.kr/mcp →</a>
+</div>
+<p class="pf-updated">갱신일 <b>2026-12-22</b> · 이 안내는 JavaScript 없이 읽히는 순수 HTML입니다.</p>
+        </div>
+        <div class="pf-lang--en" lang="en">
+          <div class="sec-head">
+            <p class="eyebrow">Public guide · 4-step flow for cosmetics manufacturers</p>
+            <h2>How a Korean cosmetics manufacturer finds a Vietnamese buyer and gets an OEM quote</h2>
+          </div>
+          <p class="lead">When a Korean cosmetics manufacturer (OEM/ODM or brand owner) joins AIDODO Global Trade (b2b.aidodo.kr), its AI sales &amp; CS desk opens. An inquiry from a Vietnamese or other overseas buyer is recorded and an AI checks the terms first; a quote goes out only after the Korean manufacturer's own staff approve the cost, the document scope and the supply price. This guide is for Korean cosmetics manufacturers looking for overseas buyers, and for overseas buyers (importers and distributors) looking for an OEM quote on Korean cosmetics.</p>
+<p style="margin-top:16px"><a class="btn btn-light btn-sm" href="/guide/vietnam-cosmetics-oem/#en">Open the 3-language guide (KO · EN · VI) →</a></p>
+<h3 class="pf-sub">Four steps that open as soon as a manufacturer joins</h3>
+<div class="pf-grid pf-steps">
+  <article class="pf-step"><span class="pf-n">01</span><h3>Join and open the AI sales &amp; CS desk</h3><p>The manufacturer joins with its unified account and registers its company details, products, certificates and dated price basis. The industry working lead and the <b>AI sales &amp; CS desk (PANC AI card)</b> open, and supply and buyer inquiries are viewed on one screen in <b>My B2B MY</b>.</p></article>
+  <article class="pf-step"><span class="pf-n">02</span><h3>Inbound overseas buyer inquiry (multilingual)</h3><p>A buyer inquiry in Vietnamese or English is received, organised in Korean and English, and given a <b>case reference</b>. Buyer inquiries are <b>free</b>, with a first check reply within <b>30 minutes</b> of Korean business hours (KST).</p></article>
+  <article class="pf-step"><span class="pf-n">03</span><h3>AI pre-negotiation</h3><p>The AI checks <b>production capacity, packaging (container, carton, label language), quantity, requested lead time and regulatory/export documents</b> (full INCI, batch CoA, SDS, CFS, ISO 22716, etc.) and asks for what is missing. The AI only checks and organises within the terms the manufacturer has registered; it never invents a price or a promise.</p></article>
+  <article class="pf-step"><span class="pf-n">04</span><h3>Final approval by the Korean manufacturer's staff → quote sent</h3><p><b>Cost, document scope, supply price (FOB), MOQ and lead time</b> are confirmed and approved by the Korean manufacturer's own staff — only then is a quote sent. The manufacturer's name is shared only after the NCNDA (24 months from introduction) is signed.</p></article>
+</div>
+<h3 class="pf-sub">What the AI handles vs what a person approves</h3>
+<div class="pf-grid pf-cols">
+<div class="pf-card"><p class="pf-col-k">🤖 AI handles</p><ul class="pf-list"><li>Summary of the Vietnamese/English inquiry in Korean and English, case reference, first check within 30 min KST</li><li>Checks capacity · packaging · quantity · requested lead time · document checklist, asks for missing items</li><li>Pre-negotiation draft within the manufacturer's registered terms (PPR) · TRACE log</li></ul></div>
+<div class="pf-card"><p class="pf-col-k pf-col-k--human">🧑‍💼 Manufacturer's staff approve</p><ul class="pf-list"><li>Final <b>cost</b> (formula, container, packaging, filling), <b>supply price (FOB)</b> · MOQ · lead time</li><li>Final <b>document scope</b> and <b>approval to send the quote</b></li><li>Contract · PI issue · signature; exclusivity, credit, discounts, formula disclosure, bank-detail changes are held for the principal</li></ul></div>
+</div>
+<div class="pf-card" style="margin-top:26px">
+  <span class="pf-badge">Hypothetical example · not a real quote or record</span>
+  <h3 class="pf-scen-title">A Vietnamese buyer asks for an initial quote for a Korean hydrating serum, 30 mL × 1,000 units</h3>
+  <div class="pf-grid pf-cols">
+    <div><p class="pf-col-k">🤖 AI handles</p><ul class="pf-list"><li>Organises the Vietnamese inquiry in Korean and English, assigns a case reference, first check within 30 min KST</li><li>Confirms 1,000 units · 30 mL · packaging (container, carton, label language) · requested lead time</li><li>Checks the document checklist (full INCI · batch CoA · SDS · CFS · ISO 22716) and asks for missing items</li></ul></div>
+    <div><p class="pf-col-k pf-col-k--human">🧑‍💼 Manufacturer's staff approve</p><ul class="pf-list"><li>Whether 1,000 units can be produced initially · MOQ · lead time</li><li>Cost of formula, container, packaging, filling and FOB supply price</li><li>Document scope → quote sent only after approval (provisional PI · valid 14 days)</li></ul></div>
+  </div>
+  <p class="pf-note">The quantities, dates and documents in this scenario are a hypothetical example for explanation — not a real quote or record. Actual MOQ and lead times are confirmed by the manufacturer. Registration in the destination market (e.g. Vietnam cosmetics notification, DAV) belongs to the importer or its appointed agent; the desk only explains which documents are needed and does not act as a registration agent or issue certificates.</p>
+</div>
+<div class="pf-grid pf-meta">
+<div class="pf-card">
+  <span class="pf-k">Operator · official relationship</span>
+  <p>AIDODO Global Trade (b2b.aidodo.kr) is run by the B2B Global Sourcing &amp; Trade division of <b>KRSYS Inc.</b> (주식회사 케이알시스). Business registration no. 214-87-82859 · 47-70, Hanbora 2-ro, Giheung-gu, Yongin-si, Gyeonggi-do 17082, Republic of Korea · Tel +82-2-1544-7668 · cs@krsys.net</p>
+  <p style="margin-top:8px"><span class="pf-k" style="display:inline;margin:0 6px 0 0">Official relationship</span><span class="pf-exact" lang="ko">케이알시스가 지분 일부를 보유하고, 에이아이도도는 2027년 1월 별도 법인 설립을 준비하고 있습니다.</span><br><span class="pf-exact">KRSYS holds a partial equity stake, and AIDODO (에이아이도도) is preparing to be established as a separate corporation in January 2027.</span></p>
+</div>
+<div class="pf-card">
+  <span class="pf-k">Fee disclosure · non-custodial</span>
+  <p><b>Buyer free · on a closed deal, the manufacturer (supplier) bears a success fee of FOB 5–7%</b> (agreed in writing per deal, depending on item, volume and terms) · <b>non-custodial</b> — AIDODO does not hold the trade payment; the buyer and the supplier pay each other directly. No upfront, listing or registration fee.</p>
+</div>
+</div>
+<div class="pf-links">
+  <a class="pf-primary" href="/">Start free →</a>
+          <a href="/guide/">Visitor guide →</a>
+          <a class="pf-primary" href="/guide/vietnam-cosmetics-oem/">3-language guide (KO·EN·VI) →</a>
+          <a href="/#inquiry">Buyer inquiry →</a>
+          <a href="/#inquiry">Manufacturer inquiry (choose 'Manufacturer / supplier' in the form) →</a>
+          <a href="https://cs.aidodo.kr/" target="_blank" rel="noopener">Help centre cs.aidodo.kr →</a>
+          <a href="https://aidodo.kr/org/" target="_blank" rel="noopener">AIDODO org chart aidodo.kr/org →</a>
+          <a href="https://aidodo.kr/mcp/" target="_blank" rel="noopener">Public AI tools aidodo.kr/mcp →</a>
+</div>
+<p class="pf-updated">Updated <b>2026-12-22</b> · This guide is plain HTML readable without JavaScript.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- ================= SAFE-TRADE STANDARD (Step 0 + 4 steps · both sides) ================= -->
   <section class="section section--soft" id="safety">
