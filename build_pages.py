@@ -106,8 +106,8 @@ COMMON = {
     # 통신판매업 신고번호는 영문에서도 한글이 남지 않게 로마자 표기로 적는다(2026-12-17).
     "bizReg": ("Business registration no. 214-87-82859 · E-commerce registration 2014-Gyeonggi-Gwangmyeong-0064",
                "사업자등록번호 214-87-82859 · 통신판매업신고 제2014-경기광명-0064호"),
-    "bizAddr": ("B-1008, 60 Haan-ro, Gwangmyeong-si, Gyeonggi-do, Korea (Soha-dong, Gwangmyeong Technopark)",
-                "경기도 광명시 하안로 60, B동 1008호 (소하동, 광명테크노파크)"),
+    "bizAddr": ("47-70, Hanbora 2-ro, Giheung-gu, Yongin-si, Gyeonggi-do 17082, Republic of Korea",
+                "경기도 용인특례시 기흥구 한보라2로 47-70"),
     "bizContact": ("Tel +82-2-1544-7668 · ydlee@krsys.net",
                    "대표전화 02-1544-7668 · 이메일 ydlee@krsys.net"),
     "bizTerms": ("Terms of Service", "이용약관"),
