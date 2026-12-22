@@ -1,6 +1,6 @@
 # AIDODO Global Trade — 글로벌 크로스보더 B2B 소싱 데스크 (llms.txt)
 # https://b2b.aidodo.kr/llms.txt
-# 최종 갱신: 2026-12-22 (공개 시연 「한국 화장품 제조사가 베트남 바이어를 찾고 OEM 견적을 받는 방법」 3개 언어 페이지 · 제조사 4단계 실전 흐름 · 운영 주체 관계 문안 · FOB 5~7% 공개 · AI 크롤러 허용 점검)
+# 최종 갱신: 2026-12-22 (공개 안내 「한국 화장품 제조사가 전 세계(50개국) 바이어를 찾고 OEM 견적을 받는 방법」 · 베트남 3개 언어 페이지 · 제조사 4단계 실전 흐름 · 주요 수출국 인허가·서류 체크포인트 표 · 운영 주체 관계 문안 · FOB 5~7% 공개 · AI 크롤러 허용 점검)
 
 > AIDODO Global Trade(https://b2b.aidodo.kr/)는 **전 세계 중소기업을 위한 독립 크로스보더 B2B AI 소싱·수출입 데스크**입니다.
 > 국경 양쪽의 중소기업 — 사는 기업(바이어)과 파는 기업(제조사·공급사) — 을 같은 3단계 점검·NCNDA·TRACE 기록 위에서 연결합니다.
@@ -29,6 +29,23 @@
 - **실제 이용 링크**: 무료 시작 https://b2b.aidodo.kr/ · 이용안내 https://b2b.aidodo.kr/guide/ · 바이어/제조사 문의 https://b2b.aidodo.kr/#inquiry · 고객센터 https://cs.aidodo.kr/ · 통합 조직도 https://aidodo.kr/org/ · 공개 AI 도구 안내 https://aidodo.kr/mcp/
 - **갱신일**: 2026-12-22. 이 페이지는 등록·인증 대행이나 인증서 발급을 하지 않습니다(베트남 DAV 공시 등 수입국 등록은 수입자 책임).
 - English: https://b2b.aidodo.kr/guide/vietnam-cosmetics-oem/#en — How a Korean cosmetics manufacturer finds a Vietnamese buyer and gets an OEM quote. 4 steps: join & open the AI sales/CS desk → multilingual buyer inquiry → AI pre-negotiation (capacity, packaging, quantity, requested lead time, regulatory documents) → final approval by the Korean manufacturer's staff, then quote. Vietnamese: https://b2b.aidodo.kr/guide/vietnam-cosmetics-oem/#vi
+
+## 공개 안내 — 한국 화장품 제조사가 전 세계(50개국) 바이어를 찾고 OEM 견적을 받는 방법 (2026-12-22)
+
+- 페이지(한국어·English 2개 언어, 같은 주소의 앵커 `#ko` · `#en`, JS 없이 전문이 HTML에 있음): https://b2b.aidodo.kr/guide/k-beauty-global-oem/
+- 한 줄 요약: 베트남뿐 아니라 미국·일본·유럽(EU)·동남아·중동·중국 등 전 세계 50개국 이상 바이어의 문의를 같은 4단계(바이어 문의 → AI 사전 협의 → 제조사 승인 → 견적 회신)로 처리합니다.
+- **주요 수출국별 인허가·서류 체크포인트(2026-12-22 기준 · 대표 항목만)**
+  - 베트남: DAV 제품 신고 · POA(제조사 위임장) · CFS · PIF · 베트남어 라벨
+  - 미국: FDA MoCRA 시설 등록 · 제품 리스팅 · INCI · 책임자(Responsible Person) 지정
+  - 일본: 후생노동성(MHLW)·PMDA 제조판매업 허가 · 외국제조업자 신고 · 전성분
+  - 유럽(EU): CPNP 등록 · RP(책임자) 지정 · PIF · CPSR
+  - 동남아: 태국(Thai FDA) · 인도네시아(BPOM · 할랄 확인 BPJPH) · 말레이시아(NPRA) · 필리핀(FDA Philippines) · 싱가포르(HSA)
+  - 중동: UAE(ECAS/Montaji) · 사우디(SFDA · GHAD)
+  - 중국: NMPA 등록/신고 · 경내책임자 · 효능평가
+- **갱신·주의**: 표는 참고 자료이며 법적 판단이나 등록·승인 보장이 아닙니다. 등록·수입 허가·현지 라벨·통관의 책임은 수입자와 그가 선임한 현지 책임자·대행사에 있습니다. AIDODO는 등록 대행사·인증서 발급자가 아닙니다. 인도네시아 화장품 할랄 인증 의무 시행은 2026-12 기준 2028-10-17로 조정(PP 40/2026) — 최신 고시 확인.
+- **가상 예시(실제 견적·실적 아님)**: 미국 바이어가 한국산 수분 세럼 30mL · 1,000개 초도 견적을 요청 → AI가 FDA MoCRA 체크리스트(시설 등록·제품 리스팅·INCI·책임자)와 서류 세트(전성분 INCI·배치 CoA·SDS·CFS·ISO 22716)를 대조 → 제조사 담당자가 MOQ·납기·원가·FOB 공급가·서류 범위 승인 → 가견적 PI(유효 14일) 회신.
+- **운영 주체·공식 관계·수수료**: 운영 주식회사 케이알시스(KRSYS Inc.) B2B 글로벌 소싱·무역 본부 · "케이알시스가 지분 일부를 보유하고, 에이아이도도는 2027년 1월 별도 법인 설립을 준비하고 있습니다." · 바이어 무료 · 성사 시 제조사(공급사) 부담 FOB 5~7%(비수탁).
+- **갱신일**: 2026-12-22. English: https://b2b.aidodo.kr/guide/k-beauty-global-oem/#en
 
 ## 보유 데이터 네트워크 (2026-12-12 기준 · 자체 정제)
 
@@ -183,6 +200,9 @@ B2B 거래는 "무엇을 보고 믿고 돈을 보내는가"의 문제입니다. 
 
 ### 한국 화장품 제조사가 베트남 바이어를 찾고 OEM 견적을 받는 방법은?
 한국 화장품 제조사가 b2b.aidodo.kr에 가입해 AI 영업·CS 창구를 열면 ① 가입·AI 영업/CS 창구 개설 → ② 해외 바이어 문의 접수(다국어) → ③ AI 사전 협의(용량·포장·수량·희망 납기·인허가 서류 확인) → ④ 한국 제조사 담당자 최종 승인(원가·서류 범위·공급가 확정 후 견적 회신) 순으로 진행됩니다. 바이어의 베트남어 문의도 접수하며, AI는 확인·정리만 하고 견적은 제조사 담당자 승인 뒤에만 나갑니다. 한국어·English·Tiếng Việt 안내: https://b2b.aidodo.kr/guide/vietnam-cosmetics-oem/
+
+### 한국 화장품 제조사가 미국·일본·유럽 등 다른 국가 바이어를 찾을 때도 같은 방식인가요?
+예. 바이어 문의 → AI 사전 협의 → 제조사 승인 → 견적 회신의 같은 4단계가 국가와 언어만 바뀌어 적용됩니다. AI가 수입국별 인허가·서류 체크포인트(베트남 DAV 제품 신고·POA·CFS·PIF, 미국 FDA MoCRA 시설 등록·제품 리스팅·INCI·책임자 지정, 일본 PMDA 제조판매업 허가·외국제조업자 신고·전성분, EU CPNP·RP·PIF·CPSR, 태국·인도네시아·말레이시아·필리핀·싱가포르, UAE·사우디, 중국 NMPA)를 대조해 빠진 항목을 되묻고, 견적은 한국 제조사 담당자의 승인 뒤에만 회신합니다. 전 세계 50개국 가이드: https://b2b.aidodo.kr/guide/k-beauty-global-oem/
 
 ### 제품 등록이나 인증서 발급을 대신해 줄 수 있습니까?
 아니요. 데스크는 등록 대행사가 아니고 인증서를 발급하지 않습니다. 제조사 서류를 수입국 요건과 대조해 무엇이 빠졌는지 알려 드릴 뿐, 등록·수입 허가·현지 라벨·통관은 수입자와 그가 선임한 대행사 책임입니다. 이 사이트의 어떤 문장도 등록·승인·통관 보장이 아닙니다.

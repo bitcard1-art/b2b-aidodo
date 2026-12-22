@@ -23,6 +23,7 @@ html[lang="en"] .pf-i18n .pf-lang--en{display:block;}
 .pf-section .eyebrow{color:#FDBA74;}
 .pf-section .eyebrow::before{background:#FDBA74;}
 .pf-section h2{color:#fff;font-size:clamp(25px,3.1vw,36px);letter-spacing:-.03em;}
+.pf-section .pf-sub{color:#fff;}
 .pf-section .lead{color:#C3CEDF;max-width:52em;}
 .pf-section .lead b{color:#fff;}
 
@@ -175,4 +176,31 @@ html[lang="en"] .pf-i18n .pf-lang--en{display:block;}
   .pf-h1{font-size:22px;}
   .pf-sub{font-size:18px;}
   .pf-lead{font-size:15.2px;}
+}
+
+/* ---------- country checkpoint table (guide/k-beauty-global-oem · 2026-12-22) ---------- */
+.pf-table-wrap{margin-top:16px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;}
+.pf-table{width:100%;border-collapse:collapse;font-size:13.6px;line-height:1.62;}
+.pf-table caption{caption-side:top;text-align:left;padding:0 2px 8px;font-size:12px;line-height:1.5;color:var(--muted-2);}
+.pf-table th,.pf-table td{padding:11px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);overflow-wrap:anywhere;}
+.pf-table thead th{background:var(--soft);color:var(--navy);font-size:12.3px;font-weight:750;letter-spacing:.01em;}
+.pf-table tbody tr:last-child td{border-bottom:0;}
+.pf-table tbody td{color:var(--slate);}
+.pf-table td:first-child{font-weight:750;color:var(--navy);white-space:nowrap;}
+.pf-table td:nth-child(2){font-weight:600;}
+.pf-table td b{color:var(--navy);font-weight:700;}
+.pf-table td a{color:#C2410C;text-decoration:underline;text-underline-offset:2px;}
+.pf-table td a:hover{color:#9A3412;}
+@media (max-width:760px){
+  .pf-table-wrap{border:0;background:transparent;border-radius:0;overflow:visible;}
+  .pf-table,.pf-table tbody,.pf-table tr,.pf-table td{display:block;width:100%;}
+  .pf-table caption{display:none;}
+  .pf-table thead{display:none;}
+  .pf-table tbody tr{margin:0 0 12px;border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden;}
+  .pf-doc-sec--soft .pf-table tbody tr{background:#fff;}
+  .pf-table td{border-bottom:1px solid var(--line);padding:9px 14px 10px;}
+  .pf-table tbody tr td:last-child{border-bottom:0;}
+  .pf-table td:first-child{white-space:normal;font-size:15.5px;background:var(--soft);padding:11px 14px;}
+  .pf-table td[data-label]::before{content:attr(data-label);display:block;font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#C2410C;margin-bottom:3px;}
+  .pf-table td:first-child::before{display:none;}
 }
