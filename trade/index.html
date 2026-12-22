@@ -338,7 +338,7 @@ footer b{color:#fff}
       var duty = el("div", "duty");
       duty.appendChild(el("h4", null, "관세 · FTA · 필수 인증"));
       if (!comp.found) {
-        duty.appendChild(el("p", "fine", "이 품목군은 아직 검증된 매트릭스가 없습니다. 세율·인증은 관세사에게 확인하세요."));
+        duty.appendChild(el("p", "fine", "이 품목군은 아직 검증된 세율·인증 정리표가 없습니다. 세율·인증은 관세사에게 확인하세요."));
       } else {
         var pills = el("div");
         pills.appendChild(el("span", comp.duty.mfn_pct === null ? "pill w" : "pill", "일반세율 " + (comp.duty.mfn_pct === null ? "확인 필요" : comp.duty.mfn_pct + "%")));

@@ -941,12 +941,12 @@ VERTICALS = [
         "sub": ("A freight rate takes an hour to obtain. What costs a week is a commercial invoice whose lines do not add "
                 "up, an HS code that differs between the invoice and the origin certificate, or an FTA form issued on the "
                 "wrong template. This desk checks the export file against the booking before an RFQ leaves, then puts one "
-                "normalised RFQ in front of three to five partner forwarders — the Korean roster first — and returns a single table: same "
+                "normalised RFQ in front of three to five partner forwarders — verified Korean forwarders first — and returns a single table: same "
                 "Incoterm, same all-in scope, same quote date. <b>No freight rate is published here</b> — a rate holds "
                 "only for the lane, the mode and the date it was quoted for.",
                 "운임 한 건은 한 시간이면 받습니다. 한 주를 잃는 것은 줄이 맞지 않는 상업송장, 인보이스와 원산지증명에서 "
                 "서로 다른 HS코드, 서식이 틀린 FTA 원산지증명입니다. 이 데스크는 RFQ가 나가기 전에 수출 서류를 부킹과 "
-                "대조하고, 같은 기준으로 정리한 하나의 RFQ를 제휴 포워더 3~5곳(한국 로스터 우선)에 보내 하나의 표로 돌려드립니다. "
+                "대조하고, 같은 기준으로 정리한 하나의 RFQ를 제휴 포워더 3~5곳(한국 검증 업체 명단 우선)에 보내 하나의 표로 돌려드립니다. "
                 "인코텀즈도, 올인 범위도, 견적 기준일도 같습니다. <b>운임은 이 페이지에 싣지 않습니다.</b> 운임은 그 "
                 "레인과 모드, 견적일 안에서만 유효합니다."),
         "note": ("This desk is not a licensed customs broker and not a freight forwarder: it does not clear "

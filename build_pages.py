@@ -354,10 +354,10 @@ SHORT = {
                    "별도의 식품 트랙. GMP·등록·표방 규정이 따로 있습니다. 화장품 첫 선적 이후 개시."),
     "logistics": ("Export cargo cleared of document errors before the forwarder quotes — then one comparable rate table.",
                   "포워더가 견적하기 전에 서류 오류를 걷어낸 수출 화물. 그다음 하나의 비교 가능한 운임표."),
-    "manufacturing": ("Drawings made quotable before a machine shop sees it — then several verified shops, the Korean roster first, RFQ'd at once, one table back.",
-                      "가공공장이 보기 전에 견적 가능한 도면으로 정리하고, 검증된 공장 여러 곳(한국 로스터 우선)에 동시 RFQ, 돌아오는 것은 표 하나."),
-    "compliance": ("The certificate a product actually needs, fixed before a laboratory is asked — then several bodies, the Korean roster first, quoted on one table.",
-                    "시험소에 묻기 전에 정한, 그 제품에 실제로 필요한 인증. 그다음 기관 여러 곳(한국 로스터 우선)의 견적을 표 하나로."),
+    "manufacturing": ("Drawings made quotable before a machine shop sees it — then several verified shops, verified Korean suppliers first, RFQ'd at once, one table back.",
+                      "가공공장이 보기 전에 견적 가능한 도면으로 정리하고, 검증된 공장 여러 곳(한국 검증 업체 명단 우선)에 동시 RFQ, 돌아오는 것은 표 하나."),
+    "compliance": ("The certificate a product actually needs, fixed before a laboratory is asked — then several bodies, verified Korean agencies first, quoted on one table.",
+                    "시험소에 묻기 전에 정한, 그 제품에 실제로 필요한 인증. 그다음 기관 여러 곳(한국 검증 업체 명단 우선)의 견적을 표 하나로."),
 }
 
 
