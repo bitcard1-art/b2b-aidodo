@@ -1276,3 +1276,70 @@
   .sales-card b{font-size:12.5px;}
   .sales-card small{font-size:10.7px;}
 }
+
+/* ============================================================
+   2026-12-23 · 하단부 심플 정리 (kamf 스타일) — 기본 접힘 2 + 사업자 고지 2줄
+   ============================================================ */
+.site-footer{padding:30px 0 26px;}
+.site-footer > .container > .foot-top--slim{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 18px;padding:0 0 14px;border-bottom:1px solid rgba(255,255,255,.1);}
+.foot-brand-slim{margin:0;font-size:13.5px;font-weight:800;letter-spacing:.12em;color:#fff;}
+.foot-brand-slim span{color:#8FA0BA;font-weight:700;letter-spacing:.06em;}
+.foot-links{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;}
+.foot-links a{font-size:12.5px;font-weight:600;color:#C3CEDF;text-decoration:none;}
+.foot-links a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px;}
+.foot-links .sep{color:#5F6F87;font-size:12px;}
+.site-footer .foot-fold{border-top:1px solid rgba(255,255,255,.1);}
+.site-footer .foot-top--slim + .foot-fold{border-top:0;}
+.site-footer .foot-fold + .foot-fold{border-top:1px solid rgba(255,255,255,.1);}
+.site-footer .foot-fold > summary{display:flex;align-items:center;gap:8px;padding:13px 0;list-style:none;cursor:pointer;font-size:12.8px;font-weight:700;letter-spacing:.01em;color:#C3CEDF;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent;user-select:none;}
+.site-footer .foot-fold > summary::-webkit-details-marker{display:none;}
+.site-footer .foot-fold > summary::before{content:"▸";display:inline-block;font-size:11px;line-height:1;color:#8FA0BA;transition:transform .16s ease;}
+.site-footer .foot-fold[open] > summary::before{transform:rotate(90deg);}
+.site-footer .foot-fold > summary:hover{color:#fff;}
+.site-footer .foot-fold > summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:5px;}
+.site-footer .foot-fold-body{padding:2px 0 16px;min-width:0;}
+.site-footer .foot-fold-body .eco{margin:6px 0 2px;padding:0;border-bottom:0;}
+.site-footer .foot-fold-body .foot-cloud{margin-top:14px;}
+.site-footer .foot-fold-body .foot-legal{margin:14px 0 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);}
+.site-footer .foot-fold-body .foot-bottom{margin-top:12px;}
+.site-footer .foot-fold-body .biz{margin-top:14px;}
+.site-footer .foot-fold .aidodo-official{max-width:none !important;margin:10px 0 0 !important;padding:0 !important;border-top:0 !important;color:#8C9AAE !important;}
+.site-footer .foot-fold .aidodo-official a{color:#A9B6C9;}
+.foot-dev{margin:4px 0 10px;font-size:11.5px;line-height:1.7;color:#8C9AAE;word-break:keep-all;overflow-wrap:anywhere;}
+.foot-dev a{color:#A9B6C9;text-decoration:none;border-bottom:1px solid rgba(169,182,201,.4);}
+.foot-dev a:hover{color:#fff;}
+.dev-moved{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 10px;}
+.dev-moved .btn{font-size:12px;padding:8px 12px;}
+.dev-moved p{flex:1 1 100%;margin:0;font-size:12px;line-height:1.7;color:#8C9AAE;}
+.dev-paper{background:#fff;color:var(--ink);border-radius:14px;padding:2px 18px 6px;margin:8px 0 10px;overflow:hidden;}
+.dev-paper .container{padding:0;max-width:none;}
+.dev-paper .section:not(.pf-section):not(.section--navy){padding:28px 0;border-top:1px solid var(--line-2);border-bottom:0;background:transparent;}
+.dev-paper .section:not(.pf-section):not(.section--navy):first-child{border-top:0;}
+.dev-paper .pf-section{padding:36px 20px;border-radius:12px;}
+.dev-paper .section--navy{padding:28px 20px;border-radius:12px;margin:6px 0;}
+.dev-paper .section h2{font-size:clamp(20px,2.6vw,28px);}
+.dev-paper .sales-block{margin-top:0;padding:26px 0 8px;border-top:1px solid var(--line-2);}
+.site-footer > .container > .foot-legal{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:flex-start;justify-content:space-between;margin:0;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);font-size:11px;line-height:1.65;color:#8A99B0;max-width:none;}
+.site-footer > .container > .foot-legal .biz{flex:1 1 560px;min-width:0;margin:0;padding:0;border:0;font-size:11px;line-height:1.65;color:#8A99B0;}
+.site-footer > .container > .foot-legal .biz p{margin:0 0 2px;max-width:none;}
+.site-footer > .container > .foot-legal .biz .sep{opacity:.5;}
+.site-footer > .container > .foot-legal .biz a{color:inherit;text-decoration:none;}
+.site-footer > .container > .foot-legal .biz a:hover{color:#fff;text-decoration:underline;}
+.foot-copy{margin:0;font-size:11px;color:#8A99B0;white-space:nowrap;}
+
+/* 안전거래 표준 4단계 — 기본 접힘(문구 삭제 0) */
+.sec-more{margin:18px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+.sec-more > summary{display:flex;align-items:center;gap:8px;padding:14px 0;list-style:none;cursor:pointer;font-size:13px;font-weight:700;letter-spacing:.01em;color:var(--slate);line-height:1.45;word-break:keep-all;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent;}
+.sec-more > summary::-webkit-details-marker{display:none;}
+.sec-more > summary::before{content:"▸";display:inline-block;font-size:11px;line-height:1;color:var(--muted-2);transition:transform .16s ease;}
+.sec-more[open] > summary::before{transform:rotate(90deg);}
+.sec-more > summary:hover{color:var(--navy);}
+.sec-more[open]{padding-bottom:18px;}
+
+@media (max-width:640px){
+  .dev-paper{padding:2px 12px 4px;}
+  .dev-paper .pf-section{padding:28px 14px;}
+  .dev-paper .section--navy{padding:24px 14px;}
+  .site-footer > .container > .foot-legal .biz{flex-basis:100%;font-size:10.5px;}
+  .foot-copy{white-space:normal;font-size:10.5px;}
+}
