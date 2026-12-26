@@ -90,7 +90,7 @@ def html():
 
 <h2>2 · 문의 확인 — 두 곳이면 충분합니다</h2>
 <table class="kv">
-  <tr><td class="k">① 메일</td><td><span class="mono">bitcard1@gmail.com</span> 수신함에서 제목 <span class="mono">[B2B RFQ]</span> 로 검색합니다. 회사·시장·업종·수량·문의문이 한 통에 들어오고, 회신은 그 메일에 그대로 Reply 하면 됩니다.</td></tr>
+  <tr><td class="k">① 메일</td><td><span class="mono">godori@aidodo.kr</span> 수신함에서 제목 <span class="mono">[B2B RFQ]</span> 로 검색합니다. 회사·시장·업종·수량·문의문이 한 통에 들어오고, 회신은 그 메일에 그대로 Reply 하면 됩니다.</td></tr>
   <tr><td class="k">② Supabase</td><td>프로젝트 <span class="mono">vera-market</span> → Table Editor → <span class="mono">b2b_rfq_inquiries</span> (최근순은 뷰 <span class="mono">b2b_rfq_recent</span>). <span class="mono">status</span> 와 <span class="mono">mail_admin</span>·<span class="mono">mail_confirm</span> 으로 저장·발송 여부까지 확인합니다. <span class="tiny">ANON 키로는 열리지 않습니다(RLS).</span></td></tr>
 </table>
 
@@ -123,7 +123,7 @@ def html():
   <tr><td class="k">API 정상 확인</td><td><span class="mono">https://b2b-aidodo-api.onrender.com/health</span> — supabase·resend 가 모두 true 면 정상</td></tr>
   <tr><td class="k">API 접수</td><td><span class="mono">POST https://b2b-aidodo-api.onrender.com/api/rfq</span></td></tr>
   <tr><td class="k">데이터베이스</td><td>Supabase <span class="mono">vera-market</span> (ap-northeast-2) · <span class="mono">public.b2b_rfq_inquiries</span></td></tr>
-  <tr><td class="k">메일</td><td>Resend 도메인 <span class="mono">aidodo.kr</span> · 관리자 수신 <span class="mono">bitcard1@gmail.com</span></td></tr>
+  <tr><td class="k">메일</td><td>Resend 도메인 <span class="mono">aidodo.kr</span> · 관리자 수신 <span class="mono">godori@aidodo.kr</span></td></tr>
   <tr><td class="k">코드</td><td>GitHub <span class="mono">bitcard1-art/b2b-aidodo</span> (사이트) · <span class="mono">bitcard1-art/b2b-aidodo-api</span> (서버)</td></tr>
   <tr><td class="k">서버</td><td>Render <span class="mono">b2b-aidodo-api</span> · Singapore · Starter(0.5 CPU·512MB, 월 $7) · 상시 가동 · main 자동 배포</td></tr>
 </table>

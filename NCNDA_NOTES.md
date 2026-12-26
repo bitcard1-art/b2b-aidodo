@@ -18,7 +18,7 @@ Story(HTML) 엔진은 중첩 표에서 열 폭이 무너져(1차 시도 실패) 
 단어 사이 공백을 실제 글자로 찍어 두어 PDF에서 텍스트를 복사해도 띄어쓰기가 유지된다.
 
 ## 확정한 문구 (사이트·가이드와 일치)
-- 운영 주체: AIDODO Global Trade, operated by KRSYS Inc.(주식회사 케이알시스), 대표/의장 이영도, bitcard1@gmail.com, https://b2b.aidodo.kr, 소재지 "대한민국 서울"(사이트 푸터 표기와 동일)
+- 운영 주체: AIDODO Global Trade, operated by KRSYS Inc.(주식회사 케이알시스), 대표/의장 이영도, godori@aidodo.kr, https://b2b.aidodo.kr, 소재지 "대한민국 서울"(사이트 푸터 표기와 동일)
 - 존속기간: **소개일로부터 24개월** (/guide/ "24 months after the introduction")
 - 준거법·관할: 대한민국 법, 서울중앙지방법원 제1심 전속관할
 - 8개 조항: 목적·소개 / 비밀정보·비밀유지 / 우회금지 / 존속기간 / 데스크의 지위·대금 / 손해배상·금지청구 / 준거법·관할 / 일반조항

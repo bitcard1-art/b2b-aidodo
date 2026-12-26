@@ -272,7 +272,7 @@ def T(lang):
             a_rows=[("Company", [("AIDODO Global Trade", "r")]),
                     ("Representative", [("Youngdo Lee (", "r"), ("이영도", "k"), ("), Founder & Chairman", "r")]),
                     ("Address", [("Seoul, Republic of Korea", "r")]),
-                    ("Email", [("bitcard1@gmail.com", "r")]),
+                    ("Email", [("godori@aidodo.kr", "r")]),
                     ("Web", [("https://b2b.aidodo.kr", "r")])],
             b_rows=[("Company", []), ("Representative", []), ("Address", []),
                     ("Email", []), ("Role", [])],
@@ -286,7 +286,7 @@ def T(lang):
             ex_a=("For AIDODO Global Trade", "KRSYS Inc.  ·  the Desk"),
             ex_b=("For the Counterparty", "Company  ·  the Counterparty"),
             ex_fields=["Date", "Company Name", "Name & Title", "Signature"],
-            foot_l="AIDODO Global Trade   ·   operated by KRSYS Inc.   ·   b2b.aidodo.kr   ·   bitcard1@gmail.com",
+            foot_l="AIDODO Global Trade   ·   operated by KRSYS Inc.   ·   b2b.aidodo.kr   ·   godori@aidodo.kr",
             foot_r="NCNDA · EN · 1/1",
             justify=True,
         )
@@ -304,7 +304,7 @@ def T(lang):
         a_rows=[("회사명", [("AIDODO Global Trade", "r")]),
                 ("대표자", [("이영도 (Youngdo Lee)  ·  창업자·의장", "r")]),
                 ("소재지", [("대한민국 서울", "r")]),
-                ("이메일", [("bitcard1@gmail.com", "r")]),
+                ("이메일", [("godori@aidodo.kr", "r")]),
                 ("사이트", [("https://b2b.aidodo.kr", "r")])],
         b_rows=[("회사명", []), ("대표자", []), ("주소", []), ("이메일", []), ("구분", [])],
         pre=("이 계약은 아래 당사자가 마지막으로 서명한 날(이하 “발효일”)에 체결되며, 그날 이후 갑이 을에게 "
@@ -316,7 +316,7 @@ def T(lang):
         ex_a=("갑  ·  AIDODO Global Trade", "주식회사 케이알시스  ·  중개 데스크"),
         ex_b=("을  ·  상대방", "회사명  ·  대표자"),
         ex_fields=["일자", "회사명", "성명 · 직위", "서명 (인)"],
-        foot_l="AIDODO Global Trade   ·   operated by KRSYS Inc.   ·   b2b.aidodo.kr   ·   bitcard1@gmail.com",
+        foot_l="AIDODO Global Trade   ·   operated by KRSYS Inc.   ·   b2b.aidodo.kr   ·   godori@aidodo.kr",
         foot_r="NCNDA · KO · 1/1",
         justify=False,
     )

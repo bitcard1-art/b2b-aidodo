@@ -47,7 +47,7 @@ the URL opens the page in Korean.
 ## Inquiry form
 
 The form validates, then builds a structured summary (copy button + `mailto:` to
-bitcard1@gmail.com + link to the PANC sourcing card). Nothing is stored in the browser.
+godori@aidodo.kr + link to the PANC sourcing card). Nothing is stored in the browser.
 
 To connect server-side delivery, set `ENDPOINT` in the script to a form endpoint
 (Supabase Edge Function or a Resend relay). The handler already POSTs the JSON payload
